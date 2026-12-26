@@ -298,6 +298,28 @@ $ python3 -B tools/oci-layers.py import-oci \
     --format json</code></pre>
     </div>
 
+    <h2 id="kernel-sched" class="sec-title"><span class="sec-num">06</span> Planned Extension: Kernel &amp; <code>sched_ext</code> Profiles (K0–K3)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span>Mutually Exclusive Kernel Layers</span><span class="tag tag-amber">Planned · K0/K1</span></div>
+        <p class="muted">
+          Consume official signed upstream Arch and CachyOS kernel packages — no first-party kernel
+          fork — modeled as exclusive <code>provides = ["kernel"]</code> layers
+          (<code>kernel.arch.baseline</code>, <code>kernel.cachyos.bore</code>,
+          <code>kernel.cachyos.lts</code>) with atomic <code>bootc</code> rollback between generations.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Dynamic <code>sched_ext</code> Scheduler Control</span><span class="tag tag-amber">Planned · K2/K3</span></div>
+        <p class="muted">
+          Bounded C17 broker + <code>synapse-settings</code> panel delegating to upstream
+          <code>scx_loader</code> (<code>scx_lavd</code>, <code>scx_bpfland</code>,
+          <code>scx_rusty</code>) with Desktop, Mobile, and Local AI presets and honest
+          <code>/sys/kernel/sched_ext/state</code> readback.
+        </p>
+      </div>
+    </div>
+
     <div class="maturity-bar" aria-label="Pre-release test steps toggle">
       <div class="maturity-copy">
         <strong>Pre-release verification harness:</strong> Toggle to preview the clean GA page without branch test commands.

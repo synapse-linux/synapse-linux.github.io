@@ -37,18 +37,18 @@
     {
       "name": "synapse-hyprland",
       "group": "Desktop & Wayland",
-      "stack": "C++23 (fork v0.56.2)",
+      "stack": "C++23 (provisional fork v0.56.2)",
       "license": "BSD-3-Clause",
       "contract": "Wayland / Lua config",
-      "role": "Wayland compositor fork with Intel i915 memory reductions and native Lua configuration."
+      "role": "Provisional performance fork exploring Intel i915 memory reductions and Lua config; not final (subject to comparative memory benchmarks against upstream/other distros)."
     },
     {
       "name": "synapse-quickshell",
       "group": "Desktop & Wayland",
-      "stack": "C++20 / Qt6 / QML (fork v0.3.1)",
+      "stack": "C++20 / Qt6 / QML (provisional fork v0.3.1)",
       "license": "LGPL-3.0",
       "contract": "synapse.graphical-plugin-manifest/v1",
-      "role": "Shell host runtime with deterministic build IDs, optional software scenegraph, and typed plugin panels."
+      "role": "Provisional shell runtime fork adding deterministic build IDs and optional software scenegraph; not final (subject to comparative memory evaluation)."
     },
     {
       "name": "synapse-greeter",
