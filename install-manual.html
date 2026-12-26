@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e12">
+  <meta name="theme-color" content="#0d0f12">
   <meta name="description" content="Synapse Linux installation manual, first-owner OOBE screenshots, and pre-release testing guide.">
-  <title>SYNAPSE-INSTALL(8) — Installation &amp; Pre-Release Testing Manual</title>
+  <title>Install Manual — Synapse Linux</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/synapse-retro.css">
   <script src="assets/synapse-retro.js" defer></script>
@@ -14,56 +14,68 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="term-chrome">
-    <div class="status-strip">
-      <div class="status-left">
-        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
-        <span class="badge badge-amber">MANUAL: ALPHA PRE-RELEASE</span>
-        <span>PRESS [P] TO PREVIEW GA MANUAL</span>
-      </div>
-      <div class="status-right">
-        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
-        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="layers.html">Layers &amp; OCI</a>
+        <a href="install-manual.html" aria-current="page">Install Manual</a>
+        <a href="ecosystem.html">Ecosystem</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
       </div>
     </div>
-    <nav class="nav-strip" aria-label="Primary navigation">
-      <a href="index.html">[00] INDEX</a>
-      <a href="layers.html">[01] LAYERS &amp; OCI</a>
-      <a href="install-manual.html" aria-current="page">[02] INSTALL &amp; MANUAL</a>
-      <a href="ecosystem.html">[03] ECOSYSTEM</a>
-      <a href="hardware.html">[04] HARDWARE</a>
-      <a href="template-spec.html">[05] TEMPLATE SPEC</a>
-      <span class="nav-sep">|</span>
-      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
-    </nav>
   </header>
 
   <main id="main" class="shell">
-    <div class="ga-notice" role="status">
-      [GA PREVIEW ACTIVE] All embryonic pre-release testing blocks are hidden. This simulates the clean definitive user manual. Press [P] to restore pre-release test steps.
-    </div>
-
-    <section class="man-header">
-      <div class="man-bar">
-        <span>SYNAPSE-INSTALL(8)</span>
-        <span>Installation &amp; First-Owner Setup Manual</span>
-        <span>2026-12-26</span>
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>Alpha Pre-Release Manual</span>
+        <span>Updated 2026-12-26</span>
       </div>
-      <h1>Installation &amp; First-Owner Setup</h1>
+      <h1>Installation &amp; First-Owner Setup Manual</h1>
       <p class="muted">
-        End-to-end installation procedure covering signed release verification, whole-disk
-        planning, atomic <code>bootc</code> deployment, first-owner OOBE on TTY1, and Wayland
-        session login. While builds are embryonic, dashed amber boxes contain the exact test
-        procedures to run locally or in a disposable UEFI VM — those boxes carry
-        <code>data-maturity="pre-release"</code> so they can be stripped cleanly when GA ships.
+        End-to-end procedure covering signed release verification, whole-disk planning, atomic
+        <code>bootc</code> deployment, unprivileged first-owner OOBE on TTY1, and Wayland login.
+        Embryonic testing instructions live inside removable <code>data-maturity="pre-release"</code>
+        blocks — use the switch below to preview the definitive GA manual.
       </p>
     </section>
+
+    <div class="maturity-bar" aria-label="Pre-release testing steps visibility">
+      <div class="maturity-copy">
+        <strong>Manual mode:</strong> Show embryonic pre-release test steps alongside installation screenshots, or hide them to preview the GA manual.
+      </div>
+      <button class="switch-btn" type="button" role="switch" aria-checked="true" data-action="toggle-maturity">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span data-switch-label>Pre-release steps: Shown</span>
+      </button>
+    </div>
+
+    <div class="ga-placeholder" role="status">
+      GA manual preview active — all embryonic pre-release testing blocks are hidden. Flip the switch above to restore them.
+    </div>
 
     <!-- PRERELEASE-TESTING-ONLY: remove when definitive build ships -->
     <section class="prerelease-box" id="prerelease-testing" data-maturity="pre-release" aria-labelledby="pre-head">
       <div class="prerelease-banner">
-        <span id="pre-head">[PRE-RELEASE TESTING ONLY — REMOVE ON GA]</span>
-        <span>LOCAL &amp; DISPOSABLE UEFI VM TEST HARNESS</span>
+        <span id="pre-head">Pre-Release Testing Harness (Removed on GA)</span>
+        <span class="tag tag-amber">Local &amp; Disposable UEFI VM</span>
       </div>
       <p>
         Before testing on physical hardware, validate the offline release verifier, OCI export
@@ -72,14 +84,14 @@
       <div class="cmd-block">
         <div class="cmd-top">
           <span>1. Build &amp; test synapse-installer (C17 hardened + GCC -fanalyzer)</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ make -C synapse-installer clean test analyze</code></pre>
       </div>
       <div class="cmd-block">
         <div class="cmd-top">
           <span>2. Export a signed test OCI bundle and verify every blob offline</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ python3 -B synapse-os/tools/oci-layers.py export-oci \
     --repo synapse-os \
@@ -100,12 +112,12 @@ $ synapse-installer/build/synapse-installer verify-release \
       </p>
     </section>
 
-    <h2>01 // INSTALLATION STEPS (WITH SCREENSHOTS)</h2>
+    <h2 id="steps" class="sec-title"><span class="sec-num">01</span> Installation Steps &amp; Screenshots</h2>
 
     <article class="step-card" id="step-1">
       <div class="step-head">
-        <span class="step-num">STEP 01 // BOOT LIVE MEDIA &amp; VERIFY SIGNED RELEASE</span>
-        <span class="badge badge-ok">OFFLINE ED25519 + SHA-256</span>
+        <span class="step-title"><span class="step-pill">Step 1</span> Boot Live Media &amp; Verify Signed Release</span>
+        <span class="tag tag-ok">Offline Ed25519 + SHA-256</span>
       </div>
       <p>
         Boot the UEFI installation medium and verify the detached Ed25519 signature,
@@ -115,7 +127,7 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="cmd-block">
         <div class="cmd-top">
           <span>Read-only release &amp; OCI blob verification</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ synapse-installer verify-release \
     --bundle /run/synapse-media/release \
@@ -124,11 +136,11 @@ $ synapse-installer/build/synapse-installer verify-release \
       </div>
       <figure class="capture-frame">
         <div class="capture-bar">
-          <span>STEP 01 SCREENSHOT</span>
-          <span class="badge badge-amber">TODO: CAPTURE SCREENSHOT</span>
+          <span>Step 1 Screenshot</span>
+          <span class="tag tag-amber">Capture Pending</span>
         </div>
         <div class="capture-todo">
-          <strong>[TODO: CAPTURE SCREENSHOT — UEFI Live Boot Menu &amp; Verified Release Output]</strong>
+          <strong>TODO: Capture UEFI Live Boot Menu &amp; Verified Release Output</strong>
           Capture on a clean UEFI VM boot via QEMU QMP <code>screendump</code> (<code>-vga std</code>)
           and save as <code>assets/captures/step01-uefi-verify.png</code>. Never fabricate or substitute
           unverified frames.
@@ -139,8 +151,8 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-2">
       <div class="step-head">
-        <span class="step-num">STEP 02 // HARDWARE DMI MATCH &amp; WHOLE-DISK PLAN</span>
-        <span class="badge badge-ok">ANTI-TOCTOU PLANSHA256</span>
+        <span class="step-title"><span class="step-pill">Step 2</span> Hardware DMI Match &amp; Whole-Disk Plan</span>
+        <span class="tag tag-ok">Anti-TOCTOU planSha256</span>
       </div>
       <p>
         Generate an installation plan bound to the live machine DMI identity
@@ -150,7 +162,7 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="cmd-block">
         <div class="cmd-top">
           <span>Inspect target disk and compute planSha256 confirmation token</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ synapse-installer plan \
     --bundle /run/synapse-media/release \
@@ -163,11 +175,11 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-3">
       <div class="step-head">
-        <span class="step-num">STEP 03 // ATOMIC APPLY VIA BOOTC + COMPOSEFS</span>
-        <span class="badge badge-warn">DESTRUCTIVE ON TARGET DISK</span>
+        <span class="step-title"><span class="step-pill">Step 3</span> Atomic Apply via bootc + composefs</span>
+        <span class="tag tag-warn">Destructive on Target Disk</span>
       </div>
       <p>
-        Pass the exact <code>planSha256</code> returned in Step 02. At mutation time,
+        Pass the exact <code>planSha256</code> returned in Step 2. At mutation time,
         <code>synapse-installer</code> acquires a per-device <code>flock</code>, restages verified
         OCI blobs in a private directory, rechecks the disk sequence and <code>planSha256</code>,
         and invokes <code>/usr/bin/bootc install to-disk --composefs-backend</code> using the
@@ -176,7 +188,7 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="cmd-block">
         <div class="cmd-top">
           <span>Apply verified OCI image to whole target disk</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ sudo synapse-installer apply \
     --bundle /run/synapse-media/release \
@@ -187,11 +199,11 @@ $ synapse-installer/build/synapse-installer verify-release \
       </div>
       <figure class="capture-frame">
         <div class="capture-bar">
-          <span>STEP 03 SCREENSHOT</span>
-          <span class="badge badge-amber">TODO: CAPTURE SCREENSHOT</span>
+          <span>Step 3 Screenshot</span>
+          <span class="tag tag-amber">Capture Pending</span>
         </div>
         <div class="capture-todo">
-          <strong>[TODO: CAPTURE SCREENSHOT — synapse-installer apply &amp; bootc completion]</strong>
+          <strong>TODO: Capture synapse-installer apply &amp; bootc completion</strong>
           Capture during a qualified disposable UEFI VM run with a signed <code>release/v2</code>
           bundle and save as <code>assets/captures/step03-apply-bootc.png</code>.
         </div>
@@ -201,36 +213,36 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-4">
       <div class="step-head">
-        <span class="step-num">STEP 04 // FIRST BOOT: UNPRIVILEGED FIRST-OWNER OOBE (TTY1)</span>
-        <span class="badge badge-ok">REAL SCREENSHOTS CAPTURED</span>
+        <span class="step-title"><span class="step-pill">Step 4</span> First Boot: Unprivileged First-Owner OOBE (TTY1)</span>
+        <span class="tag tag-ok">Real Screenshots Captured</span>
       </div>
       <p>
         On first boot of the installed system, all login accounts remain locked until the
         pre-login <code>synapse-oobe.service</code> creates the owner account. The TTY frontend
         runs unprivileged as <code>synapse-oobe</code> and delegates persistent changes to a
         narrow validating backend; once complete, it clears <code>/var/lib/synapse/oobe/pending</code>
-        and starts <code>greetd.service</code>.
+        and starts <code>greetd.service</code>. Click any capture to zoom.
       </p>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>CAPTURE: oobe-step-username.png</span>
-            <span class="badge badge-ok">REAL VM CAPTURE (ALPHA 2)</span>
+            <span>oobe-step-username.png</span>
+            <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
           </div>
           <img src="assets/captures/oobe-step-username.png" alt="Synapse OOBE dialog prompting for the first owner username on TTY1">
           <figcaption>
-            Step 04a — Owner username prompt on TTY1 (captured on Alpha 2 VM; en_US wording
-            aligned on <code>feature/iso-a4-oobe-closure</code>, new en_US capture pending rebuild).
+            Step 4a — Owner username prompt on TTY1 (captured on Alpha 2 VM; <code>en_US</code> wording
+            aligned on <code>feature/iso-a4-oobe-closure</code>, refreshed capture queued for next ISO build).
           </figcaption>
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>CAPTURE: oobe-step-hostname.png</span>
-            <span class="badge badge-ok">REAL VM CAPTURE (ALPHA 2)</span>
+            <span>oobe-step-hostname.png</span>
+            <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
           </div>
           <img src="assets/captures/oobe-step-hostname.png" alt="Synapse OOBE dialog prompting for the computer hostname on TTY1">
           <figcaption>
-            Step 04b — Hostname prompt on TTY1 (default <code>synapse</code>; followed by timezone
+            Step 4b — Hostname prompt on TTY1 (default <code>synapse</code>; followed by timezone
             and 8+ char owner password confirmation).
           </figcaption>
         </figure>
@@ -239,8 +251,8 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-5">
       <div class="step-head">
-        <span class="step-num">STEP 05 // GREETD LOGIN, KEYRING A4 &amp; WAYLAND SESSION</span>
-        <span class="badge badge-ok">REAL WAYLAND CAPTURE</span>
+        <span class="step-title"><span class="step-pill">Step 5</span> greetd Login, Keyring A4 &amp; Wayland Session</span>
+        <span class="tag tag-ok">Real Wayland Capture</span>
       </div>
       <p>
         After OOBE completes, <code>greetd</code> launches <code>synapse-greeter</code>. Login
@@ -252,11 +264,11 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>STEP 05a SCREENSHOT</span>
-            <span class="badge badge-amber">TODO: CAPTURE SCREENSHOT</span>
+            <span>Step 5a Screenshot</span>
+            <span class="tag tag-amber">Capture Pending</span>
           </div>
           <div class="capture-todo">
-            <strong>[TODO: CAPTURE SCREENSHOT — synapse-greeter Login Screen]</strong>
+            <strong>TODO: Capture synapse-greeter Login Screen</strong>
             Capture inside the greetd Wayland session (<code>grim</code> or QEMU display capture)
             and save as <code>assets/captures/step05-greeter.png</code>.
           </div>
@@ -264,12 +276,12 @@ $ synapse-installer/build/synapse-installer verify-release \
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>CAPTURE: wayland-monitor-live.png</span>
-            <span class="badge badge-ok">REAL VM WAYLAND PIXELS</span>
+            <span>wayland-monitor-live.png</span>
+            <span class="tag tag-ok">Real VM Wayland</span>
           </div>
           <img src="assets/captures/wayland-monitor-live.png" alt="Synapse Monitor GUI running inside the live Hyprland desktop session">
           <figcaption>
-            Step 05b — Verified native Wayland desktop application (<code>synapse-monitor-gui</code>)
+            Step 5b — Verified native Wayland desktop application (<code>synapse-monitor-gui</code>)
             running inside Hyprland on the candidate ISO VM.
           </figcaption>
         </figure>
@@ -278,8 +290,8 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-6">
       <div class="step-head">
-        <span class="step-num">STEP 06 // POST-INSTALL CHECKS &amp; AUTOMATIC ROLLBACK</span>
-        <span class="badge badge-ok">BOOTC GENERATIONS</span>
+        <span class="step-title"><span class="step-pill">Step 6</span> Post-Install Checks &amp; Automatic Rollback</span>
+        <span class="tag tag-ok">bootc Generations</span>
       </div>
       <p>
         Inspect installed semantic layers, verify system status, or roll back to the previous
@@ -288,7 +300,7 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="cmd-block">
         <div class="cmd-top">
           <span>Inspect installed layers and bootc generation status</span>
-          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ synapse-layers list
 $ bootc status
@@ -299,10 +311,10 @@ $ sudo bootc rollback</code></pre>
     </article>
   </main>
 
-  <footer class="term-footer">
+  <footer class="site-footer">
     <div class="footer-inner">
-      <span>SYNAPSE::LINUX // Installation &amp; Pre-Release Testing Manual · MIT License</span>
-      <span><a href="layers.html">&lt;- Layers &amp; OCI</a> · <a href="ecosystem.html">Next: Ecosystem -&gt;</a></span>
+      <span>Synapse Linux · Installation &amp; Pre-Release Testing Manual · MIT License</span>
+      <span><a href="layers.html">← Layers &amp; OCI</a> · <a href="ecosystem.html">Ecosystem →</a></span>
     </div>
   </footer>
 </body>

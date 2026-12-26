@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e12">
+  <meta name="theme-color" content="#0d0f12">
   <meta name="description" content="Shared synapse-retro-ui/v1 template specification for unifying Synapse Linux and Synapse LIE GitHub Pages sites and user manuals.">
-  <title>SYNAPSE-RETRO-UI(7) — Shared GitHub Pages Template Spec</title>
+  <title>Template Spec — Synapse Linux</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/synapse-retro.css">
   <script src="assets/synapse-retro.js" defer></script>
@@ -14,62 +14,66 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="term-chrome">
-    <div class="status-strip">
-      <div class="status-left">
-        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
-        <span class="badge badge-ok">SPEC: synapse-retro-ui/v1</span>
-        <span>SHARED PORTAL &amp; SUB-SITE TEMPLATE</span>
-      </div>
-      <div class="status-right">
-        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
-        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="layers.html">Layers &amp; OCI</a>
+        <a href="install-manual.html">Install Manual</a>
+        <a href="ecosystem.html">Ecosystem</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="template-spec.html" aria-current="page">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
       </div>
     </div>
-    <nav class="nav-strip" aria-label="Primary navigation">
-      <a href="index.html">[00] INDEX</a>
-      <a href="layers.html">[01] LAYERS &amp; OCI</a>
-      <a href="install-manual.html">[02] INSTALL &amp; MANUAL</a>
-      <a href="ecosystem.html">[03] ECOSYSTEM</a>
-      <a href="hardware.html">[04] HARDWARE</a>
-      <a href="template-spec.html" aria-current="page">[05] TEMPLATE SPEC</a>
-      <span class="nav-sep">|</span>
-      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
-    </nav>
   </header>
 
   <main id="main" class="shell">
-    <section class="man-header">
-      <div class="man-bar">
-        <span>SYNAPSE-RETRO-UI(7)</span>
-        <span>Shared Documentation &amp; Site Template Contract</span>
-        <span>2026-12-26</span>
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>Spec: synapse-retro-ui/v1</span>
+        <span>Shared Portal &amp; Sub-Site Contract</span>
       </div>
-      <h1>Shared Retrocomputing Template Contract (<code>synapse-retro-ui/v1</code>)</h1>
+      <h1>Shared Retro-Technical Template (<code>synapse-retro-ui/v1</code>)</h1>
       <p class="muted">
-        Normative UI and content structure designed so <code>synapse-linux.github.io</code>,
+        Normative visual and interaction contract designed so <code>synapse-linux.github.io</code>,
         <code>synapse-lie</code> (when later unified), and per-project user manuals share one
-        functional visual language, one CSS file, and one pre-release lifecycle convention.
+        functional Amber Phosphor language, clean vector diagrams, predictable controls, and one
+        pre-release lifecycle convention — without ASCII-art clutter or ambiguous fake shortcuts.
       </p>
     </section>
 
-    <h2>01 // DESIGN PRINCIPLES</h2>
+    <h2 id="principles" class="sec-title"><span class="sec-num">01</span> Design Principles</h2>
     <div class="grid-3">
-      <div class="panel">
-        <div class="panel-head"><span>TYPOGRAPHY</span><span class="badge badge-ok">OFL-1.1</span></div>
-        <p><strong>JetBrains Mono</strong> everywhere, matching Synapse OS (<code>50-synapse-monospace.conf</code>). <code>tabular-nums slashed-zero</code> on data; <code>"liga" 0</code> inside code blocks. Self-hosted WOFF2 drop-in in <code>assets/fonts/</code>, zero external CDNs.</p>
+      <div class="card">
+        <div class="card-head"><span>Typography</span><span class="tag tag-ok">SIL OFL-1.1</span></div>
+        <p><strong>JetBrains Mono NL</strong> bundled locally in <code>assets/fonts/</code>, matching Synapse OS (<code>50-synapse-monospace.conf</code>). Tabular slashed-zero digits on metrics and tables; ligatures disabled inside code blocks; zero external CDNs.</p>
       </div>
-      <div class="panel">
-        <div class="panel-head"><span>CHROME &amp; GEOMETRY</span><span class="badge badge-ok">ZERO FLUFF</span></div>
-        <p>Orthogonal <code>1px solid</code> hairlines, zero decorative hero photos, zero tilted cards or diffuse shadows. High-contrast Workstation Dark default (amber <code>#e5a93c</code> + green <code>#5fd38d</code>) with instant Light Datasheet toggle (<code>[T]</code>).</p>
+      <div class="card">
+        <div class="card-head"><span>Clear Affordances</span><span class="tag tag-ok">Zero Ambiguity</span></div>
+        <p>Tactile buttons (<code>.ui-btn</code>) are visually distinct from passive badges (<code>.tag</code>). Every displayed keyboard shortcut (<code>Ctrl+K</code>/<code>⌘K</code>, <code>↑/↓</code>, <code>Enter</code>, <code>Esc</code>) works consistently across all pages via the global Command Palette.</p>
       </div>
-      <div class="panel">
-        <div class="panel-head"><span>DATA &amp; LIFECYCLE</span><span class="badge badge-amber">PRE-RELEASE -&gt; GA</span></div>
-        <p>All embryonic testing steps live inside <code>data-maturity="pre-release"</code> containers with explicit removal comments and a live <code>[P] GA PREVIEW</code> toggle. No fabricated numbers or fake screenshots.</p>
+      <div class="card">
+        <div class="card-head"><span>Pre-Release Lifecycle</span><span class="tag tag-amber">Pre-Release → GA</span></div>
+        <p>Embryonic test steps live inside <code>data-maturity="pre-release"</code> containers paired with an explicit inline switch so maintainers can preview the clean GA manual and strip test blocks on release cutover.</p>
       </div>
     </div>
 
-    <h2>02 // SHARED COMPONENT CONTRACT (FOR FUTURE SYNAPSE-LIE UNIFICATION)</h2>
+    <h2 id="primitives" class="sec-title"><span class="sec-num">02</span> Shared Component Contract (for Future <code>synapse-lie</code> Unification)</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -81,45 +85,44 @@
         </thead>
         <tbody>
           <tr>
-            <td>Top Workstation Bar</td>
-            <td><code>.term-chrome</code> + <code>.status-strip</code> + <code>.nav-strip</code></td>
-            <td>Fixed identity tag (<code>SYNAPSE::&lt;SUBSITE&gt;</code>), channel badge, keyboard hint, <code>[P]</code> maturity toggle, <code>[T]</code> theme toggle, numbered nav tabs.</td>
+            <td>Single-Row Header</td>
+            <td><code>.site-header</code> + <code>.nav-links</code> + <code>.header-actions</code></td>
+            <td>Clean brand link, plain-text nav tabs, global Command Palette trigger (<code>Ctrl+K</code>/<code>⌘K</code>), and Dark/Light theme button.</td>
           </tr>
           <tr>
-            <td>Pre-Release Testing Block</td>
-            <td><code>.prerelease-box[data-maturity="pre-release"]</code></td>
-            <td>Clearly bordered dashed-amber testing block for embryonic releases; hidden in <code>GA PREVIEW</code> mode and cleanly removable at GA cutover.</td>
+            <td>Inline Pre-Release Switch</td>
+            <td><code>.maturity-bar</code> + <code>.prerelease-box[data-maturity="pre-release"]</code></td>
+            <td>Appears only on pages that contain pre-release testing blocks; toggling immediately reveals or hides those blocks with a clear GA status banner.</td>
           </tr>
           <tr>
-            <td>Verified Screenshot / TODO Slot</td>
+            <td>Vector Diagrams</td>
+            <td><code>.diagram-card</code> + inline <code>&lt;svg class="diagram-svg"&gt;</code></td>
+            <td>Crisp CSS-variable themed vector diagrams instead of ASCII box art; automatically adapts to Dark Amber Phosphor and Light themes.</td>
+          </tr>
+          <tr>
+            <td>Verified Captures &amp; Lightbox</td>
             <td><code>.capture-frame</code> / <code>.capture-todo</code></td>
-            <td>Displays verified captures with provenance badge (<code>REAL VM CAPTURE</code>), or explicit <code>[TODO: CAPTURE SCREENSHOT]</code> with exact <code>grim</code>/QEMU capture instructions.</td>
+            <td>Real captures with click-to-zoom lightbox and provenance tags, or explicit capture-pending placeholders with exact <code>grim</code>/QEMU instructions.</td>
           </tr>
           <tr>
-            <td>Command Block</td>
-            <td><code>.cmd-block</code> + <code>button[data-action="copy-code"]</code></td>
-            <td>Strips leading <code>$ </code> prompts on clipboard copy; ligatures disabled; zero external JS dependencies.</td>
-          </tr>
-          <tr>
-            <td>ECharts Plotter Theme (for <code>synapse-lie</code>)</td>
+            <td>ECharts Theme (for <code>synapse-lie</code>)</td>
             <td>CSS vars <code>--surface</code>, <code>--border</code>, <code>--ink</code>, <code>--accent</code>, <code>--ok</code>, <code>--info</code></td>
-            <td>Flat background, 1px dashed gridlines, zero-based Y axes, tabular monospace tooltips reading directly from <code>data/catalog.json</code> without inline 296 KB HTML tables.</td>
+            <td>Flat background, crisp 1px gridlines, zero-based Y axes, tabular monospace tooltips reading directly from <code>data/catalog.json</code> without inline 296 KB HTML tables.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>03 // BUNDLED OFFLINE FONTS (SIL OFL-1.1)</h2>
+    <h2 id="fonts" class="sec-title"><span class="sec-num">03</span> Bundled Offline Fonts (SIL OFL-1.1)</h2>
     <p>
       <code>JetBrains Mono NL</code> (No Ligatures, v2.304 from official Arch package
       <code>ttf-jetbrains-mono</code>) is bundled directly in <code>assets/fonts/</code>
-      alongside its SIL OFL-1.1 license notice so every browser renders identical monospace
-      metrics completely offline:
+      alongside its SIL OFL-1.1 license notice:
     </p>
     <div class="cmd-block">
       <div class="cmd-top">
         <span>Bundled self-hosted font files (verified by tools/check-site.py)</span>
-        <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+        <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
       </div>
       <pre><code>assets/fonts/JetBrainsMonoNL-Regular.ttf
 assets/fonts/JetBrainsMonoNL-SemiBold.ttf
@@ -127,10 +130,10 @@ assets/fonts/OFL.txt</code></pre>
     </div>
   </main>
 
-  <footer class="term-footer">
+  <footer class="site-footer">
     <div class="footer-inner">
-      <span>SYNAPSE::LINUX // synapse-retro-ui/v1 Template Specification · MIT License</span>
-      <span><a href="hardware.html">&lt;- Hardware</a> · <a href="index.html">Back to Index</a></span>
+      <span>Synapse Linux · synapse-retro-ui/v1 Template Specification · MIT License</span>
+      <span><a href="hardware.html">← Hardware</a> · <a href="index.html">Back to Overview</a></span>
     </div>
   </footer>
 </body>
