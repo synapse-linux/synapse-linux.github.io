@@ -79,55 +79,139 @@
 
     <h2 id="pipeline" class="sec-title"><span class="sec-num">02</span> Bidirectional Pipeline: Synapse Layer ⇄ Docker / OCI</h2>
     <div class="diagram-card">
-      <svg class="diagram-svg" viewBox="0 0 920 264" role="img" aria-label="Bidirectional flow between Synapse semantic layers, OCI Image Layout v1.0.0, and synapse-installer bootc deployment">
-        <defs>
-          <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
-          </marker>
-          <marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ok)"/>
-          </marker>
-        </defs>
-        <!-- Box 1: Synapse Layer Source -->
-        <rect x="20" y="24" width="260" height="128" rx="6" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="1.5"/>
-        <text x="36" y="48" fill="var(--accent)" font-size="10.5" font-weight="600">SYNAPSE LAYER SOURCE</text>
-        <text x="36" y="72" fill="var(--ink)" font-size="13" font-weight="600">layers/&lt;id&gt;/</text>
-        <text x="36" y="96" fill="var(--muted)" font-size="11">layer.toml (requires/conflicts)</text>
-        <text x="36" y="114" fill="var(--muted)" font-size="11">packages.x86_64</text>
-        <text x="36" y="132" fill="var(--muted)" font-size="11">overlay/ (declarative tree)</text>
+      <div class="diagram-bar">
+        <span><strong>C4 Level 2 · Container Diagram</strong> — Semantic Layers, Bidirectional OCI Engine (B1) &amp; bootc Deployment (B2)</span>
+        <span>Structurizr DSL: <a href="data/c4-architecture.dsl"><code>data/c4-architecture.dsl</code></a></span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 960 492" role="img" aria-label="C4 Level 2 Container diagram: Operator uses Semantic Layer Composer, OCI Layer Engine exchanges OCI Layout and docker save archives bidirectionally with Docker/Podman, and Installer deploys signed release/v2 via bootc and composefs to Target UEFI Hardware">
+          <defs>
+            <marker id="c4l-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="c4l-arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="c4l-arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ok)"/>
+            </marker>
+          </defs>
 
-        <!-- Bidirectional Arrows -->
-        <line x1="280" y1="68" x2="366" y2="68" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-a)"/>
-        <text x="323" y="58" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="600">export-oci</text>
+          <!-- Top-Left: Person (Operator / Developer) -->
+          <g>
+            <rect x="56" y="44" width="240" height="74" rx="12" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <circle cx="176" cy="31" r="15" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <text x="176" y="67" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Operator / Developer</text>
+            <text x="176" y="84" text-anchor="middle" fill="var(--accent)" font-size="10.5">[Person]</text>
+            <text x="176" y="103" text-anchor="middle" fill="var(--muted)" font-size="10.5">Authors layers &amp; deploys hosts</text>
+          </g>
 
-        <line x1="368" y1="110" x2="282" y2="110" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arr-ok)"/>
-        <text x="323" y="128" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="600">import-oci</text>
-        <text x="323" y="142" text-anchor="middle" fill="var(--muted)" font-size="9.5">fail-closed</text>
+          <!-- Top-Center: External System (Docker / Podman / OCI) -->
+          <g>
+            <rect x="352" y="24" width="256" height="94" rx="6" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.5"/>
+            <text x="480" y="48" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Docker / Podman / OCI</text>
+            <text x="480" y="65" text-anchor="middle" fill="var(--muted)" font-size="10.5">[Software System · External]</text>
+            <text x="480" y="87" text-anchor="middle" fill="var(--muted)" font-size="10.5">Containerfiles, OCI registries,</text>
+            <text x="480" y="103" text-anchor="middle" fill="var(--muted)" font-size="10.5">and docker save tar archives</text>
+          </g>
 
-        <!-- Box 2: OCI Bundle -->
-        <rect x="370" y="24" width="270" height="128" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
-        <text x="386" y="48" fill="var(--ink)" font-size="10.5" font-weight="600">OCI IMAGE LAYOUT v1.0.0</text>
-        <text x="386" y="72" fill="var(--ink)" font-size="13" font-weight="600">Docker / Podman / bootc</text>
-        <text x="386" y="96" fill="var(--muted)" font-size="11">oci/blobs/sha256/* (PAX mtime=0)</text>
-        <text x="386" y="114" fill="var(--muted)" font-size="11">Containerfile + sbom.json</text>
-        <text x="386" y="132" fill="var(--muted)" font-size="11">org.synapse.layer.* annotations</text>
+          <!-- Top-Right: External System (Target UEFI Hardware) -->
+          <g>
+            <rect x="656" y="24" width="256" height="94" rx="6" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.5"/>
+            <text x="784" y="48" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Target UEFI Hardware</text>
+            <text x="784" y="65" text-anchor="middle" fill="var(--muted)" font-size="10.5">[Software System · External]</text>
+            <text x="784" y="87" text-anchor="middle" fill="var(--muted)" font-size="10.5">DMI-qualified MacBook9,1,</text>
+            <text x="784" y="103" text-anchor="middle" fill="var(--muted)" font-size="10.5">Strix Halo &amp; GPT/ESP storage</text>
+          </g>
 
-        <!-- Arrow to Release -->
-        <line x1="640" y1="88" x2="684" y2="88" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-a)"/>
+          <!-- System Boundary: Synapse OS & Deployment Platform -->
+          <rect x="20" y="196" width="920" height="244" rx="8" fill="none" stroke="var(--c4-boundary)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="36" y="426" fill="var(--muted)" font-size="11" font-weight="600">Synapse OS &amp; Deployment Platform  [Software System]</text>
 
-        <!-- Box 3: Signed Release & bootc -->
-        <rect x="688" y="24" width="212" height="128" rx="6" fill="var(--surface)" stroke="var(--ok-border)" stroke-width="1.5"/>
-        <text x="704" y="48" fill="var(--ok)" font-size="10.5" font-weight="600">DEPLOY (B2)</text>
-        <text x="704" y="72" fill="var(--ink)" font-size="13" font-weight="600">synapse-installer</text>
-        <text x="704" y="96" fill="var(--muted)" font-size="11">Ed25519 release/v2</text>
-        <text x="704" y="114" fill="var(--muted)" font-size="11">DMI + O_EXCL + planSha256</text>
-        <text x="704" y="132" fill="var(--muted)" font-size="11">bootc + composefs A/B/C</text>
+          <!-- Relationship: Operator -> Layer Composer -->
+          <line x1="176" y1="118" x2="176" y2="218" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4l-arr-a)"/>
+          <text x="176" y="156" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="10.5" font-weight="600">Authors &amp; plans</text>
+          <text x="176" y="172" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="10">[synapse-layers CLI]</text>
 
-        <!-- Bottom note bar -->
-        <rect x="20" y="182" width="880" height="58" rx="6" fill="var(--surface-elevated)" stroke="var(--border)" stroke-width="1"/>
-        <text x="38" y="206" fill="var(--ink)" font-size="11.5" font-weight="600">Determinism &amp; Safety Invariants</text>
-        <text x="38" y="226" fill="var(--muted)" font-size="11">Export is byte-reproducible across runs (PAX, uid=0, gid=0, mtime=0). Import accepts OCI Layout or docker save tar, applies .wh.* whiteouts, never runs hooks.</text>
-      </svg>
+          <!-- Bidirectional Relationships: OCI Engine <-> Docker / Podman -->
+          <line x1="432" y1="222" x2="432" y2="122" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#c4l-arr-a)"/>
+          <text x="380" y="156" text-anchor="middle" class="c4-rel-label" fill="var(--accent)" font-size="10.5" font-weight="600">export-oci</text>
+          <text x="380" y="172" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9.5">[PAX mtime=0]</text>
+
+          <line x1="528" y1="118" x2="528" y2="218" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#c4l-arr-ok)"/>
+          <text x="580" y="156" text-anchor="middle" class="c4-rel-label" fill="var(--ok)" font-size="10.5" font-weight="600">import-oci</text>
+          <text x="580" y="172" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9.5">[fail-closed]</text>
+
+          <!-- Relationship: Installer -> Target Hardware -->
+          <line x1="784" y1="222" x2="784" y2="122" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#c4l-arr-ok)"/>
+          <text x="784" y="156" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="10.5" font-weight="600">Atomic A/B/C deploy</text>
+          <text x="784" y="172" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="10">[bootc + composefs]</text>
+
+          <!-- Container 1: Semantic Layer Composer -->
+          <g>
+            <rect x="46" y="222" width="260" height="176" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="176" y="248" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Semantic Layer Composer</text>
+            <text x="176" y="266" text-anchor="middle" fill="var(--info)" font-size="10.5">[Container: Python 3 · compose-layers]</text>
+            <text x="176" y="294" text-anchor="middle" fill="var(--muted)" font-size="11">Resolves layer.toml graph,</text>
+            <text x="176" y="312" text-anchor="middle" fill="var(--muted)" font-size="11">enforces requires / conflicts</text>
+            <text x="176" y="330" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; overlay uniqueness, emits</text>
+            <text x="176" y="348" text-anchor="middle" fill="var(--muted)" font-size="11">composition.lock.json.</text>
+            <text x="176" y="376" text-anchor="middle" fill="var(--muted)" font-size="10">Zero build-time drift</text>
+          </g>
+
+          <!-- Container 2: OCI Layer Engine (B1) -->
+          <g>
+            <rect x="352" y="222" width="256" height="176" rx="6" fill="var(--c4-container-bg)" stroke="var(--accent-border)" stroke-width="1.6"/>
+            <text x="480" y="248" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">OCI Layer Engine (B1)</text>
+            <text x="480" y="266" text-anchor="middle" fill="var(--accent)" font-size="10.5">[Container: Python 3 · oci-layers.py]</text>
+            <text x="480" y="294" text-anchor="middle" fill="var(--muted)" font-size="11">Byte-reproducible OCI Layout</text>
+            <text x="480" y="312" text-anchor="middle" fill="var(--muted)" font-size="11">v1.0.0 + Containerfile + SBOM;</text>
+            <text x="480" y="330" text-anchor="middle" fill="var(--muted)" font-size="11">fail-closed import with .wh.*</text>
+            <text x="480" y="348" text-anchor="middle" fill="var(--muted)" font-size="11">whiteouts &amp; zero hook exec.</text>
+            <text x="480" y="376" text-anchor="middle" fill="var(--muted)" font-size="10">org.synapse.layer.* metadata</text>
+          </g>
+
+          <!-- Container 3: Installer & Atomic Host (B2) -->
+          <g>
+            <rect x="656" y="222" width="256" height="176" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="784" y="248" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Installer &amp; Host (B2)</text>
+            <text x="784" y="266" text-anchor="middle" fill="var(--ok)" font-size="10.5">[Container: C17 · installer + bootc]</text>
+            <text x="784" y="294" text-anchor="middle" fill="var(--muted)" font-size="11">Verifies Ed25519 release/v2</text>
+            <text x="784" y="312" text-anchor="middle" fill="var(--muted)" font-size="11">&amp; local OCI blobs offline,</text>
+            <text x="784" y="330" text-anchor="middle" fill="var(--muted)" font-size="11">enforces DMI + O_EXCL +</text>
+            <text x="784" y="348" text-anchor="middle" fill="var(--muted)" font-size="11">planSha256 before writing.</text>
+            <text x="784" y="376" text-anchor="middle" fill="var(--muted)" font-size="10">Auto-rollback on failed boot</text>
+          </g>
+
+          <!-- Relationship: Composer -> OCI Engine -->
+          <line x1="306" y1="310" x2="348" y2="310" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4l-arr)"/>
+          <text x="328" y="295" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="9.5" font-weight="600">Lock</text>
+          <text x="328" y="328" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9">[JSON]</text>
+
+          <!-- Relationship: OCI Engine -> Installer -->
+          <line x1="608" y1="310" x2="652" y2="310" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4l-arr)"/>
+          <text x="631" y="295" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="9.5" font-weight="600">Signed</text>
+          <text x="631" y="328" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9">[v2]</text>
+
+          <!-- C4 Legend -->
+          <g transform="translate(20, 456)" font-size="10.5" fill="var(--muted)">
+            <rect x="0" y="2" width="14" height="14" rx="4" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.4"/>
+            <text x="22" y="13">Person</text>
+
+            <rect x="96" y="2" width="14" height="14" rx="3" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.4"/>
+            <text x="118" y="13">Container</text>
+
+            <rect x="206" y="2" width="14" height="14" rx="3" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.4"/>
+            <text x="228" y="13">Authoritative C17 / Host</text>
+
+            <rect x="412" y="2" width="14" height="14" rx="3" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.4"/>
+            <text x="434" y="13">External Software System</text>
+
+            <rect x="626" y="2" width="14" height="14" rx="2" fill="none" stroke="var(--c4-boundary)" stroke-width="1.4" stroke-dasharray="4 2"/>
+            <text x="648" y="13">System Boundary</text>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <h2 id="export" class="sec-title"><span class="sec-num">03</span> Export: Synapse Layer or Composition → OCI + Containerfile</h2>

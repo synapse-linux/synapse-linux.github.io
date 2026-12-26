@@ -93,53 +93,106 @@
       without Wayland or a desktop session.
     </p>
     <div class="diagram-card">
-      <svg class="diagram-svg" viewBox="0 0 920 156" role="img" aria-label="4-stage Synapse authority architecture: Headless C11/C17 Core to Versioned JSON to Owned C++17 Qt6 Bridge to QML UI">
-        <defs>
-          <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
-          </marker>
-        </defs>
-        <!-- Stage 1 -->
-        <rect x="10" y="20" width="200" height="112" rx="6" fill="var(--surface)" stroke="var(--accent-border)" stroke-width="1.5"/>
-        <text x="24" y="42" fill="var(--accent)" font-size="10.5" font-weight="600">01 · AUTHORITY</text>
-        <text x="24" y="64" fill="var(--ink)" font-size="13" font-weight="600">C11 / C17 Core</text>
-        <text x="24" y="86" fill="var(--muted)" font-size="11">en_US CLI &amp; TUI</text>
-        <text x="24" y="103" fill="var(--muted)" font-size="11">plan / apply gates</text>
-        <text x="24" y="120" fill="var(--muted)" font-size="11">CAS SHA-256 · atomic</text>
+      <div class="diagram-bar">
+        <span><strong>C4 Level 2 · Container Diagram</strong> — Synapse First-Party Application Authority Boundary</span>
+        <span>Structurizr DSL: <a href="data/c4-architecture.dsl"><code>data/c4-architecture.dsl</code></a></span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 960 442" role="img" aria-label="C4 Level 2 Container diagram: Workstation User interacts with Qt6 QML Presentation or directly with Headless Authority Core; QML binds to Typed Qt6 Bridge which invokes C11/C17 Core via fixed argv JSON">
+          <defs>
+            <marker id="c4-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="c4-arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
 
-        <!-- Arrow 1->2 -->
-        <line x1="210" y1="76" x2="244" y2="76" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+          <!-- Person: Workstation User (C4 Person glyph) -->
+          <g>
+            <rect x="372" y="48" width="216" height="72" rx="12" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <circle cx="480" cy="34" r="15" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <text x="480" y="70" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Workstation User</text>
+            <text x="480" y="87" text-anchor="middle" fill="var(--accent)" font-size="10.5">[Person]</text>
+            <text x="480" y="106" text-anchor="middle" fill="var(--muted)" font-size="10.5">Desktop GUI or SSH / TTY operator</text>
+          </g>
 
-        <!-- Stage 2 -->
-        <rect x="246" y="20" width="198" height="112" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-        <text x="260" y="42" fill="var(--muted)" font-size="10.5" font-weight="600">02 · CONTRACT</text>
-        <text x="260" y="64" fill="var(--ink)" font-size="13" font-weight="600">Versioned JSON</text>
-        <text x="260" y="86" fill="var(--muted)" font-size="11">fixed argv, no shell</text>
-        <text x="260" y="103" fill="var(--muted)" font-size="11">locale-neutral /v1..v3</text>
-        <text x="260" y="120" fill="var(--muted)" font-size="11">FD / pipe secrets</text>
+          <!-- System Boundary: Synapse First-Party Application -->
+          <rect x="20" y="168" width="920" height="224" rx="8" fill="none" stroke="var(--c4-boundary)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="36" y="378" fill="var(--muted)" font-size="11" font-weight="600">Synapse First-Party Application  [Software System]</text>
 
-        <!-- Arrow 2->3 -->
-        <line x1="444" y1="76" x2="478" y2="76" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+          <!-- Relationship: User -> QML Surface -->
+          <path d="M 372 86 L 176 86 L 176 190" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4-arr-accent)"/>
+          <text x="270" y="79" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="10.5" font-weight="600">Uses graphical surface</text>
+          <text x="270" y="102" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="10">[Wayland / Input]</text>
 
-        <!-- Stage 3 -->
-        <rect x="480" y="20" width="198" height="112" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-        <text x="494" y="42" fill="var(--muted)" font-size="10.5" font-weight="600">03 · ADAPTER</text>
-        <text x="494" y="64" fill="var(--ink)" font-size="13" font-weight="600">C++17 / Qt6 Bridge</text>
-        <text x="494" y="86" fill="var(--muted)" font-size="11">bounded I/O parser</text>
-        <text x="494" y="103" fill="var(--muted)" font-size="11">state &amp; confirm owner</text>
-        <text x="494" y="120" fill="var(--muted)" font-size="11">typed QObject models</text>
+          <!-- Relationship: User -> Headless Core -->
+          <path d="M 588 86 L 784 86 L 784 190" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4-arr-accent)"/>
+          <text x="690" y="79" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="10.5" font-weight="600">Runs CLI / TUI directly</text>
+          <text x="690" y="102" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="10">[TTY / SSH · en_US]</text>
 
-        <!-- Arrow 3->4 -->
-        <line x1="678" y1="76" x2="712" y2="76" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+          <!-- Container 1: Qt6 / QML Presentation -->
+          <g>
+            <rect x="46" y="194" width="260" height="156" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="176" y="220" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Qt6 / QML Presentation</text>
+            <text x="176" y="238" text-anchor="middle" fill="var(--info)" font-size="10.5">[Container: Qt6 QML / Quickshell]</text>
+            <text x="176" y="266" text-anchor="middle" fill="var(--muted)" font-size="11">Presentation-only surfaces,</text>
+            <text x="176" y="284" text-anchor="middle" fill="var(--muted)" font-size="11">64 pinned locales, graphical</text>
+            <text x="176" y="302" text-anchor="middle" fill="var(--muted)" font-size="11">plugin manifest/v1.</text>
+            <text x="176" y="328" text-anchor="middle" fill="var(--muted)" font-size="10">Zero raw IPC or exec</text>
+          </g>
 
-        <!-- Stage 4 -->
-        <rect x="714" y="20" width="196" height="112" rx="6" fill="var(--surface)" stroke="var(--ok-border)" stroke-width="1.5"/>
-        <text x="728" y="42" fill="var(--ok)" font-size="10.5" font-weight="600">04 · PRESENTATION</text>
-        <text x="728" y="64" fill="var(--ink)" font-size="13" font-weight="600">Qt6 / QML Surface</text>
-        <text x="728" y="86" fill="var(--muted)" font-size="11">64 pinned locales</text>
-        <text x="728" y="103" fill="var(--muted)" font-size="11">plugin manifest/v1</text>
-        <text x="728" y="120" fill="var(--muted)" font-size="11">zero raw IPC / exec</text>
-      </svg>
+          <!-- Container 2: Typed Qt6 Bridge -->
+          <g>
+            <rect x="358" y="194" width="244" height="156" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="480" y="220" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Typed Qt6 Bridge</text>
+            <text x="480" y="238" text-anchor="middle" fill="var(--info)" font-size="10.5">[Container: C++17 / Qt6]</text>
+            <text x="480" y="266" text-anchor="middle" fill="var(--muted)" font-size="11">Owned adapter enforcing</text>
+            <text x="480" y="284" text-anchor="middle" fill="var(--muted)" font-size="11">bounded I/O, schema validation,</text>
+            <text x="480" y="302" text-anchor="middle" fill="var(--muted)" font-size="11">and confirmation ownership.</text>
+            <text x="480" y="328" text-anchor="middle" fill="var(--muted)" font-size="10">Typed QObject projections</text>
+          </g>
+
+          <!-- Container 3: Headless Authority Core -->
+          <g>
+            <rect x="654" y="194" width="260" height="156" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="784" y="220" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Headless Authority Core</text>
+            <text x="784" y="238" text-anchor="middle" fill="var(--ok)" font-size="10.5">[Container: C11 / C17 Binary]</text>
+            <text x="784" y="266" text-anchor="middle" fill="var(--muted)" font-size="11">Autonomous en_US CLI / TUI,</text>
+            <text x="784" y="284" text-anchor="middle" fill="var(--muted)" font-size="11">plan / apply safety gates,</text>
+            <text x="784" y="302" text-anchor="middle" fill="var(--muted)" font-size="11">CAS SHA-256 &amp; atomic rename.</text>
+            <text x="784" y="328" text-anchor="middle" fill="var(--muted)" font-size="10">FD / pipe secret handling</text>
+          </g>
+
+          <!-- Relationship: QML -> Bridge -->
+          <line x1="306" y1="272" x2="354" y2="272" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4-arr)"/>
+          <text x="331" y="256" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="9.5" font-weight="600">Binds</text>
+          <text x="331" y="290" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9">[Qt]</text>
+
+          <!-- Relationship: Bridge -> Core -->
+          <line x1="602" y1="272" x2="650" y2="272" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4-arr)"/>
+          <text x="627" y="256" text-anchor="middle" class="c4-rel-label" fill="var(--ink)" font-size="9.5" font-weight="600">JSON</text>
+          <text x="627" y="290" text-anchor="middle" class="c4-rel-label" fill="var(--muted)" font-size="9">[argv]</text>
+
+          <!-- C4 Legend -->
+          <g transform="translate(20, 408)" font-size="10.5" fill="var(--muted)">
+            <rect x="0" y="2" width="14" height="14" rx="4" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.4"/>
+            <text x="22" y="13">Person</text>
+
+            <rect x="96" y="2" width="14" height="14" rx="3" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.4"/>
+            <text x="118" y="13">Container (UI / Bridge)</text>
+
+            <rect x="292" y="2" width="14" height="14" rx="3" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.4"/>
+            <text x="314" y="13">Container (Authoritative Core)</text>
+
+            <rect x="536" y="2" width="14" height="14" rx="2" fill="none" stroke="var(--c4-boundary)" stroke-width="1.4" stroke-dasharray="4 2"/>
+            <text x="558" y="13">System Boundary</text>
+
+            <line x1="696" y1="9" x2="722" y2="9" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4-arr)"/>
+            <text x="732" y="13">C4 Relationship</text>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <h2 id="captures" class="sec-title"><span class="sec-num">02</span> Verified System Captures</h2>

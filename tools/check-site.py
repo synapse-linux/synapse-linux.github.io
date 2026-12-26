@@ -67,8 +67,8 @@ def check() -> list[str]:
     except Exception as exc:
         errors.append(f"invalid data/ecosystem.json: {exc}")
 
-    # Validate CSS/JS SPDX and zero external CDN references
-    for rel in ("assets/synapse-retro.css", "assets/synapse-retro.js", "tools/check-site.py", "README.md"):
+    # Validate CSS/JS/DSL SPDX and zero external CDN references
+    for rel in ("assets/synapse-retro.css", "assets/synapse-retro.js", "data/c4-architecture.dsl", "tools/check-site.py", "README.md"):
         p = ROOT / rel
         if not p.is_file():
             errors.append(f"missing {rel}")
