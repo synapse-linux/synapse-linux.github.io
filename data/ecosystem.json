@@ -1,14 +1,22 @@
 {
   "schema": "synapse.website.ecosystem/v1",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "components": [
     {
       "name": "synapse-os",
       "group": "OS & Immutability",
-      "stack": "Python 3 / Shell / ArchISO / QML",
+      "stack": "C17 / Python 3 / ArchISO / QML",
       "license": "MIT (mixed default)",
-      "contract": "synapse.layers.oci-export/v1",
-      "role": "Semantic layer composer, bidirectional Synapse <-> Docker/OCI engine (B1), Keyring A4, OOBE, and hardware profiles."
+      "contract": "synapse.layers.oci-export/v1 + synapse.scheduler.scx/v1",
+      "role": "14 semantic layers, bidirectional Synapse <-> Docker/OCI engine (B0/B1), kernel & sched_ext controller (K0/K1), Keyring Candidate A4 (A9), A5 plugin validator, and unified Makefile."
+    },
+    {
+      "name": "synapse-isolation (env / sandbox / vm)",
+      "group": "OS & Immutability",
+      "stack": "C17 / OpenSSL / json-c / Python 3",
+      "license": "MIT",
+      "contract": "synapse.os.{env,sandbox,vm}-v1",
+      "role": "Multi-tier workload isolation: data-safe dependency environments (B3), Linux kernel seccomp/NO_NEW_PRIVS process sandbox (B4), and SHA-256-pinned QEMU/KVM VM broker with honest non-claims (B6)."
     },
     {
       "name": "synapse-installer",
@@ -95,56 +103,64 @@
       "group": "System Applications",
       "stack": "C11/C17 + Qt6 QML + SQLite",
       "license": "MIT",
-      "contract": "64 locales / CLI+TUI+GUI",
-      "role": "Confirmation-gated file manager with atomic batch rename, 6 views, and optional metadata-only index."
+      "contract": "synapse.graphical-plugin-manifest/v1 · 64 locales",
+      "role": "Confirmation-gated file manager with atomic batch rename, 6 views, A5 plugin manifest, and optional metadata-only index."
     },
     {
       "name": "synapse-monitor + memory",
       "group": "System Applications",
       "stack": "C17 + Qt6 QML",
       "license": "MIT",
-      "contract": "read-only + Prometheus",
-      "role": "Strictly read-only system/GPU/security inspector and PSS/VRAM/GTT memory tools."
+      "contract": "synapse.graphical-plugin-manifest/v1 · read-only",
+      "role": "Strictly read-only system/GPU/security inspector with A5 plugin manifest and PSS/VRAM/GTT memory tools."
     },
     {
       "name": "synapse-settings + goxlr",
       "group": "System Applications",
-      "stack": "C11/C17 + Qt6 QML + libusb",
+      "stack": "C11/C17 + Qt6 QML + libusb + D-Bus",
       "license": "MIT",
-      "contract": "synapse.settings.audio.popup/v1",
-      "role": "Compensated PipeWire audio routing, system settings, and native C17 USB GoXLR mixer provider."
+      "contract": "synapse.settings.{audio,network,session}/v1 + A5",
+      "role": "Native multi-section Qt6 Settings (Audio, Network replacing GTK editor, B5 per-session fail-closed VPN/Thunderbolt/Tor SOCKS5h isolation, Scheduler, Desktop) + C17 GoXLR USB provider."
     },
     {
       "name": "synapse-continuity",
       "group": "System Applications",
-      "stack": "C17 (x86_64 & aarch64)",
+      "stack": "C17 + Qt6 QML (x86_64 & aarch64)",
       "license": "MIT",
-      "contract": "mDNS + Wayland / EIS",
-      "role": "Cross-device clipboard, file transfer, media control, and input sharing daemon."
+      "contract": "mDNS + Wayland / EIS + Touch Host",
+      "role": "Cross-device clipboard, short I/O file transfer, media control, input sharing, and standalone non-activating Qt6 secondary touch display host (synapse-continuity-touch)."
     },
     {
       "name": "synapse-knowledge + doc + editor + chart",
       "group": "Knowledge & Authoring",
       "stack": "C17 + SQLite FTS5 + Qt6 Widgets",
       "license": "MIT",
-      "contract": "synapse.knowledge.graph/v1",
-      "role": "Vault indexing, lossless byte-range Markdown editing, offline doc reader, and C4/Structurizr diagrams."
+      "contract": "synapse.knowledge.graph/v1 + A5",
+      "role": "Vault indexing, lossless byte-range Markdown editing, offline doc reader, C4/Structurizr diagrams, and A5 GUI manifest."
     },
     {
       "name": "synapse-video + video-gui",
       "group": "Media",
       "stack": "Python 3.11 + bwrap/systemd + Qt6",
       "license": "MIT",
-      "contract": "bwrap 7-ns sandbox",
-      "role": "Sandboxed non-linear silence-cut video editor with content-addressed storage and rational time."
+      "contract": "bwrap 7-ns sandbox + A5",
+      "role": "Sandboxed non-linear silence-cut video editor with content-addressed storage, rational time, and A5 GUI manifest."
     },
     {
-      "name": "synapse-download-manager (sdm)",
+      "name": "synapse-ai-manager (B7)",
+      "group": "Local AI Stack",
+      "stack": "C17 + json-c + YAML adapters",
+      "license": "MIT",
+      "contract": "synapse.ai.manager/v1",
+      "role": "Deterministic local AI engine manager with 6 pinned YAML adapters (llama.cpp, vLLM, ComfyUI, ds4, gufo, synapse-lie), exclusive GPU/VRAM admission, conformance kit, and loopback-only bind guard."
+    },
+    {
+      "name": "synapse-download-manager (sdm · B8)",
       "group": "Local AI Stack",
       "stack": "C17 + OpenSSL + curl pipe",
       "license": "MIT",
       "contract": "synapse.sdm.fetch/v1",
-      "role": "Deterministic HuggingFace downloader with 4-stream parallel HTTP ranges, Safetensors bundles, and USB/NAS sync."
+      "role": "Deterministic HuggingFace downloader with 4-stream parallel HTTP ranges, Safetensors bundles, zombie-safe job control, and USB/NAS sync (1319/1319 tests across GCC, Clang, ASan/UBSan, TSan)."
     },
     {
       "name": "synapse-lie",
