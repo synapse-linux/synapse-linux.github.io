@@ -46,43 +46,44 @@
     <section class="page-hero">
       <div class="hero-meta">
         <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>Alpha Pre-Release</span>
-        <span>Snapshot 2026-12-26</span>
+        <span>Snapshot 2026-12-27</span>
         <span>MIT First-Party Source</span>
       </div>
       <h1>Modular semantic-layer OS, Wayland desktop, and local AI workstation</h1>
       <p class="muted">
         Deterministic Linux platform built over official Arch Linux / CachyOS binary packages,
         declarative semantic layers convertible to and from Docker/OCI images, atomic
-        <code>bootc</code> + <code>composefs</code> deployment, hardened C11/C17 headless
-        authorities, and native Qt6/QML presentation surfaces.
+        <code>bootc</code> + <code>composefs</code> deployment, multi-tier workload isolation
+        (<code>B3</code>–<code>B6</code>), hardened C11/C17 headless authorities, and native Qt6/QML
+        presentation surfaces.
       </p>
       <div class="hero-actions">
         <a class="cta-link cta-primary" href="install-manual.html">Read Install Manual →</a>
-        <a class="cta-link" href="layers.html">Explore Layers &amp; OCI</a>
-        <a class="cta-link" href="ecosystem.html">Browse 20 Components</a>
+        <a class="cta-link" href="layers.html">Explore Layers &amp; Isolation</a>
+        <a class="cta-link" href="ecosystem.html">Browse 22 Components</a>
       </div>
     </section>
 
     <section class="grid-4" aria-label="Verified architecture summary">
       <div class="card">
-        <div class="card-head"><span>Immutability</span><span class="tag tag-ok">B0 / B1 / B2</span></div>
-        <strong class="kpi-val">OCI + bootc</strong>
-        <span class="kpi-sub">OCI Image Layout v1.0.0, composefs, bootupd, and bidirectional Layer ⇄ Docker/OCI conversion.</span>
+        <div class="card-head"><span>Immutability &amp; Isolation</span><span class="tag tag-ok">B0–B6 · K0/K1</span></div>
+        <strong class="kpi-val">OCI + KVM</strong>
+        <span class="kpi-sub">14 semantic layers, bidirectional OCI/bootc, <code>synapse-scheduler</code>, <code>synapse-env</code>, <code>synapse-sandbox</code>, and <code>synapse-vm</code>.</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>Authority Chain</span><span class="tag tag-ok">C11 / C17</span></div>
+        <div class="card-head"><span>Authority &amp; Plugins</span><span class="tag tag-ok">A5 · 6 / 6 GUIs</span></div>
         <strong class="kpi-val">4-Stage</strong>
-        <span class="kpi-sub">Headless C core → versioned JSON → typed Qt6 bridge → presentation-only QML.</span>
+        <span class="kpi-sub">Headless C11/C17 core → versioned JSON → typed Qt6 bridge → QML (<code>plugin-manifest/v1</code>).</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>Documentation</span><span class="tag tag-ok">28 / 28</span></div>
+        <div class="card-head"><span>Local AI &amp; Sync</span><span class="tag tag-ok">B7 · B8</span></div>
+        <strong class="kpi-val">C17 Stack</strong>
+        <span class="kpi-sub"><code>synapse-ai</code> (6 YAML adapters, VRAM admission, loopback guard) and <code>sdm</code> (1319/1319 tests).</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Documentation</span><span class="tag tag-ok">29 / 29</span></div>
         <strong class="kpi-val">arc42 + C4</strong>
-        <span class="kpi-sub">28 first-party repositories structured with arc42, C4 DSL diagrams, ADRs, and user manuals.</span>
-      </div>
-      <div class="card">
-        <div class="card-head"><span>Localization</span><span class="tag tag-amber">Policy v1</span></div>
-        <strong class="kpi-val">64 Locales</strong>
-        <span class="kpi-sub">Deterministic <code>en_US</code> CLI/TUI, locale-neutral JSON contracts, 64 pinned GUI locales.</span>
+        <span class="kpi-sub">All first-party repos documented with arc42, C4 DSL diagrams, ADRs, user manuals, and 64 GUI locales.</span>
       </div>
     </section>
 
@@ -195,7 +196,108 @@
       </div>
     </div>
 
-    <h2 id="captures" class="sec-title"><span class="sec-num">02</span> Verified System Captures</h2>
+    <h2 id="isolation-ai-stack" class="sec-title"><span class="sec-num">02</span> Multi-Tier Isolation &amp; Local AI Stack (B3–B8)</h2>
+    <p>
+      Synapse Linux separates dependency isolation (<code>B3</code>), kernel process confinement
+      (<code>B4</code>), per-shell network isolation (<code>B5</code>), hardware-assisted QEMU/KVM
+      VMs (<code>B6</code>), and local AI lifecycle/download management (<code>B7</code>/<code>B8</code>)
+      into independent C17/Python brokers—never presenting a container or process sandbox as a VM, and
+      never promising single-iGPU passthrough merely because <code>/dev/kvm</code> exists.
+    </p>
+    <div class="diagram-card">
+      <div class="diagram-bar">
+        <span><strong>C4 Level 2 · Container Diagram</strong> — Isolation Ladder (B3–B6) &amp; Local AI Stack (B7–B8)</span>
+        <span>Structurizr DSL: <a href="data/c4-architecture.dsl"><code>data/c4-architecture.dsl</code></a></span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 960 476" role="img" aria-label="C4 Level 2 Container diagram: Local AI Manager (B7) and Model Download Engine (B8) rely on Dependency Isolation (B3) and Process Sandbox (B4); Per-Session Network (B5) and QEMU/KVM VM Broker (B6) enforce kernel and virtualization isolation against the Host Linux Kernel and KVM">
+          <defs>
+            <marker id="c4i-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="c4i-arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ok)"/>
+            </marker>
+          </defs>
+
+          <!-- System Boundary: Synapse Isolation & Local AI Stack -->
+          <rect x="20" y="18" width="920" height="316" rx="8" fill="none" stroke="var(--c4-boundary)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="36" y="322" fill="var(--muted)" font-size="11" font-weight="600">Synapse Isolation &amp; Local AI Stack (B3–B8)  [Software System]</text>
+
+          <!-- Top Row: B8 Download Manager -> B7 AI Manager -> B3 Env Manager -->
+          <g>
+            <rect x="44" y="40" width="268" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="178" y="64" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Model Download Engine (B8)</text>
+            <text x="178" y="81" text-anchor="middle" fill="var(--ok)" font-size="10">[Container: C17 · sdm]</text>
+            <text x="178" y="104" text-anchor="middle" fill="var(--muted)" font-size="10.5">4-stream ranged HTTP, SHA-256</text>
+            <text x="178" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">bundles &amp; USB/NAS sync (1319 tests)</text>
+          </g>
+
+          <g>
+            <rect x="346" y="40" width="268" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--accent-border)" stroke-width="1.6"/>
+            <text x="480" y="64" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Local AI Manager (B7)</text>
+            <text x="480" y="81" text-anchor="middle" fill="var(--accent)" font-size="10">[Container: C17 · synapse-ai]</text>
+            <text x="480" y="104" text-anchor="middle" fill="var(--muted)" font-size="10.5">6 YAML adapters, exclusive VRAM</text>
+            <text x="480" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">admission &amp; loopback-only guard</text>
+          </g>
+
+          <g>
+            <rect x="648" y="40" width="268" height="112" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="782" y="64" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Dependency Isolation (B3)</text>
+            <text x="782" y="81" text-anchor="middle" fill="var(--info)" font-size="10">[Container: Python 3 · synapse-env]</text>
+            <text x="782" y="104" text-anchor="middle" fill="var(--muted)" font-size="10.5">Weights (:ro) &amp; outputs outside envRoot;</text>
+            <text x="782" y="120" text-anchor="middle" fill="var(--muted)" font-size="10.5">stamped dependency-only-not-sandbox</text>
+          </g>
+
+          <!-- Top-Row Relationships -->
+          <line x1="312" y1="96" x2="342" y2="96" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4i-arr)"/>
+          <line x1="614" y1="96" x2="644" y2="96" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4i-arr)"/>
+
+          <!-- Bottom Row: B5 Session Net | B4 Process Sandbox | B6 VM Broker -->
+          <g>
+            <rect x="44" y="188" width="268" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="178" y="212" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Per-Session Network (B5)</text>
+            <text x="178" y="229" text-anchor="middle" fill="var(--ok)" font-size="10">[Container: C11/C17 · synapse-settings]</text>
+            <text x="178" y="252" text-anchor="middle" fill="var(--muted)" font-size="10.5">Fail-closed per-shell/window VPN,</text>
+            <text x="178" y="268" text-anchor="middle" fill="var(--muted)" font-size="10.5">Thunderbolt &amp; Tor SOCKS5h isolation</text>
+          </g>
+
+          <g>
+            <rect x="346" y="188" width="268" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="480" y="212" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Process Sandbox (B4)</text>
+            <text x="480" y="229" text-anchor="middle" fill="var(--ok)" font-size="10">[Container: C17 · synapse-sandbox]</text>
+            <text x="480" y="252" text-anchor="middle" fill="var(--muted)" font-size="10.5">NoNewPrivs, Seccomp-BPF, FD/env</text>
+            <text x="480" y="268" text-anchor="middle" fill="var(--muted)" font-size="10.5">scrub, RLIMIT_* &amp; pgid teardown</text>
+          </g>
+
+          <g>
+            <rect x="648" y="188" width="268" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--accent-border)" stroke-width="1.6"/>
+            <text x="782" y="212" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">QEMU/KVM VM Broker (B6)</text>
+            <text x="782" y="229" text-anchor="middle" fill="var(--accent)" font-size="10">[Container: C17 · synapse-vm]</text>
+            <text x="782" y="252" text-anchor="middle" fill="var(--muted)" font-size="10.5">EVP SHA-256 image pin, deny-by-default</text>
+            <text x="782" y="268" text-anchor="middle" fill="var(--muted)" font-size="10.5">consents &amp; zero-residual teardown</text>
+          </g>
+
+          <!-- Relationship: AI Manager -> Process Sandbox -->
+          <line x1="480" y1="152" x2="480" y2="184" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#c4i-arr)"/>
+
+          <!-- External System: Host Linux Kernel & KVM -->
+          <g>
+            <rect x="210" y="368" width="540" height="72" rx="6" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.5"/>
+            <text x="480" y="392" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Host Linux Kernel, cgroups/netns &amp; KVM</text>
+            <text x="480" y="409" text-anchor="middle" fill="var(--muted)" font-size="10.5">[Software System · External · Shared Host TCB (not type-1/Dom0)]</text>
+            <text x="480" y="427" text-anchor="middle" fill="var(--muted)" font-size="10">Seccomp-BPF · nftables/cgroupv2 · /dev/kvm (single-iGPU passthrough refused fail-closed)</text>
+          </g>
+
+          <!-- Kernel Enforcement Arrows -->
+          <path d="M 178 300 L 178 404 L 206 404" fill="none" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4i-arr-ok)"/>
+          <line x1="480" y1="300" x2="480" y2="364" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4i-arr-ok)"/>
+          <path d="M 782 300 L 782 404 L 754 404" fill="none" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#c4i-arr-ok)"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 id="captures" class="sec-title"><span class="sec-num">03</span> Verified System Captures</h2>
     <p class="muted">Real captures produced from qualified VM and Qt6 sessions. Click any screenshot to inspect it full-size.</p>
     <div class="grid-2">
       <figure class="capture-frame">
@@ -223,7 +325,7 @@
       </figure>
     </div>
 
-    <h2 id="directory" class="sec-title"><span class="sec-num">03</span> Documentation Directory</h2>
+    <h2 id="directory" class="sec-title"><span class="sec-num">04</span> Documentation Directory</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -278,11 +380,11 @@
         <span class="tag tag-amber">Alpha Channel</span>
       </div>
       <p>
-        Synapse Linux is currently in active pre-release (Target A Desktop Alpha + Target B OCI/bootc
-        production engine). Follow the verification harness in the
+        Synapse Linux is currently in active pre-release (Target A Desktop Alpha + Target B OCI/bootc,
+        K0/K1 scheduler, B3–B6 isolation, B7 AI Manager, and B8 Download Manager implemented and
+        offline-verified). Follow the verification harness in the
         <a href="install-manual.html#prerelease-testing">Installation &amp; Testing Manual</a>
-        to test layer composition, OCI round-trip conversion, and offline installer signature gates
-        before definitive release images are published.
+        before definitive signed release images and physical hardware qualification complete.
       </p>
     </section>
   </main>

@@ -298,26 +298,67 @@ $ python3 -B tools/oci-layers.py import-oci \
     --format json</code></pre>
     </div>
 
-    <h2 id="kernel-sched" class="sec-title"><span class="sec-num">06</span> Planned Extension: Kernel &amp; <code>sched_ext</code> Profiles (K0–K3)</h2>
+    <h2 id="kernel-sched" class="sec-title"><span class="sec-num">06</span> Kernel &amp; <code>sched_ext</code> Profiles (K0–K3)</h2>
     <div class="grid-2">
       <div class="card">
-        <div class="card-head"><span>Mutually Exclusive Kernel Layers</span><span class="tag tag-amber">Planned · K0/K1</span></div>
+        <div class="card-head"><span>Mutually Exclusive Kernel Layers</span><span class="tag tag-ok">Implemented · K0/K1</span></div>
         <p class="muted">
-          Consume official signed upstream Arch and CachyOS kernel packages — no first-party kernel
+          Consumes official signed upstream Arch and CachyOS kernel packages — no first-party kernel
           fork — modeled as exclusive <code>provides = ["kernel"]</code> layers
           (<code>kernel.arch.baseline</code>, <code>kernel.cachyos.bore</code>,
-          <code>kernel.cachyos.lts</code>) with atomic <code>bootc</code> rollback between generations.
+          <code>kernel.cachyos.lts</code>) plus <code>config.sched-ext</code> gated by
+          <code>kernel:sched_ext</code> capability.
         </p>
       </div>
       <div class="card">
-        <div class="card-head"><span>Dynamic <code>sched_ext</code> Scheduler Control</span><span class="tag tag-amber">Planned · K2/K3</span></div>
+        <div class="card-head"><span>Dynamic <code>sched_ext</code> Broker</span><span class="tag tag-ok">C17 Core · K0/K1</span></div>
         <p class="muted">
-          Bounded C17 broker + <code>synapse-settings</code> panel delegating to upstream
-          <code>scx_loader</code> (<code>scx_lavd</code>, <code>scx_bpfland</code>,
-          <code>scx_rusty</code>) with Desktop, Mobile, and Local AI presets and honest
-          <code>/sys/kernel/sched_ext/state</code> readback.
+          Hardened C17 <code>synapse-scheduler</code> (<code>src/scheduler/</code>, 7/7 tests)
+          probes <code>/sys/kernel/sched_ext/state</code> read-only and exposes versioned
+          <code>status</code> / <code>plan</code> / <code>apply</code> presets; physical hardware
+          benchmarking and full live tuning (K2/K3) remain separate hardware gates.
         </p>
       </div>
+    </div>
+
+    <h2 id="isolation-ladder" class="sec-title"><span class="sec-num">07</span> Multi-Tier Workload Isolation (B3 / B4 / B5 / B6)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Tool &amp; Stack</th>
+            <th>Enforced Boundary</th>
+            <th>Explicit Non-Claim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B3</strong></td>
+            <td><code>synapse-env</code> (Python 3)</td>
+            <td>Pinned runtime environments; refuses <code>/usr</code> system Python and separates read-only weights &amp; user outputs from mutable <code>envRoot</code>.</td>
+            <td>Stamped <code>dependency-only-not-sandbox</code>; not a hostile-code barrier.</td>
+          </tr>
+          <tr>
+            <td><strong>B4</strong></td>
+            <td><code>synapse-sandbox</code> (C17)</td>
+            <td><code>NoNewPrivs</code>, <code>PR_SET_PDEATHSIG</code>, <code>seccomp-BPF</code>, <code>RLIMIT_*</code>, FD sweep, scrubbed env, and process-group kill.</td>
+            <td>Shares host Linux kernel and any explicitly granted GPU/compositor socket; not a VM.</td>
+          </tr>
+          <tr>
+            <td><strong>B5</strong></td>
+            <td><code>synapse-settings</code> session-net (C11/C17)</td>
+            <td>Fail-closed per-shell/window VPN, Thunderbolt link-local, and Tor SOCKS5h + RFC 1929 stream isolation.</td>
+            <td>Requires explicit host network service availability; no silent clearnet fallback.</td>
+          </tr>
+          <tr>
+            <td><strong>B6</strong></td>
+            <td><code>synapse-vm</code> (C17 · QEMU/KVM)</td>
+            <td>Live OpenSSL EVP SHA-256 base-image verification, deny-by-default host consents, hardened QEMU argv, zero-residual disposable teardown.</td>
+            <td><code>not-qubes-equivalent</code>; <code>single-igpu-passthrough-not-qualified</code> (refused fail-closed).</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="maturity-bar" aria-label="Pre-release test steps toggle">
@@ -338,17 +379,17 @@ $ python3 -B tools/oci-layers.py import-oci \
     <section class="prerelease-box" data-maturity="pre-release" aria-labelledby="pre-layers-test">
       <div class="prerelease-banner">
         <span id="pre-layers-test">Pre-Release Verification Suite (Removed on GA)</span>
-        <span class="tag tag-amber">feature/oci-layers-production</span>
+        <span class="tag tag-amber">synapse-os · develop</span>
       </div>
-      <p>Run the full offline B1 regression suite (byte-reproducibility across all 5 compositions, tar/gzip round-trip, <code>docker save</code> whiteout import, 6 hostile-tar attacks, and real <code>synapse-installer</code> verification):</p>
+      <p>Run the unified offline verification suite covering SPDX licenses, Keyring Candidate A4, B1 OCI round-trip, K0/K1 scheduler, B3/B4/B6 isolation, and DESTDIR staging:</p>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Run offline B1 layer &amp; OCI verification suite</span>
+          <span>Run unified synapse-os &amp; OCI verification suites</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
-        <pre><code>$ python3 -B tests/test-oci-layers.py -v
-$ python3 -B tests/test-hardware-compositions.py
-$ bash tests/license-check.sh</code></pre>
+        <pre><code>$ make test
+$ python3 -B tests/test-oci-layers.py -v
+$ python3 -B tests/test-hardware-compositions.py</code></pre>
       </div>
     </section>
   </main>
