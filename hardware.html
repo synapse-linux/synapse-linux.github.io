@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Synapse Linux hardware profiles: Apple MacBook9,1, AMD Strix Halo Bosgame M5 and ASUS ROG Flow Z13-KJP, NVIDIA DGX Spark, and diagnostic BIOS targets.">
+  <title>SYNAPSE-HARDWARE(7) — Target Hardware Matrix</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/synapse-retro.css">
+  <script src="assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="term-chrome">
+    <div class="status-strip">
+      <div class="status-left">
+        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
+        <span class="badge badge-ok">DMI-GATED PROFILES</span>
+        <span>ISA: x86-64-baseline + ARM64</span>
+      </div>
+      <div class="status-right">
+        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
+        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Primary navigation">
+      <a href="index.html">[00] INDEX</a>
+      <a href="layers.html">[01] LAYERS &amp; OCI</a>
+      <a href="install-manual.html">[02] INSTALL &amp; MANUAL</a>
+      <a href="ecosystem.html">[03] ECOSYSTEM</a>
+      <a href="hardware.html" aria-current="page">[04] HARDWARE</a>
+      <a href="template-spec.html">[05] TEMPLATE SPEC</a>
+      <span class="nav-sep">|</span>
+      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="man-header">
+      <div class="man-bar">
+        <span>SYNAPSE-HARDWARE(7)</span>
+        <span>Hardware Support &amp; Qualification Matrix</span>
+        <span>2026-12-26</span>
+      </div>
+      <h1>Hardware Target Matrix</h1>
+      <p class="muted">
+        Hardware enablement lives in destination-resolved semantic layers gated by exact Linux
+        DMI identity (<code>sys_vendor</code>, <code>product_name</code>, <code>board_name</code>).
+        Unsupported or ambiguous hardware identities fail closed instead of guessing drivers.
+      </p>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Target Machine</th>
+            <th>Arch / GPU / NPU</th>
+            <th>Layer ID</th>
+            <th>Key Enablement</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Apple MacBook9,1 (12" Retina)</strong></td>
+            <td><code>x86-64-baseline</code> · Intel i915</td>
+            <td><code>hardware.apple-intel.macbook9-1</code></td>
+            <td><code>snd-hda-codec-cs420x</code> (CS4208), <code>applespi</code>, BCM4350 Wi-Fi, HiDPI 1.5x, baseline VT resize helper</td>
+            <td><span class="badge badge-ok">ALPHA BASELINE</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bosgame M5 (AXB35-02)</strong></td>
+            <td><code>x86_64</code> · AMD Strix Halo (<code>gfx1151</code>) + XDNA2</td>
+            <td><code>hardware.bosgame.m5</code></td>
+            <td>Shared <code>hardware.amd.strix-halo</code>, fan/EC module <code>ec_su_axb35</code>, unified memory AI profile, optional <code>experience.dev.bosgame-m5</code></td>
+            <td><span class="badge badge-amber">LAYER &amp; OCI READY</span></td>
+          </tr>
+          <tr>
+            <td><strong>ASUS ROG Flow Z13-KJP (GZ302EAC)</strong></td>
+            <td><code>x86_64</code> · AMD Strix Halo (<code>gfx1151</code>) + XDNA2</td>
+            <td><code>hardware.asus.flow-z13-kjp</code></td>
+            <td>Shared <code>hardware.amd.strix-halo</code>, <code>asus_nb_wmi</code>, <code>mt7925e</code> Wi-Fi, USB4 PM, optional <code>experience.dev.flow-z13-kjp</code></td>
+            <td><span class="badge badge-amber">LAYER &amp; OCI READY</span></td>
+          </tr>
+          <tr>
+            <td><strong>NVIDIA DGX Spark (GB10)</strong></td>
+            <td><code>aarch64</code> (ARMv8-A) · CUDA SM 12.1</td>
+            <td>Fleet node (<code>libsynapse-mdns</code>, <code>continuity</code>, <code>synapse-lie</code>)</td>
+            <td>Dual-arch C17 discovery &amp; continuity daemons, CUDA SM 12.1 shared tensor ops in <code>synapse-lie</code></td>
+            <td><span class="badge badge-amber">FLEET NODE</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sony VAIO VGN-SZ3VP</strong></td>
+            <td><code>x86-64-baseline</code> (BIOS / 3 GB RAM)</td>
+            <td><code>diagnostic-x86_64</code></td>
+            <td>Read-only live diagnostic image enforcing strict baseline x86-64 ISA compatibility</td>
+            <td><span class="badge badge-ok">DIAGNOSTIC</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRERELEASE-TESTING-ONLY: remove when definitive build ships -->
+    <section class="prerelease-box" data-maturity="pre-release" aria-labelledby="pre-hw-detect">
+      <div class="prerelease-banner">
+        <span id="pre-hw-detect">[PRE-RELEASE TESTING ONLY — REMOVE ON GA]</span>
+        <span>SIMULATE DMI DETECTION OFFLINE</span>
+      </div>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>Inspect hardware detection against live /sys/class/dmi/id or a fixture directory</span>
+          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+        </div>
+        <pre><code>$ python3 -B synapse-os/tools/compose-layers.py \
+    --repo synapse-os \
+    --installation-plan \
+    --format json</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="term-footer">
+    <div class="footer-inner">
+      <span>SYNAPSE::LINUX // Hardware Target Matrix · MIT License</span>
+      <span><a href="ecosystem.html">&lt;- Ecosystem</a> · <a href="template-spec.html">Next: Template Spec -&gt;</a></span>
+    </div>
+  </footer>
+</body>
+</html>

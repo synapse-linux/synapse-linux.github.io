@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Synapse Linux semantic layers, OCI + bootc + composefs immutability (ADR B0), and bidirectional Synapse layer <-> Docker/OCI conversion (B1/B2).">
+  <title>SYNAPSE-LAYERS(7) — Semantic Layers &amp; Docker/OCI Interoperability</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/synapse-retro.css">
+  <script src="assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="term-chrome">
+    <div class="status-strip">
+      <div class="status-left">
+        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
+        <span class="badge badge-ok">ADR B0: OCI + BOOTC + COMPOSEFS</span>
+        <span>ENGINE: tools/oci-layers.py</span>
+      </div>
+      <div class="status-right">
+        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
+        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Primary navigation">
+      <a href="index.html">[00] INDEX</a>
+      <a href="layers.html" aria-current="page">[01] LAYERS &amp; OCI</a>
+      <a href="install-manual.html">[02] INSTALL &amp; MANUAL</a>
+      <a href="ecosystem.html">[03] ECOSYSTEM</a>
+      <a href="hardware.html">[04] HARDWARE</a>
+      <a href="template-spec.html">[05] TEMPLATE SPEC</a>
+      <span class="nav-sep">|</span>
+      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="ga-notice" role="status">
+      [GA PREVIEW ACTIVE] Pre-release testing blocks are hidden. Press [P] to show them again.
+    </div>
+
+    <section class="man-header">
+      <div class="man-bar">
+        <span>SYNAPSE-LAYERS(7)</span>
+        <span>Target B Architecture (B0 / B1 / B2)</span>
+        <span>2026-12-26</span>
+      </div>
+      <h1>Semantic Layers &amp; Bidirectional Docker/OCI Immutability</h1>
+      <p class="muted">
+        Synapse Linux immutability is modeled on standard <strong>OCI container images + <code>bootc</code> + <code>composefs</code></strong>,
+        not NixOS. Semantic layers compose declaratively above Arch/CachyOS packages and convert cleanly
+        in both directions between Synapse layers and Docker/OCI images.
+      </p>
+    </section>
+
+    <h2>01 // WHY OCI + BOOTC (AND NOT NIXOS)</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><span>SELECTED BACKEND (ADR B0)</span><span class="badge badge-ok">ACCEPTED</span></div>
+        <ul>
+          <li><strong>OCI Image Layout v1.0.0:</strong> standard content-addressed manifest, config, and PAX tar layer blobs verified by SHA-256 and detached Ed25519 signature.</li>
+          <li><strong><code>bootc</code> + <code>composefs</code> + <code>bootupd</code>:</strong> atomic A/B/C generational switches with boot counting and automatic rollback on failed boot while preserving <code>/home</code> and <code>/var</code>.</li>
+          <li><strong>Native Arch/CachyOS binary continuity:</strong> keeps official signed upstream packages and <code>x86-64-baseline</code> PKGBUILDs without introducing a second functional package store.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>SEMANTIC GRAPH ABOVE OCI</span><span class="badge badge-amber">B1 ENGINE</span></div>
+        <ul>
+          <li>Each layer declares <code>id</code>, <code>type</code>, <code>requires</code>, <code>provides</code>, <code>conflicts</code>, <code>packages.x86_64</code>, and <code>overlay/</code> in <code>layer.toml</code>.</li>
+          <li><code>tools/compose-layers.py</code> rejects missing dependencies, duplicate capabilities, conflicting hardware layers, and overlay file collisions before any image is built.</li>
+          <li><code>tools/oci-layers.py</code> preserves all Synapse metadata inside canonical <code>org.synapse.layer.*</code> OCI annotations and emits a reproducible <code>Containerfile</code> + <code>sbom.json</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>02 // BIDIRECTIONAL PIPELINE: SYNAPSE LAYER &lt;-&gt; DOCKER / OCI</h2>
+    <pre class="diagram-ascii">  [layers/&lt;id&gt;/layer.toml + packages.x86_64 + overlay/]
+                          |
+         export-oci       |       import-oci (fail-closed)
+    (PAX tar, mtime=0,    |   (OCI Layout v1.0.0 OR docker save tar,
+     uid=0, deterministic)|    whiteouts .wh.*, zero hook execution)
+                          v
+  +-------------------------------------------------------------------+
+  | OCI Image Layout v1.0.0  +  Containerfile  +  sbom.json           |
+  |   oci/oci-layout · oci/index.json · oci/blobs/sha256/&lt;digest&gt;     |
+  +-------------------------------+-----------------------------------+
+                                  |
+                  Ed25519 sign (release.json v2 + release.sig)
+                                  v
+  +-------------------------------------------------------------------+
+  | synapse-installer verify-release / plan / apply                   |
+  |   DMI guard · O_EXCL disk lock · planSha256 anti-TOCTOU · bootc   |
+  +-------------------------------------------------------------------+</pre>
+
+    <h2>03 // EXPORT: SYNAPSE LAYER OR COMPOSITION -&gt; OCI + CONTAINERFILE</h2>
+    <p>
+      Export produces byte-identical digests across independent runs (normalized PAX headers,
+      <code>mtime=0</code>, <code>uid=0</code>, <code>gid=0</code>, sorted paths). The output directory
+      is directly consumable by Docker/Podman (via <code>Containerfile</code>) and by
+      <code>synapse-installer --verify-blobs</code> (via <code>oci/</code> and <code>oci-manifest.json</code>).
+    </p>
+    <div class="cmd-block">
+      <div class="cmd-top">
+        <span>Export a full hardware composition to OCI Image Layout v1.0.0 + Containerfile</span>
+        <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+      </div>
+      <pre><code>$ python3 -B tools/oci-layers.py export-oci \
+    --repo . \
+    --composition compositions/dev-flow-z13-kjp.toml \
+    --output /tmp/synapse-z13-oci \
+    --format json</code></pre>
+    </div>
+
+    <h2>04 // IMPORT: DOCKER / OCI IMAGE -&gt; SYNAPSE SEMANTIC LAYER</h2>
+    <p>
+      <code>import-oci</code> ingests either an OCI Image Layout directory or a <code>docker save</code>
+      tar archive and turns it into a declarative Synapse layer (<code>layer.toml</code>,
+      <code>packages.x86_64</code>, <code>overlay/</code>, <code>import-provenance.json</code>).
+      Container <code>ENTRYPOINT</code>/<code>CMD</code>/hooks are never executed.
+    </p>
+    <div class="cmd-block">
+      <div class="cmd-top">
+        <span>Import a Docker image archive as an experience layer</span>
+        <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+      </div>
+      <pre><code>$ docker save my-dev-tools:latest -o /tmp/my-dev-tools.tar
+$ python3 -B tools/oci-layers.py import-oci \
+    --source /tmp/my-dev-tools.tar \
+    --output layers/experience.my-dev-tools \
+    --layer-id experience.my-dev-tools \
+    --layer-type experience \
+    --requires base \
+    --format json</code></pre>
+    </div>
+
+    <h3>Fail-Closed Import Security Gates</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Threat Class</th>
+            <th>Enforcement Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Blob tampering / remote fetch</td>
+            <td>SHA-256 + exact byte length verified before extraction; descriptors with <code>urls</code> or inline <code>data</code> rejected.</td>
+          </tr>
+          <tr>
+            <td>Path traversal &amp; link escapes</td>
+            <td>Absolute paths, <code>..</code> segments, symlink ancestor traversal, relative symlink root escapes, and unsafe hardlinks rejected.</td>
+          </tr>
+          <tr>
+            <td>Privilege escalation &amp; special nodes</td>
+            <td><code>CHR</code>/<code>BLK</code> device nodes and FIFOs always rejected; <code>setuid</code>/<code>setgid</code> bits rejected unless explicitly opted in.</td>
+          </tr>
+          <tr>
+            <td>Resource exhaustion &amp; whiteouts</td>
+            <td>Hard caps on file count (20,000) and extracted size (512 MiB); OCI whiteouts (<code>.wh.*</code>, <code>.wh..wh..opq</code>) applied cleanly and never leaked.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>05 // DRY-RUN PLANNING &amp; RUNTIME INSPECTION</h2>
+    <div class="cmd-block">
+      <div class="cmd-top">
+        <span>Plan adding an experience layer without mutating repository or system state</span>
+        <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+      </div>
+      <pre><code>$ synapse-layers plan \
+    --repo /path/to/synapse-os \
+    --composition compositions/hardware-bosgame-m5.toml \
+    --add-layer experience.dev.bosgame-m5 \
+    --format json</code></pre>
+    </div>
+
+    <!-- PRERELEASE-TESTING-ONLY: remove when definitive build ships -->
+    <section class="prerelease-box" data-maturity="pre-release" aria-labelledby="pre-layers-test">
+      <div class="prerelease-banner">
+        <span id="pre-layers-test">[PRE-RELEASE TESTING ONLY — REMOVE ON GA]</span>
+        <span>VERIFICATION COMMANDS FOR FEATURE/OCI-LAYERS-PRODUCTION</span>
+      </div>
+      <p>Run the full offline B1 regression suite (byte-reproducibility across all 5 compositions, tar/gzip round-trip, <code>docker save</code> whiteout import, 6 hostile-tar attacks, and real <code>synapse-installer</code> verification):</p>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>Run offline B1 layer &amp; OCI verification suite</span>
+          <button class="ctrl-btn" type="button" data-action="copy-code">[COPY]</button>
+        </div>
+        <pre><code>$ python3 -B tests/test-oci-layers.py -v
+$ python3 -B tests/test-hardware-compositions.py
+$ bash tests/license-check.sh</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="term-footer">
+    <div class="footer-inner">
+      <span>SYNAPSE::LINUX // ADR-0001 B0/B1/B2 · MIT License</span>
+      <span><a href="index.html">Index</a> · <a href="install-manual.html">Next: Install Manual -&gt;</a></span>
+    </div>
+  </footer>
+</body>
+</html>

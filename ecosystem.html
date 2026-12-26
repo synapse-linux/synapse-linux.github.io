@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Searchable inventory of Synapse Linux first-party repositories, contracts, stacks, and licenses.">
+  <title>SYNAPSE-ECOSYSTEM(7) — Component Inventory</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/synapse-retro.css">
+  <script src="assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="term-chrome">
+    <div class="status-strip">
+      <div class="status-left">
+        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
+        <span class="badge badge-ok">DATA: data/ecosystem.json</span>
+        <span>PRESS [/] TO FILTER</span>
+      </div>
+      <div class="status-right">
+        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
+        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Primary navigation">
+      <a href="index.html">[00] INDEX</a>
+      <a href="layers.html">[01] LAYERS &amp; OCI</a>
+      <a href="install-manual.html">[02] INSTALL &amp; MANUAL</a>
+      <a href="ecosystem.html" aria-current="page">[03] ECOSYSTEM</a>
+      <a href="hardware.html">[04] HARDWARE</a>
+      <a href="template-spec.html">[05] TEMPLATE SPEC</a>
+      <span class="nav-sep">|</span>
+      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="man-header">
+      <div class="man-bar">
+        <span>SYNAPSE-ECOSYSTEM(7)</span>
+        <span>Component &amp; Contract Directory</span>
+        <span>2026-12-26</span>
+      </div>
+      <h1>First-Party Component Inventory</h1>
+      <p class="muted">
+        Rendered directly from <a href="data/ecosystem.json"><code>data/ecosystem.json</code></a>.
+        All first-party Synapse applications and runtime libraries follow the MIT License policy
+        and the 4-stage headless-core boundary; upstream forks preserve their original licenses.
+      </p>
+    </section>
+
+    <div class="filter-bar" role="search" aria-label="Filter ecosystem components">
+      <input id="eco-search" type="search" placeholder="[/] Filter by component, stack, contract, or role..." aria-label="Filter components">
+      <select id="eco-group" aria-label="Filter by subsystem group">
+        <option value="all">ALL GROUPS</option>
+        <option value="OS &amp; Immutability">OS &amp; Immutability</option>
+        <option value="Core Libraries">Core Libraries</option>
+        <option value="Desktop &amp; Wayland">Desktop &amp; Wayland</option>
+        <option value="System Applications">System Applications</option>
+        <option value="Knowledge &amp; Authoring">Knowledge &amp; Authoring</option>
+        <option value="Media">Media</option>
+        <option value="Local AI Stack">Local AI Stack</option>
+      </select>
+    </div>
+    <p id="eco-status" class="muted" role="status">Loading data/ecosystem.json...</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Group</th>
+            <th>Stack</th>
+            <th>License</th>
+            <th>Primary Contract</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="ecosystem-tbody">
+          <tr>
+            <td colspan="6" class="muted">Enable JavaScript to filter interactively, or read <a href="data/ecosystem.json">data/ecosystem.json</a> directly.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="term-footer">
+    <div class="footer-inner">
+      <span>SYNAPSE::LINUX // Ecosystem Inventory · MIT License</span>
+      <span><a href="install-manual.html">&lt;- Install Manual</a> · <a href="hardware.html">Next: Hardware -&gt;</a></span>
+    </div>
+  </footer>
+</body>
+</html>

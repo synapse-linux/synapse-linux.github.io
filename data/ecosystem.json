@@ -1,0 +1,166 @@
+{
+  "schema": "synapse.website.ecosystem/v1",
+  "updated": "2026-12-26",
+  "components": [
+    {
+      "name": "synapse-os",
+      "group": "OS & Immutability",
+      "stack": "Python 3 / Shell / ArchISO / QML",
+      "license": "MIT (mixed default)",
+      "contract": "synapse.layers.oci-export/v1",
+      "role": "Semantic layer composer, bidirectional Synapse <-> Docker/OCI engine (B1), Keyring A4, OOBE, and hardware profiles."
+    },
+    {
+      "name": "synapse-installer",
+      "group": "OS & Immutability",
+      "stack": "C17 / OpenSSL / json-c",
+      "license": "MIT",
+      "contract": "synapse.install.release/v2",
+      "role": "Offline Ed25519 + OCI Image Layout v1.0.0 verifier, DMI/disk planner, and bootc/composefs deployer (B2)."
+    },
+    {
+      "name": "libsynapse-core",
+      "group": "Core Libraries",
+      "stack": "C11",
+      "license": "MIT",
+      "contract": "libsynapse-core.so.0",
+      "role": "Shared bounded I/O, atomic rename, JSON escaping, XDG resolution, and non-blocking special-file guard."
+    },
+    {
+      "name": "libsynapse-mdns",
+      "group": "Core Libraries",
+      "stack": "C17 (x86_64 & aarch64)",
+      "license": "MIT",
+      "contract": "libsynapse-mdns.so.1",
+      "role": "Policy-free DNS-SD/mDNS discovery wrapper over Avahi for Continuity and local AI fleet nodes."
+    },
+    {
+      "name": "synapse-hyprland",
+      "group": "Desktop & Wayland",
+      "stack": "C++23 (fork v0.56.2)",
+      "license": "BSD-3-Clause",
+      "contract": "Wayland / Lua config",
+      "role": "Wayland compositor fork with Intel i915 memory reductions and native Lua configuration."
+    },
+    {
+      "name": "synapse-quickshell",
+      "group": "Desktop & Wayland",
+      "stack": "C++20 / Qt6 / QML (fork v0.3.1)",
+      "license": "LGPL-3.0",
+      "contract": "synapse.graphical-plugin-manifest/v1",
+      "role": "Shell host runtime with deterministic build IDs, optional software scenegraph, and typed plugin panels."
+    },
+    {
+      "name": "synapse-greeter",
+      "group": "Desktop & Wayland",
+      "stack": "C17 + C++17 / QML",
+      "license": "MIT",
+      "contract": "greetd IPC",
+      "role": "Independent Wayland login greeter with bounded secret handling and read-only account discovery."
+    },
+    {
+      "name": "synapse-workspaces",
+      "group": "Desktop & Wayland",
+      "stack": "C17",
+      "license": "MIT",
+      "contract": "synapse.workspaces.status/v1",
+      "role": "Authoritative 4x8 desktop topology broker and dedicated ephemeral fullscreen transaction handler."
+    },
+    {
+      "name": "synapse-surface",
+      "group": "Desktop & Wayland",
+      "stack": "C17 / GTK3 Layer Shell / VTE",
+      "license": "MIT",
+      "contract": "synapse.surface.provider/v1",
+      "role": "Top-edge terminal drawer hosting the Herdr workspace manager (v0.1.0-alpha.6)."
+    },
+    {
+      "name": "synapse-shortcuts",
+      "group": "Desktop & Wayland",
+      "stack": "C11",
+      "license": "MIT",
+      "contract": "synapse.shortcuts/v2",
+      "role": "Opaque action-ID shortcut catalog and conflict auditor."
+    },
+    {
+      "name": "synapse-apps / input / theme",
+      "group": "Desktop & Wayland",
+      "stack": "C11",
+      "license": "MIT",
+      "contract": "synapse.themes/v3",
+      "role": "Headless application launcher catalog, trackpad gesture authority, and atomic 23-theme switcher."
+    },
+    {
+      "name": "synapse-files + files-index",
+      "group": "System Applications",
+      "stack": "C11/C17 + Qt6 QML + SQLite",
+      "license": "MIT",
+      "contract": "64 locales / CLI+TUI+GUI",
+      "role": "Confirmation-gated file manager with atomic batch rename, 6 views, and optional metadata-only index."
+    },
+    {
+      "name": "synapse-monitor + memory",
+      "group": "System Applications",
+      "stack": "C17 + Qt6 QML",
+      "license": "MIT",
+      "contract": "read-only + Prometheus",
+      "role": "Strictly read-only system/GPU/security inspector and PSS/VRAM/GTT memory tools."
+    },
+    {
+      "name": "synapse-settings + goxlr",
+      "group": "System Applications",
+      "stack": "C11/C17 + Qt6 QML + libusb",
+      "license": "MIT",
+      "contract": "synapse.settings.audio.popup/v1",
+      "role": "Compensated PipeWire audio routing, system settings, and native C17 USB GoXLR mixer provider."
+    },
+    {
+      "name": "synapse-continuity",
+      "group": "System Applications",
+      "stack": "C17 (x86_64 & aarch64)",
+      "license": "MIT",
+      "contract": "mDNS + Wayland / EIS",
+      "role": "Cross-device clipboard, file transfer, media control, and input sharing daemon."
+    },
+    {
+      "name": "synapse-knowledge + doc + editor + chart",
+      "group": "Knowledge & Authoring",
+      "stack": "C17 + SQLite FTS5 + Qt6 Widgets",
+      "license": "MIT",
+      "contract": "synapse.knowledge.graph/v1",
+      "role": "Vault indexing, lossless byte-range Markdown editing, offline doc reader, and C4/Structurizr diagrams."
+    },
+    {
+      "name": "synapse-video + video-gui",
+      "group": "Media",
+      "stack": "Python 3.11 + bwrap/systemd + Qt6",
+      "license": "MIT",
+      "contract": "bwrap 7-ns sandbox",
+      "role": "Sandboxed non-linear silence-cut video editor with content-addressed storage and rational time."
+    },
+    {
+      "name": "synapse-download-manager (sdm)",
+      "group": "Local AI Stack",
+      "stack": "C17 + OpenSSL + curl pipe",
+      "license": "MIT",
+      "contract": "synapse.sdm.fetch/v1",
+      "role": "Deterministic HuggingFace downloader with 4-stream parallel HTTP ranges, Safetensors bundles, and USB/NAS sync."
+    },
+    {
+      "name": "synapse-lie",
+      "group": "Local AI Stack",
+      "stack": "C17 / C++20 HIP / CUDA / XDNA2",
+      "license": "MIT",
+      "contract": "OpenAI API + /actuator",
+      "role": "Local LLM inference engine (Strix Halo/Point, DGX Spark, XDNA2) and persistent coding agent lie-agent (separate sub-site)."
+    },
+    {
+      "name": "herdr-monitor",
+      "group": "Local AI Stack",
+      "stack": "Python 3 stdlib",
+      "license": "MIT",
+      "contract": "herdr-plugin.toml",
+      "role": "Read-only Herdr plugin polling local/LAN inference backends without inventing missing metrics."
+    }
+  ]
+}

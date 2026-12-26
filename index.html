@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Synapse Linux: deterministic modular Linux distribution with semantic layers, OCI/bootc immutability, C17/Qt6 desktop suite, and local AI stack.">
+  <title>SYNAPSE(7) — Synapse Linux Technical Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/synapse-retro.css">
+  <script src="assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="term-chrome">
+    <div class="status-strip">
+      <div class="status-left">
+        <a class="brand-tag" href="index.html">SYNAPSE<span class="accent">::</span>LINUX</a>
+        <span class="badge badge-amber">CHANNEL: ALPHA / PRE-RELEASE</span>
+        <span>SNAPSHOT: 2026-12-26</span>
+      </div>
+      <div class="status-right">
+        <span>KEYS: [T] THEME · [P] GA PREVIEW · [G+H/L/I/E/W/S] JUMP</span>
+        <button class="ctrl-btn" type="button" data-action="toggle-maturity" aria-pressed="false">[P] VIEW: PRE-RELEASE</button>
+        <button class="ctrl-btn" type="button" data-action="toggle-theme" aria-pressed="false">[T] THEME: DARK</button>
+      </div>
+    </div>
+    <nav class="nav-strip" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">[00] INDEX</a>
+      <a href="layers.html">[01] LAYERS &amp; OCI</a>
+      <a href="install-manual.html">[02] INSTALL &amp; MANUAL</a>
+      <a href="ecosystem.html">[03] ECOSYSTEM</a>
+      <a href="hardware.html">[04] HARDWARE</a>
+      <a href="template-spec.html">[05] TEMPLATE SPEC</a>
+      <span class="nav-sep">|</span>
+      <a href="https://synapse-linux.github.io/synapse-lie/">SYNAPSE::LIE ↗</a>
+      <a href="https://github.com/synapse-linux">GITHUB ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="ga-notice" role="status">
+      [GA PREVIEW ACTIVE] Pre-release testing blocks are hidden. Press [P] or click VIEW: GA PREVIEW to restore embryonic test steps.
+    </div>
+
+    <section class="man-header">
+      <div class="man-bar">
+        <span>SYNAPSE(7)</span>
+        <span>Synapse Linux System Manual</span>
+        <span>2026-12-26</span>
+      </div>
+      <h1>synapse-linux — modular semantic-layer OS, Wayland desktop, and local AI workstation</h1>
+      <p class="muted">
+        Deterministic Linux platform built over official Arch Linux / CachyOS binary packages,
+        declarative semantic layers convertible to and from Docker/OCI images, atomic
+        <code>bootc</code> + <code>composefs</code> deployment, hardened C11/C17 headless authorities,
+        and native Qt6/QML presentation surfaces.
+      </p>
+    </section>
+
+    <section class="grid-4" aria-label="Verified system state">
+      <div class="panel">
+        <div class="panel-head"><span>ARCHITECTURE</span><span class="badge badge-ok">B0/B1/B2</span></div>
+        <strong class="kpi-val">OCI + bootc</strong>
+        <span class="kpi-sub">OCI Image Layout v1.0.0, composefs, systemd-boot/bootupd, bidirectional Layer &lt;-&gt; Docker/OCI.</span>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>AUTHORITY CHAIN</span><span class="badge badge-ok">C11/C17</span></div>
+        <strong class="kpi-val">4-STAGE</strong>
+        <span class="kpi-sub">Headless C core -&gt; versioned JSON -&gt; typed Qt6 bridge -&gt; presentation-only QML.</span>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>FIRST-PARTY DOCS</span><span class="badge badge-ok">28/28</span></div>
+        <strong class="kpi-val">arc42 + C4</strong>
+        <span class="kpi-sub">28 first-party repositories migrated to arc42, C4 DSL, ADRs, and screenshot-driven manuals.</span>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>LOCALIZATION</span><span class="badge badge-amber">POLICY v1</span></div>
+        <strong class="kpi-val">64 LOCALES</strong>
+        <span class="kpi-sub">Deterministic en_US CLI/TUI, locale-neutral JSON contracts, 64 pinned GUI locales.</span>
+      </div>
+    </section>
+
+    <h2>01 // INVARIANT AUTHORITY BOUNDARY</h2>
+    <p>
+      Every first-party application and system service keeps operational authority outside the
+      graphical shell. CLI and TUI interfaces remain usable over SSH, TTY, and recovery consoles
+      without Wayland or a desktop session.
+    </p>
+    <pre class="diagram-ascii">+-----------------------------+      fixed argv       +---------------------------+
+| Headless C11 / C17 Core     | --------------------&gt; | Versioned JSON / NDJSON   |
+| (en_US CLI/TUI, plan/apply, |   zero shell eval,    | (locale-neutral /v1../v3, |
+|  CAS SHA-256, atomic rename)|   FD/pipe secrets     |  strict schema bounds)    |
++-----------------------------+                       +-------------+-------------+
+                                                                    |
+                                                                    v
++-----------------------------+   typed projections   +---------------------------+
+| QML / Quickshell / Qt6 UI   | &lt;-------------------- | Owned C++17 / Qt6 Bridge  |
+| (presentation only, 64 i18n,|   zero raw IPC or     | (bounded I/O, validation, |
+|  graphical plugin manifest) |   command discovery   |  state/confirm ownership) |
++-----------------------------+                       +---------------------------+</pre>
+
+    <h2>02 // SYSTEM CAPTURE SAMPLES (VERIFIED ARTIFACTS)</h2>
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>CAPTURE: wayland-monitor-live.png</span>
+          <span class="badge badge-ok">REAL VM WAYLAND PIXELS</span>
+        </div>
+        <img src="assets/captures/wayland-monitor-live.png" alt="Synapse Monitor GUI running live inside Hyprland on the candidate LiveISO">
+        <figcaption>
+          <code>synapse-monitor-gui</code> rendered live inside Hyprland (1280x800, ISO-R4 candidate VM, 2026-10-27):
+          strictly read-only process/CPU/memory/GPU inspector using JetBrains Mono.
+        </figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>CAPTURE: settings-audio-goxlr.png</span>
+          <span class="badge badge-ok">REAL QT6 CAPTURE</span>
+        </div>
+        <img src="assets/captures/settings-audio-goxlr.png" alt="Synapse Settings Audio and GoXLR provider control panel">
+        <figcaption>
+          <code>synapse-settings</code> Audio &amp; GoXLR section (en_US, typed provider projection, bounded
+          plan/setter mutations, zero hardware readback fabrication).
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2>03 // QUICK DIRECTORY</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Path</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>[01] Layers &amp; OCI</strong></td>
+            <td><a href="layers.html">layers.html</a></td>
+            <td>ADR B0 (OCI + bootc + composefs vs NixOS), bidirectional <code>Synapse layer &lt;-&gt; Docker/OCI</code> engine (<code>tools/oci-layers.py</code>), <code>Containerfile</code> export, fail-closed <code>docker save</code> import.</td>
+          </tr>
+          <tr>
+            <td><strong>[02] Install &amp; Manual</strong></td>
+            <td><a href="install-manual.html">install-manual.html</a></td>
+            <td>Step-by-step installation guide with real OOBE/desktop screenshots, explicit <code>[TODO: CAPTURE]</code> slots, and marked pre-release testing steps removable at GA.</td>
+          </tr>
+          <tr>
+            <td><strong>[03] Ecosystem</strong></td>
+            <td><a href="ecosystem.html">ecosystem.html</a></td>
+            <td>Searchable inventory of core libraries, Wayland compositor/shell, system apps, knowledge/media suites, <code>sdm</code>, and local AI components.</td>
+          </tr>
+          <tr>
+            <td><strong>[04] Hardware</strong></td>
+            <td><a href="hardware.html">hardware.html</a></td>
+            <td>Qualified and in-progress profiles: Apple MacBook9,1, AMD Strix Halo (Bosgame M5, ASUS ROG Flow Z13-KJP), NVIDIA DGX Spark (ARM64), diagnostic BIOS targets.</td>
+          </tr>
+          <tr>
+            <td><strong>[05] Template Spec</strong></td>
+            <td><a href="template-spec.html">template-spec.html</a></td>
+            <td>Shared <code>synapse-retro-ui/v1</code> design contract for unifying <code>synapse-linux.github.io</code>, <code>synapse-lie</code>, and all future product manuals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRERELEASE-TESTING-ONLY: remove when definitive build ships -->
+    <section class="prerelease-box" data-maturity="pre-release" aria-labelledby="pre-index-title">
+      <div class="prerelease-banner">
+        <span id="pre-index-title">[PRE-RELEASE TESTING ONLY — REMOVE ON GA]</span>
+        <span>ACTIVE DEVELOPMENT CHANNELS</span>
+      </div>
+      <p>
+        Synapse Linux is currently in active pre-release (Target A Desktop Alpha + Target B OCI/bootc
+        production engine). Use the dedicated verification commands in
+        <a href="install-manual.html#prerelease-testing">the Installation &amp; Testing Manual</a>
+        to exercise layer composition, OCI round-trip conversion, and offline installer signature gates
+        before definitive release images are published.
+      </p>
+    </section>
+  </main>
+
+  <footer class="term-footer">
+    <div class="footer-inner">
+      <span>SYNAPSE::LINUX // First-party site code &amp; template: MIT License · Zero external CDNs</span>
+      <span><a href="install-manual.html">Manual</a> · <a href="template-spec.html">Template Spec</a> · <a href="https://synapse-linux.github.io/synapse-lie/">synapse-lie ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
