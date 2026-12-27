@@ -177,25 +177,40 @@ $ synapse-installer/build/synapse-installer verify-release \
     --trust-key /etc/synapse/release-signing.pub \
     --verify-blobs \
     --disk /dev/nvme0n1 \
-    --format json</code></pre>
+    --format json
+# Or on the Alpha live ISO (Btrfs @factory path):
+$ sudo /usr/local/bin/synapse-install plan</code></pre>
       </div>
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>step02-plan-disk.png</span>
+          <span class="tag tag-ok">Real QEMU UEFI / Wayland</span>
+        </div>
+        <img src="assets/captures/step02-plan-disk.png" alt="Live Synapse Linux installer terminal running lsblk and synapse-install plan on a 20 GiB virtio target disk, showing GPT + 512 MiB ESP + Btrfs subvolumes and zero writes performed">
+        <figcaption>
+          Step 2 — Live QEMU UEFI VM capture of <code>lsblk</code> and read-only
+          <code>synapse-install plan</code> on <code>/dev/vda</code> (20 GiB virtio target,
+          GPT + 512 MiB ESP + Btrfs <code>@/@home/@var/@srv/@snapshots/@factory</code>, zero writes).
+        </figcaption>
+      </figure>
     </article>
 
     <article class="step-card" id="step-3">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 3</span> Atomic Apply via bootc + composefs</span>
-        <span class="tag tag-warn">Destructive on Target Disk</span>
+        <span class="step-title"><span class="step-pill">Step 3</span> Atomic Apply (bootc / Btrfs @factory) on Target Disk</span>
+        <span class="tag tag-ok">Real QEMU Apply Captured</span>
       </div>
       <p>
-        Pass the exact <code>planSha256</code> returned in Step 2. At mutation time,
-        <code>synapse-installer</code> acquires a per-device <code>flock</code>, restages verified
-        OCI blobs in a private directory, rechecks the disk sequence and <code>planSha256</code>,
-        and invokes <code>/usr/bin/bootc install to-disk --composefs-backend</code> using the
-        signed <code>release/v2</code> filesystem, bootloader, and kernel arguments.
+        Pass the exact <code>planSha256</code> (or exact disk wipe confirmation on the Alpha live
+        ISO) returned in Step 2. At mutation time, the installer acquires a per-device lock,
+        rechecks the target disk identity, writes the GPT + ESP + root layout (<code>bootc install
+        to-disk --composefs-backend</code> on Target B, or Btrfs subvolumes + read-only
+        <code>@factory</code> baseline + UEFI/BIOS GRUB on Alpha), and exits cleanly with
+        <code>EXIT=0</code>.
       </p>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Apply verified OCI image to whole target disk</span>
+          <span>Apply verified image to whole target disk</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ sudo synapse-installer apply \
@@ -203,19 +218,22 @@ $ synapse-installer/build/synapse-installer verify-release \
     --trust-key /etc/synapse/release-signing.pub \
     --disk /dev/nvme0n1 \
     --confirm "$PLAN_SHA256" \
-    --format json</code></pre>
+    --format json
+# Or on the Alpha live ISO:
+$ sudo /usr/local/bin/synapse-install apply /dev/vda</code></pre>
       </div>
       <figure class="capture-frame">
         <div class="capture-bar">
-          <span>Step 3 Screenshot</span>
-          <span class="tag tag-amber">Capture Pending</span>
+          <span>step03-apply-complete.png</span>
+          <span class="tag tag-ok">Real QEMU UEFI / EXIT=0</span>
         </div>
-        <div class="capture-todo">
-          <strong>TODO: Capture synapse-installer apply &amp; bootc completion</strong>
-          Capture during a qualified disposable UEFI VM run with a signed <code>release/v2</code>
-          bundle and save as <code>assets/captures/step03-apply-bootc.png</code>.
-        </div>
-        <figcaption>Expected view: <code>status: "installed"</code> and prompt to remove media and reboot.</figcaption>
+        <img src="assets/captures/step03-apply-complete.png" alt="Live Synapse Linux installer terminal completing whole-disk apply on /dev/vda with initcpio generation, BIOS and UEFI GRUB install, read-only @factory Btrfs snapshot, and final lsblk showing vda1 BIOS, vda2 vfat SYNAPSE_EFI, and vda3 btrfs SYNAPSE_ROOT">
+        <figcaption>
+          Step 3 — Live QEMU UEFI VM capture of completed whole-disk apply on <code>/dev/vda</code>:
+          <code>initcpio</code> + GRUB (<code>i386-pc</code> &amp; <code>x86_64-efi</code>) +
+          read-only <code>@factory</code> snapshot + final <code>lsblk</code> partition table
+          (<code>SYNAPSE_EFI</code> + <code>SYNAPSE_ROOT</code> Btrfs, <code>APPLY EXIT=0</code>).
+        </figcaption>
       </figure>
     </article>
 
@@ -325,20 +343,45 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-6">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 6</span> Post-Install Checks, Z13 USB4 D0 &amp; Atomic Rollback</span>
-        <span class="tag tag-ok">bootc Generations</span>
+        <span class="step-title"><span class="step-pill">Step 6</span> Signed Magrathea Pacman Sync (ROCm 10.0), Z13 USB4 D0 &amp; Rollback</span>
+        <span class="tag tag-ok">Real QEMU VM → LAN :18088</span>
       </div>
       <p>
-        Inspect installed semantic layers, verify <code>sched_ext</code> and Z13 USB4 PCIe root-port
-        <code>power/control=on</code> (D0) status before attaching external NVMe enclosures, or roll
-        back to the previous healthy OCI generation if an update fails to boot:
+        Bootstrap the signed test Pacman channels served read-only by the Magrathea Registry
+        gateway (<code>synapse-linux-test</code> and <code>synapse-rocm10-test</code> with all
+        39 official <code>therock-10.0</code> Strix Halo <code>gfx1151</code> packages including
+        <code>hipblaslt</code> and <code>rocroller</code>), verify <code>sched_ext</code> and
+        Z13 USB4 PCIe root-port <code>power/control=on</code> (D0) before attaching external
+        NVMe enclosures, or roll back to the previous healthy generation:
       </p>
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>step06-pacman-rocm10.png</span>
+          <span class="tag tag-ok">Real QEMU VM / GPG Verified</span>
+        </div>
+        <img src="assets/captures/step06-pacman-rocm10.png" alt="Live Synapse Linux VM terminal verifying Magrathea GPG key fingerprint 74C625280147C1F36766D0F6DF13FE29F0A59372, synchronizing signed synapse-linux-test and synapse-rocm10-test databases, listing ROCm 10.0 packages including hipblaslt and rocroller, and passing pacman keyring and package integrity verification">
+        <figcaption>
+          Step 6 — Live QEMU UEFI VM capture verifying the signed Magrathea Pacman LAN channels
+          (<code>SigLevel = Required DatabaseRequired</code>): <code>synapse-linux-test</code> (7 pkgs)
+          + <code>synapse-rocm10-test</code> (39 official <code>therock-10.0</code> pkgs) + GPG
+          package integrity verification of <code>rocm-core</code>, <code>rocroller</code>,
+          <code>hipblaslt</code>, and <code>rocalution</code>.
+        </figcaption>
+      </figure>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Inspect installed layers, scheduler, Z13 USB4 D0 state, and bootc status</span>
+          <span>Verify signed Magrathea channels, layers, scheduler, Z13 USB4 D0, and rollback</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
-        <pre><code>$ synapse-layers list
+        <pre><code># 1. Bootstrap signed test key &amp; sync Magrathea read-only Pacman channels
+$ curl -fsSL -o /tmp/test-signing.asc http://192.168.5.161:18088/keys/test-signing.asc
+$ gpg --show-keys --with-colons /tmp/test-signing.asc | awk -F: '/^fpr:/ {print $10; exit}'
+# Expected fingerprint: 74C625280147C1F36766D0F6DF13FE29F0A59372
+$ sudo pacman-key --init &amp;&amp; sudo pacman-key --add /tmp/test-signing.asc &amp;&amp; sudo pacman-key --lsign-key 74C625280147C1F36766D0F6DF13FE29F0A59372
+$ sudo pacman -Syy
+
+# 2. Inspect installed layers, scheduler, Z13 USB4 D0 state, and bootc status
+$ synapse-layers list
 $ bootc status
 $ synapse-scheduler status --format json
 # On ASUS ROG Flow Z13-KJP: confirm 00:01.1 and 00:01.2 report "on" before plugging USB4 NVMe
