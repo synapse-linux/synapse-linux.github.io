@@ -51,10 +51,11 @@
       </div>
       <h1>Installation &amp; First-Owner Setup Manual</h1>
       <p class="muted">
-        End-to-end procedure featuring a unified Synapse visual identity from UEFI GRUB through
-        the Qt6/QML live installer, unprivileged first-owner OOBE (with automatic TTY fallback),
-        and <code>synapse-greeter</code> Wayland login — plus safe first-time installation onto an
-        external USB/USB4 SSD without touching your internal OS disk or UEFI NVRAM.
+        End-to-end procedure featuring a unified Synapse visual identity from static UEFI GRUB
+        <code>gfxterm</code> through the continuously animated MIT Qt6/QML live installer,
+        unprivileged first-owner OOBE (with automatic TTY fallback), and
+        <code>synapse-greeter</code> Wayland login — plus safe first-time installation onto an
+        external USB/USB4 SSD and a Day-0 developer/agent bootstrap step.
       </p>
     </section>
 
@@ -450,6 +451,49 @@ $ synapse-scheduler status --format json
 $ for d in 00:01.1 00:01.2 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
 # Automatic boot counting rolls back failed generations, or trigger manually:
 $ sudo bootc rollback</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-7">
+      <div class="step-head">
+        <span class="step-title"><span class="step-pill">Step 7</span> First-Login Agent Bootstrap &amp; Ready-to-Code Doctor</span>
+        <span class="tag tag-ok">Read-Only Source · Zero Secrets in OS Image</span>
+      </div>
+      <p>
+        System packages in <code>experience.development</code> already provide
+        <code>antigravity-cli</code> (<code>agy</code>), <code>openai-codex</code>
+        (<code>codex</code>), <code>github-cli</code>, <code>git</code>, <code>podman</code>,
+        toolchains, and the XCOM 2 modding stack — while repositories, personal skills,
+        host-local <code>tasks</code>, and credentials deliberately stay out of the OS image.
+        After first login on the external SSD, optionally mount your untouched internal OS
+        disk <strong>read-only</strong> and use <code>synapse-dev-bootstrap</code> (dry-run
+        <code>plan</code> first, then explicit <code>apply</code>) followed by
+        <code>synapse-dev-doctor</code>:
+      </p>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>Day-0 developer &amp; multi-agent bootstrap from read-only internal OS mount</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code># 1. Mount internal OS partition strictly read-only (example; adjust partition)
+$ sudo mkdir -p /mnt/prev-os-ro
+$ sudo mount -o ro /dev/nvme0n1p2 /mnt/prev-os-ro
+
+# 2. Preview what will be imported (zero writes)
+$ synapse-dev-bootstrap plan \
+    --source /mnt/prev-os-ro/home/"$USER" \
+    --all-safe \
+    --extra-repo workspace/projects/xcom2
+
+# 3. Apply safe workspace/skills/tasks/gitconfig copy (add --ssh / --agent-state only if desired)
+$ synapse-dev-bootstrap apply \
+    --source /mnt/prev-os-ro/home/"$USER" \
+    --all-safe \
+    --extra-repo workspace/projects/xcom2
+$ sudo umount /mnt/prev-os-ro
+
+# 4. Run Ready-to-Code Doctor (Z13 USB4 D0, Keyring A4, agy/codex/tasks, ROCm 10, Magrathea LAN)
+$ synapse-dev-doctor --check-network</code></pre>
       </div>
     </article>
   </main>
