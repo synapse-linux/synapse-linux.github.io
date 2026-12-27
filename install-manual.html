@@ -301,23 +301,27 @@ $ sudo /usr/local/bin/synapse-install --removable-only apply /dev/nvme1n1</code>
       </div>
       <p>
         On first boot of the installed system, all login accounts remain locked until
-        <code>synapse-oobe.service</code> creates the first owner. When DRM KMS graphics are
-        available, it launches the MIT Qt6/QML <code>synapse-oobe-gui</code> matching
-        <code>synapse-greeter</code> identically across all 64 pinned locales; on
-        <code>nomodeset</code> or serial-only consoles it falls back automatically to the
-        deterministic TTY1 <code>dialog</code> frontend. Both frontends run unprivileged as
-        <code>synapse-oobe</code> and delegate persistent mutations strictly via <code>0600</code>
-        files in <code>/run/synapse-oobe/request/</code> to the zero-argument root backend (zero
-        secrets in argv, env, or logs).
+        <code>synapse-oobe.service</code> creates the first owner (with <code>UID 1000</code>
+        reserved for the owner). When DRM KMS graphics are available, it launches the animated
+        MIT Qt6/QML <code>synapse-oobe-gui</code> matching <code>synapse-greeter</code>
+        identically across all 64 pinned locales — and automatically runs the read-only
+        <code>probe-existing-users</code> helper to detect any existing Linux user on another
+        partition (such as an intact internal OS NVMe) so you can import your username,
+        aligned <code>UID 1000</code>, agent CLIs (<code>tasks</code>, <code>herdr</code>,
+        <code>pi</code>, <code>codex</code>, <code>agy</code>), skills, and workspace with
+        strict read-only source access and explicit opt-in scopes (never reading
+        <code>/etc/shadow</code> or touching the other OS). On <code>nomodeset</code> or
+        serial-only consoles it falls back automatically to the deterministic TTY1
+        <code>dialog</code> frontend.
       </p>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
             <span>step04-oobe-gui-welcome.png</span>
-            <span class="tag tag-ok">Real Qt6/QML · Step 1</span>
+            <span class="tag tag-ok">Real Qt6/QML · Auto-Detect Import (RO)</span>
           </div>
-          <img src="assets/captures/step04-oobe-gui-welcome.png" alt="Unified Synapse First-Owner OOBE welcome screen matching synapse-greeter with 64-locale selector and network status">
-          <figcaption>Step 4a — <code>synapse-oobe-gui</code> Welcome: 64 pinned locales, keymap, and live network status.</figcaption>
+          <img src="assets/captures/step04-oobe-gui-welcome.png" alt="Unified Synapse First-Owner OOBE welcome screen detecting existing user paperboy UID 1000 on CachyOS Linux with read-only import scope toggles for agent CLIs, workspace, SSH, and agent state">
+          <figcaption>Step 4a — <code>synapse-oobe-gui</code> Welcome: detects existing Linux user (<code>paperboy · UID 1000</code>) on another partition strictly read-only with explicit opt-in import scopes.</figcaption>
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
@@ -325,17 +329,17 @@ $ sudo /usr/local/bin/synapse-install --removable-only apply /dev/nvme1n1</code>
             <span class="tag tag-ok">Real Qt6/QML · Step 2</span>
           </div>
           <img src="assets/captures/step04-oobe-gui-identity.png" alt="Unified Synapse First-Owner OOBE identity screen with username, full name, hostname, and timezone fields">
-          <figcaption>Step 4b — <code>synapse-oobe-gui</code> Owner Identity: username, full name, hostname, and timezone.</figcaption>
+          <figcaption>Step 4b — <code>synapse-oobe-gui</code> Owner Identity: pre-filled from the detected user (or customized cleanly) with aligned UID.</figcaption>
         </figure>
       </div>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
             <span>step04-oobe-gui-password.png</span>
-            <span class="tag tag-ok">Real Qt6/QML · Step 3</span>
+            <span class="tag tag-ok">Real Qt6/QML · Step 3 (UID 1000 + RO Import)</span>
           </div>
-          <img src="assets/captures/step04-oobe-gui-password.png" alt="Unified Synapse First-Owner OOBE password screen with owner badge, masked password and confirm inputs, and isolated backend submission">
-          <figcaption>Step 4c — <code>synapse-oobe-gui</code> Password: writes <code>0600</code> request files, scrubs memory, invokes root backend, and transitions directly to <code>synapse-greeter</code>.</figcaption>
+          <img src="assets/captures/step04-oobe-gui-password.png" alt="Unified Synapse First-Owner OOBE password screen showing Paperboy UID 1000 with read-only import summary and isolated backend password fields">
+          <figcaption>Step 4c — <code>synapse-oobe-gui</code> Password: sets a fresh Synapse password (zero secrets imported from <code>/etc/shadow</code>), delegates provisioning + read-only import via <code>0600</code> request files, and transitions straight to <code>synapse-greeter</code>.</figcaption>
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
