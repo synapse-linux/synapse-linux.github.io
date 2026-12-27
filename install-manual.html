@@ -46,7 +46,8 @@
     <section class="page-hero">
       <div class="hero-meta">
         <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>Alpha Pre-Release Manual</span>
-        <span>Updated 2026-12-26</span>
+        <span>Updated 2026-12-27</span>
+        <span class="tag tag-ok">9 Verified Captures</span>
       </div>
       <h1>Installation &amp; First-Owner Setup Manual</h1>
       <p class="muted">
@@ -95,7 +96,7 @@
         </div>
         <pre><code>$ python3 -B synapse-os/tools/oci-layers.py export-oci \
     --repo synapse-os \
-    --composition synapse-os/compositions/dev-flow-z13-kjp.toml \
+    --composition synapse-os/compositions/workstation-flow-z13-kjp-development.toml \
     --output /tmp/test-bundle --format json
 $ openssl genpkey -algorithm ED25519 -out /tmp/test.key
 $ openssl pkey -in /tmp/test.key -pubout -out /tmp/test.pub
@@ -108,22 +109,42 @@ $ synapse-installer/build/synapse-installer verify-release \
       </div>
       <p class="muted">
         For full disk deployment tests, always use a disposable QEMU/KVM UEFI virtual disk
-        (never run destructive <code>apply</code> tests against host storage).
+        or a dedicated test SSD — never run destructive <code>apply</code> against an active
+        daily-driver OS disk or an external storage drive holding AI models.
       </p>
     </section>
 
-    <h2 id="steps" class="sec-title"><span class="sec-num">01</span> Installation Steps &amp; Screenshots</h2>
+    <h2 id="steps" class="sec-title"><span class="sec-num">01</span> Installation Steps &amp; Real Screenshots</h2>
 
     <article class="step-card" id="step-1">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 1</span> Boot Live Media &amp; Verify Signed Release</span>
-        <span class="tag tag-ok">Offline Ed25519 + SHA-256</span>
+        <span class="step-title"><span class="step-pill">Step 1</span> Boot Live Media (UEFI / BIOS) &amp; Verify Signed Release</span>
+        <span class="tag tag-ok">Real VM Boot Captures</span>
       </div>
       <p>
-        Boot the UEFI installation medium and verify the detached Ed25519 signature,
+        Boot the installation medium (UEFI GRUB on Z13-KJP, Bosgame M5, and MacBook9,1;
+        Syslinux BIOS on legacy diagnostic targets), then verify the detached Ed25519 signature,
         <code>composition.lock.json</code> digest, <code>oci-manifest.json</code>, and every
         local OCI blob before touching any storage device.
       </p>
+      <div class="grid-2">
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step01-uefi-grub.png</span>
+            <span class="tag tag-ok">Real QEMU UEFI</span>
+          </div>
+          <img src="assets/captures/step01-uefi-grub.png" alt="GNU GRUB UEFI boot menu displaying Synapse Alpha Installer UEFI, VM/serial, safe graphics, Shutdown, and Restart entries">
+          <figcaption>Step 1a — UEFI GRUB boot menu (ISO-R4 candidate QEMU VM).</figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step01-bios-syslinux.png</span>
+            <span class="tag tag-ok">Real QEMU BIOS</span>
+          </div>
+          <img src="assets/captures/step01-bios-syslinux.png" alt="Syslinux BIOS boot menu displaying Synapse Alpha Installer BIOS, VM/serial, safe graphics, Restart, and Shutdown entries">
+          <figcaption>Step 1b — BIOS Syslinux boot menu (ISO-R4 candidate QEMU VM).</figcaption>
+        </figure>
+      </div>
       <div class="cmd-block">
         <div class="cmd-top">
           <span>Read-only release &amp; OCI blob verification</span>
@@ -134,19 +155,6 @@ $ synapse-installer/build/synapse-installer verify-release \
     --trust-key /etc/synapse/release-signing.pub \
     --verify-blobs --format json</code></pre>
       </div>
-      <figure class="capture-frame">
-        <div class="capture-bar">
-          <span>Step 1 Screenshot</span>
-          <span class="tag tag-amber">Capture Pending</span>
-        </div>
-        <div class="capture-todo">
-          <strong>TODO: Capture UEFI Live Boot Menu &amp; Verified Release Output</strong>
-          Capture on a clean UEFI VM boot via QEMU QMP <code>screendump</code> (<code>-vga std</code>)
-          and save as <code>assets/captures/step01-uefi-verify.png</code>. Never fabricate or substitute
-          unverified frames.
-        </div>
-        <figcaption>Expected view: UEFI boot entry selection followed by <code>status: "verified"</code>, <code>ociBlobsVerified: true</code>.</figcaption>
-      </figure>
     </article>
 
     <article class="step-card" id="step-2">
@@ -223,6 +231,17 @@ $ synapse-installer/build/synapse-installer verify-release \
         narrow validating backend; once complete, it clears <code>/var/lib/synapse/oobe/pending</code>
         and starts <code>greetd.service</code>. Click any capture to zoom.
       </p>
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>oobe-step-menu.png</span>
+          <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
+        </div>
+        <img src="assets/captures/oobe-step-menu.png" alt="Synapse OOBE welcome menu on TTY1 showing owner creation, Wi-Fi setup, and recovery info choices">
+        <figcaption>
+          Step 4a — First-Owner OOBE main menu on TTY1 (select <code>owner</code> to provision the
+          first account, or <code>wifi</code> / <code>info</code> for network and recovery inspection).
+        </figcaption>
+      </figure>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
@@ -231,8 +250,7 @@ $ synapse-installer/build/synapse-installer verify-release \
           </div>
           <img src="assets/captures/oobe-step-username.png" alt="Synapse OOBE dialog prompting for the first owner username on TTY1">
           <figcaption>
-            Step 4a — Owner username prompt on TTY1 (captured on Alpha 2 VM; <code>en_US</code> wording
-            aligned on <code>feature/iso-a4-oobe-closure</code>, refreshed capture queued for next ISO build).
+            Step 4b — Owner username prompt on TTY1 (lowercase, no spaces).
           </figcaption>
         </figure>
         <figure class="capture-frame">
@@ -242,7 +260,7 @@ $ synapse-installer/build/synapse-installer verify-release \
           </div>
           <img src="assets/captures/oobe-step-hostname.png" alt="Synapse OOBE dialog prompting for the computer hostname on TTY1">
           <figcaption>
-            Step 4b — Hostname prompt on TTY1 (default <code>synapse</code>; followed by timezone
+            Step 4c — Hostname prompt on TTY1 (default <code>synapse</code>; followed by timezone
             and 8+ char owner password confirmation).
           </figcaption>
         </figure>
@@ -252,7 +270,7 @@ $ synapse-installer/build/synapse-installer verify-release \
     <article class="step-card" id="step-5">
       <div class="step-head">
         <span class="step-title"><span class="step-pill">Step 5</span> greetd Login, Keyring A4 &amp; Wayland Session</span>
-        <span class="tag tag-ok">Real Wayland Capture</span>
+        <span class="tag tag-ok">Real QEMU &amp; Wayland Captures</span>
       </div>
       <p>
         After OOBE completes, <code>greetd</code> launches <code>synapse-greeter</code>. Login
@@ -264,16 +282,22 @@ $ synapse-installer/build/synapse-installer verify-release \
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>Step 5a Screenshot</span>
-            <span class="tag tag-amber">Capture Pending</span>
+            <span>step05-greeter-en.png</span>
+            <span class="tag tag-ok">Real QEMU Capture (en_US)</span>
           </div>
-          <div class="capture-todo">
-            <strong>TODO: Capture synapse-greeter Login Screen</strong>
-            Capture inside the greetd Wayland session (<code>grim</code> or QEMU display capture)
-            and save as <code>assets/captures/step05-greeter.png</code>.
-          </div>
-          <figcaption>Synapse Greeter graphical login surface before entering Hyprland.</figcaption>
+          <img src="assets/captures/step05-greeter-en.png" alt="Synapse Greeter graphical login screen in English showing user selector, password field, and SIGN IN button">
+          <figcaption>Step 5a — <code>synapse-greeter</code> graphical login screen (<code>en_US</code>, QEMU capture).</figcaption>
         </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step05-greeter-it.png</span>
+            <span class="tag tag-ok">Real QEMU Capture (it_IT)</span>
+          </div>
+          <img src="assets/captures/step05-greeter-it.png" alt="Synapse Greeter graphical login screen in Italian showing Utente, Password, and ACCEDI button">
+          <figcaption>Step 5b — <code>synapse-greeter</code> graphical login screen (<code>it_IT</code>, 64-locale catalog).</figcaption>
+        </figure>
+      </div>
+      <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
             <span>wayland-monitor-live.png</span>
@@ -281,8 +305,19 @@ $ synapse-installer/build/synapse-installer verify-release \
           </div>
           <img src="assets/captures/wayland-monitor-live.png" alt="Synapse Monitor GUI running inside the live Hyprland desktop session">
           <figcaption>
-            Step 5b — Verified native Wayland desktop application (<code>synapse-monitor-gui</code>)
+            Step 5c — Verified native Wayland desktop application (<code>synapse-monitor-gui</code>)
             running inside Hyprland on the candidate ISO VM.
+          </figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>settings-audio-goxlr.png</span>
+            <span class="tag tag-ok">Real Qt6 Capture</span>
+          </div>
+          <img src="assets/captures/settings-audio-goxlr.png" alt="Synapse Settings Audio and GoXLR provider control panel">
+          <figcaption>
+            Step 5d — First-party <code>synapse-settings</code> native Qt6 GUI (Audio, Network,
+            Per-Session Isolation, Scheduler, Desktop).
           </figcaption>
         </figure>
       </div>
@@ -290,22 +325,25 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-6">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 6</span> Post-Install Checks &amp; Automatic Rollback</span>
+        <span class="step-title"><span class="step-pill">Step 6</span> Post-Install Checks, Z13 USB4 D0 &amp; Atomic Rollback</span>
         <span class="tag tag-ok">bootc Generations</span>
       </div>
       <p>
-        Inspect installed semantic layers, verify system status, or roll back to the previous
-        healthy OCI generation if an update fails to boot:
+        Inspect installed semantic layers, verify <code>sched_ext</code> and Z13 USB4 PCIe root-port
+        <code>power/control=on</code> (D0) status before attaching external NVMe enclosures, or roll
+        back to the previous healthy OCI generation if an update fails to boot:
       </p>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Inspect installed layers and bootc generation status</span>
+          <span>Inspect installed layers, scheduler, Z13 USB4 D0 state, and bootc status</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ synapse-layers list
 $ bootc status
-# If a newly staged generation fails health checks, boot counting
-# automatically falls back to the previous healthy generation, or run:
+$ synapse-scheduler status --format json
+# On ASUS ROG Flow Z13-KJP: confirm 00:01.1 and 00:01.2 report "on" before plugging USB4 NVMe
+$ for d in 00:01.1 00:01.2 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
+# Automatic boot counting rolls back failed generations, or trigger manually:
 $ sudo bootc rollback</code></pre>
       </div>
     </article>
