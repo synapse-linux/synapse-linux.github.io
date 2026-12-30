@@ -1,0 +1,553 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Synapse Continuity: encrypted peer-to-peer clipboard, SHA-256 consented file transfer, keyboard/pointer sharing, URL handoff, and auxiliary touch display across Linux, Windows 10/11, and macOS.">
+  <title>Synapse Continuity — Cross-Platform Encrypted Workstation Suite</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/synapse-retro.css">
+  <script src="../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../layers.html">Layers &amp; OCI</a>
+        <a href="../install-manual.html">Install Manual</a>
+        <a href="../ecosystem.html">Ecosystem</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="index.html" aria-current="page">Continuity</a>
+        <a href="../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Synapse Continuity section navigation">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html" aria-current="page">Overview &amp; 15-Capability Checklist</a>
+        <a href="downloads.html">Downloads &amp; SHA-256</a>
+        <a href="security.html">SYC4 Protocol &amp; Trust</a>
+        <a href="manual.html">Operator Manual &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Language selector">
+        <a href="index.html" aria-current="page">EN</a>
+        <a href="it/index.html">IT · Italiano</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>v0.1.0-alpha.2 · Ready for Windows &amp; Linux</span>
+        <span>Protocol: SYC4 (Ed25519 + ChaCha20-Poly1305)</span>
+        <span>MIT First-Party Source · Zero Cloud</span>
+      </div>
+      <h1>Encrypted peer-to-peer workstation continuity across Linux, Windows 10/11, and macOS</h1>
+      <p class="muted">
+        Direct LAN clipboard sealing, two-step consented file transfer with end-to-end
+        <code>SHA-256</code> verification, cross-node keyboard and pointer sharing, TTL-bounded URL
+        handoff, remote playback control, device locator ring, and a non-activating auxiliary touch
+        display surface — built on a zero-cloud C17 cryptographic core with ready-to-run downloads
+        for <strong>Windows 10/11</strong> and <strong>any Linux distribution</strong>.
+      </p>
+<!-- BEGIN:CONTINUITY-HERO-DOWNLOADS -->
+      <div class="hero-actions">
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe">⬇ Windows 10/11 Setup (696.5 KiB)</a>
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage">⬇ Linux Universal AppImage (54.02 MiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip">Windows Portable .zip (142.9 KiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst">Linux CLI/Daemon .tar.zst (67.8 KiB)</a>
+        <a class="cta-link" href="downloads.html">All Packages &amp; SHA-256 (0.1.0-alpha.2) →</a>
+      </div>
+<!-- END:CONTINUITY-HERO-DOWNLOADS -->
+    </section>
+
+    <div class="maturity-bar">
+      <div class="maturity-copy">
+        <strong>Pre-Release Transparency View:</strong> toggle whether Alpha qualification notes and
+        cross-OS packaging milestones are displayed inline.
+      </div>
+      <button class="switch-btn" type="button" role="switch" aria-checked="true" data-action="toggle-maturity">
+        <span data-switch-label>Pre-release steps: Shown</span>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+    </div>
+
+    <section class="grid-4" aria-label="Synapse Continuity technical highlights">
+      <div class="card">
+        <div class="card-head"><span>Ready Clients</span><span class="tag tag-ok">Win 10/11 + Linux</span></div>
+        <strong class="kpi-val">6 Packages</strong>
+        <span class="kpi-sub">Zero-UAC Windows Setup <code>.exe</code>, zero-DLL Portable <code>.zip</code>, self-contained Qt6 Linux <code>AppImage</code>, zero-dep <code>.tar.zst</code>/<code>.tar.gz</code>, and Arch <code>.pkg.tar.zst</code>.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Wire Security</span><span class="tag tag-ok">SYC4 · AEAD</span></div>
+        <strong class="kpi-val">Ed25519 + SAS</strong>
+        <span class="kpi-sub">Per-node <code>0600</code> identity, symmetric SAS verification, <code>X25519</code> + <code>HKDF-SHA256</code> + <code>ChaCha20-Poly1305</code>. Network reachability never grants trust.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Suite Coverage</span><span class="tag tag-amber">8 / 15 Ready</span></div>
+        <strong class="kpi-val">15 Capabilities</strong>
+        <span class="kpi-sub">8 core desktop capabilities ready today, 3 desktop extensions in active development, and 4 mobile companion integrations planned.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Localization</span><span class="tag tag-ok">64 GUI Locales</span></div>
+        <strong class="kpi-val">Zero Cloud</strong>
+        <span class="kpi-sub">64 pinned locales in the Qt6 desktop client, bilingual <code>en_US</code>/<code>it_IT</code> native Win32 client, and deterministic <code>en_US</code>/JSON CLI.</span>
+      </div>
+    </section>
+
+    <h2 id="capability-checklist" class="sec-title"><span class="sec-num">01</span> Complete 15-Capability Suite Checklist &amp; Multi-OS Roadmap</h2>
+    <p>
+      Synapse Continuity targets full cross-device parity across desktop workstations
+      (<strong>Linux</strong>, <strong>Windows 10/11</strong>, and <strong>macOS 13+</strong>) and
+      future companion mobile nodes — without vendor lock-in, cloud accounts, or hardware-restricted
+      ecosystems. Filter the live checklist below to inspect what is ready to download and run today
+      versus what is currently in desktop development or mobile planning.
+    </p>
+<!-- BEGIN:CONTINUITY-CAPABILITIES-CHECKLIST -->
+    <div class="cap-progress-wrap">
+      <div class="cap-progress-head">
+        <span>Complete Cross-Device Suite Progress: <strong>8 / 15 Capabilities Ready Today</strong> (3 Desktop in Development · 4 Mobile Companion Planned)</span>
+        <span><code>schema: synapse.continuity.capabilities/v1</code></span>
+      </div>
+      <div class="cap-progress-bar" role="img" aria-label="8 ready, 3 in development, 4 planned out of 15">
+        <span class="cap-seg-ready" style="width:53.3%"></span>
+        <span class="cap-seg-dev" style="width:20.0%"></span>
+        <span class="cap-seg-planned" style="width:26.7%"></span>
+      </div>
+    </div>
+
+    <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
+      <div class="cap-filter-pills">
+        <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">All (15)</button>
+        <button class="ui-btn" type="button" data-cap-filter="ready" aria-pressed="false">Ready Today (8)</button>
+        <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">In Development · Desktop (3)</button>
+        <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">Planned · Mobile (4)</button>
+      </div>
+      <span id="cap-visible-count" class="muted" style="font-size:12px;" data-count-template="Showing {shown} / {total} capabilities">Showing 15 / 15 capabilities</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Capability &amp; Versioned Contract</th>
+            <th>Suite Status</th>
+            <th>Linux</th>
+            <th>Windows 10/11</th>
+            <th>macOS 13+</th>
+            <th>Mobile</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-01">
+              <td><code>#01</code></td>
+              <td>
+                <strong>Cross-Node Sealed Clipboard</strong><br>
+                <code>synapse.continuity.clipboard/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Zero-temp-file clipboard transfer over ChaCha20-Poly1305 with memfd sealing and compositor retention verification.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Core Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-02">
+              <td><code>#02</code></td>
+              <td>
+                <strong>Consented File &amp; Folder Transfer (SHA-256)</strong><br>
+                <code>synapse.continuity.files-and-urls/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Direct peer-to-peer encrypted transfer with sanitized file names, two-step operator consent, and end-to-end SHA-256 verification.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Core Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-03">
+              <td><code>#03</code></td>
+              <td>
+                <strong>Cross-Node Keyboard &amp; Pointer Control</strong><br>
+                <code>synapse.continuity.input-sharing/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Screen-edge cursor and keyboard sharing via native libei / XDG RemoteDesktop &amp; InputCapture portals plus Deskflow interoperability.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Adapter Ready</span></td>
+              <td><span class="tag">— Desktop Only</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-04">
+              <td><code>#04</code></td>
+              <td>
+                <strong>Registered Activity &amp; URL Handoff</strong><br>
+                <code>synapse.continuity.activity-handoff/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">TTL-bounded session and URL handoff (30–3600s) with strict URI scheme allowlists and zero shell command execution.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Core Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-05">
+              <td><code>#05</code></td>
+              <td>
+                <strong>Session Media Inventory &amp; Remote Playback</strong><br>
+                <code>synapse.continuity.media-control/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Signed cross-node playback snapshots and capability-gated transport commands (play, pause, next, previous, seek).</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-amber">◐ Partial</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-06">
+              <td><code>#06</code></td>
+              <td>
+                <strong>Opt-In Device Locator Ring &amp; Notifications</strong><br>
+                <code>synapse.continuity.find-ring/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Time-bounded opt-in acoustic/visual locator alerts (--require-verified, 10s rate limit) and consented inbox messages.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Core Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-07">
+              <td><code>#07</code></td>
+              <td>
+                <strong>Ed25519 Trust Store, SAS Pairing &amp; Battery Telemetry</strong><br>
+                <code>synapse.continuity.device-status/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Per-node 0600 Ed25519 identity, symmetric SAS verification, revocation store, and live battery/AC/memory status.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Core Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-08">
+              <td><code>#08</code></td>
+              <td>
+                <strong>Auxiliary Touch Display &amp; Non-Activating Deck</strong><br>
+                <code>synapse.continuity.touch-display/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Dedicated secondary touch surface with independent power/brightness policy and zero focus-stealing from fullscreen apps.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ READY NOW</span></td>
+              <td><span class="tag tag-ok">✓ Ready</span></td>
+              <td><span class="tag tag-info">● Adapter Ready</span></td>
+              <td><span class="tag tag-info">● Adapter Ready</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-09">
+              <td><code>#09</code></td>
+              <td>
+                <strong>Sealed Wi-Fi Profile &amp; Credential Share</strong><br>
+                <code>synapse.continuity.wifi-share/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Two-party consented transfer of wireless network profiles between trusted workstations without exposing plaintext passphrases.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ IN ROADMAP · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Dev</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-10">
+              <td><code>#10</code></td>
+              <td>
+                <strong>Authenticated Low-Latency Audio &amp; Screen Receiver</strong><br>
+                <code>synapse.continuity.av-stream/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Encrypted LAN audio sink forwarding and window/display streaming across paired desktop nodes.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ IN ROADMAP · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Dev</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-11">
+              <td><code>#11</code></td>
+              <td>
+                <strong>Cross-Node Cryptographic Session Unlock &amp; Approval</strong><br>
+                <code>synapse.continuity.peer-approval/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Hardware/proximity-bounded Ed25519 challenge-response approval from a trusted companion node on the local network.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ IN ROADMAP · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Dev</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-12">
+              <td><code>#12</code></td>
+              <td>
+                <strong>Remote Mobile Camera &amp; Document Capture</strong><br>
+                <code>synapse.continuity.remote-camera/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Use a paired phone camera as an encrypted virtual webcam (PipeWire / V4L2 / DirectShow) or instant document scanner.</div>
+              </td>
+              <td><span class="tag">○ PLANNED · MOBILE</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-13">
+              <td><code>#13</code></td>
+              <td>
+                <strong>Mobile Screen Mirroring &amp; Remote Interaction</strong><br>
+                <code>synapse.continuity.mobile-mirroring/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">View and control a paired smartphone screen inside a desktop window over an authenticated low-latency stream.</div>
+              </td>
+              <td><span class="tag">○ PLANNED · MOBILE</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-14">
+              <td><code>#14</code></td>
+              <td>
+                <strong>Cellular Call, SMS &amp; Mobile Notification Relay</strong><br>
+                <code>synapse.continuity.telephony-relay/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Answer cellular calls, reply to SMS/RCS messages, and mirror actionable phone notifications directly from the desktop.</div>
+              </td>
+              <td><span class="tag">○ PLANNED · MOBILE</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-15">
+              <td><code>#15</code></td>
+              <td>
+                <strong>Instant Cellular Hotspot &amp; Tablet Stylus Markup</strong><br>
+                <code>synapse.continuity.hotspot-and-sketch/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">One-click LTE/5G tethering activation on a paired phone and live vector sketch/PDF markup returned from a companion tablet.</div>
+              </td>
+              <td><span class="tag">○ PLANNED · MOBILE</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+              <td><span class="tag">○ Planned</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- END:CONTINUITY-CAPABILITIES-CHECKLIST -->
+
+    <div class="prerelease-box" data-maturity="pre-release">
+      <div class="prerelease-banner">
+        <span>PRE-RELEASE PLATFORM NOTES · v0.1.0-alpha.2</span>
+        <span>Target GA parity: v0.2 (Desktop) · v0.3 (Mobile Companion)</span>
+      </div>
+      <p style="margin-bottom:6px;">
+        <strong>macOS 13+ status:</strong> the portable C17 <code>SYC4</code> daemon, CLI, Bonjour
+        <code>dns_sd.h</code> discovery adapter, and Cocoa non-activating surface adapter already
+        compile cleanly in source (`adapters/macos/`); signed <code>.app</code> / Universal2 bundle
+        packaging is scheduled for the next desktop milestone alongside capabilities <code>#09</code>–<code>#11</code>.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>Cross-OS keyboard &amp; pointer sharing (<code>#03</code>):</strong> native Wayland
+        <code>libei</code> / XDG <code>RemoteDesktop</code> + <code>InputCapture</code> portals are
+        integrated on Linux alongside interoperable <strong>Deskflow</strong> LAN transport for
+        immediate Linux ↔ Windows ↔ macOS cursor and clipboard workflows.
+      </p>
+    </div>
+    <div class="ga-placeholder">
+      GA preview mode active — pre-release milestone notes hidden.
+    </div>
+
+    <h2 id="architecture" class="sec-title"><span class="sec-num">02</span> Cross-Platform Authority &amp; Adapter Architecture (C4 Level 2)</h2>
+    <p>
+      Both the Linux Qt6/QML surface (<code>synapse-continuity-touch</code>) and the zero-DLL
+      Windows 10/11 Win32 client (<code>synapse-continuity-gui.exe</code>) remain pure presentation
+      frontends over the versioned <code>synapse.continuity.*/v1</code> JSON contracts exposed by
+      the C17 CLI and <code>SYC4</code> peer daemon.
+    </p>
+
+    <div class="diagram-card">
+      <div class="diagram-bar">
+        <span><strong>C4 Level 2 · Container Diagram</strong> — Synapse Continuity Cross-Platform Topology</span>
+        <span>Structurizr DSL: <a href="../data/c4-architecture.dsl"><code>data/c4-architecture.dsl</code></a></span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 960 470" role="img" aria-label="C4 Level 2 Container diagram of Synapse Continuity across Linux, Windows 10/11, and macOS">
+          <defs>
+            <marker id="cc-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="cc-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="cc-arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ok)"/>
+            </marker>
+          </defs>
+
+          <!-- Person -->
+          <g>
+            <rect x="355" y="24" width="250" height="66" rx="10" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <text x="480" y="47" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Multi-OS Workstation Operator</text>
+            <text x="480" y="63" text-anchor="middle" fill="var(--accent)" font-size="10.5">[Person · Linux / Windows 10-11 / macOS]</text>
+            <text x="480" y="79" text-anchor="middle" fill="var(--muted)" font-size="10">Explicit SAS pairing &amp; two-step transfer consent</text>
+          </g>
+
+          <!-- System Boundary -->
+          <rect x="18" y="122" width="924" height="328" rx="8" fill="none" stroke="var(--c4-boundary)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="34" y="436" fill="var(--muted)" font-size="11" font-weight="600">Synapse Continuity  [Software System · MIT First-Party Source]</text>
+
+          <!-- Frontends row -->
+          <g>
+            <rect x="40" y="146" width="268" height="114" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="174" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Linux Qt6 / QML Surface</text>
+            <text x="174" y="187" text-anchor="middle" fill="var(--info)" font-size="10">[C++17 / Qt6 QML · AppImage &amp; Native]</text>
+            <text x="174" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Desktop panel + non-activating</text>
+            <text x="174" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">touch deck · 64 pinned locales ·</text>
+            <text x="174" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">graphical-plugin-manifest/v1</text>
+          </g>
+
+          <g>
+            <rect x="346" y="146" width="268" height="114" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="480" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Windows 10/11 Native GUI</text>
+            <text x="480" y="187" text-anchor="middle" fill="var(--info)" font-size="10">[C17 Win32 · Zero External DLLs]</text>
+            <text x="480" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Per-Monitor-V2 HiDPI · EN / IT live</text>
+            <text x="480" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">toggle · auto-supervises daemon ·</text>
+            <text x="480" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">User Setup .exe &amp; Portable .zip</text>
+          </g>
+
+          <g>
+            <rect x="652" y="146" width="268" height="114" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="786" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">synapse-continuity CLI</text>
+            <text x="786" y="187" text-anchor="middle" fill="var(--ok)" font-size="10">[Portable C17 Contract Authority]</text>
+            <text x="786" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Locale-neutral JSON schemas</text>
+            <text x="786" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">synapse.continuity.*/v1 · usable</text>
+            <text x="786" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">headless over SSH, scripts, or GUI</text>
+          </g>
+
+          <!-- Core Daemon & OS Adapters row -->
+          <g>
+            <rect x="40" y="302" width="574" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="327" y="327" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">synapse-continuityd  (SYC4 Encrypted Peer Daemon)</text>
+            <text x="327" y="344" text-anchor="middle" fill="var(--ok)" font-size="10.5">[C17 · Built-in RFC Ed25519 / X25519 / HKDF-SHA256 / ChaCha20-Poly1305 · TCP 52419]</text>
+            <text x="327" y="368" text-anchor="middle" fill="var(--muted)" font-size="10.5">0600 identity &amp; trust store · replay-protected SYC4 framing · consented pending spool (SHA-256) ·</text>
+            <text x="327" y="385" text-anchor="middle" fill="var(--muted)" font-size="10.5">TTL-bounded URI handoff allowlist · rate-limited opt-in locator ring · live device/battery status</text>
+          </g>
+
+          <g>
+            <rect x="652" y="302" width="268" height="112" rx="6" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.5"/>
+            <text x="786" y="327" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Platform &amp; Discovery Adapters</text>
+            <text x="786" y="344" text-anchor="middle" fill="var(--muted)" font-size="10">[Linux / Win32 / macOS Bridges]</text>
+            <text x="786" y="366" text-anchor="middle" fill="var(--muted)" font-size="10.5">Wayland ext-data-control &amp; memfd ·</text>
+            <text x="786" y="382" text-anchor="middle" fill="var(--muted)" font-size="10.5">libei / XDG Portals &amp; Deskflow ·</text>
+            <text x="786" y="398" text-anchor="middle" fill="var(--muted)" font-size="10.5">libsynapse-mdns / Win32 / Bonjour</text>
+          </g>
+
+          <!-- Arrows -->
+          <path d="M 390 90 L 174 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+          <path d="M 480 90 L 480 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+          <path d="M 570 90 L 786 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+
+          <path d="M 308 203 L 346 203" fill="none" stroke="none"/>
+          <path d="M 308 196 L 652 196" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#cc-arr)"/>
+          <path d="M 614 214 L 652 214" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cc-arr)"/>
+
+          <path d="M 740 260 L 460 302" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#cc-arr-ok)"/>
+          <text x="588" y="283" text-anchor="middle" class="c4-rel-label" fill="var(--ok)" font-size="10" font-weight="600">SYC4 TCP 52419 + 0600 State</text>
+
+          <path d="M 614 358 L 652 358" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#cc-arr)"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 id="captures" class="sec-title"><span class="sec-num">03</span> Verified Cross-Platform Client Captures (Linux &amp; Windows 10/11)</h2>
+    <p>
+      Every screenshot below is captured directly from the released <code>v0.1.0-alpha.2</code>
+      binaries exchanging encrypted <code>SYC4</code> traffic between a Linux node and a Windows
+      node (click any capture to zoom).
+    </p>
+
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Linux Desktop Panel (Qt6/QML)</strong> · Universal AppImage / Native</span>
+          <span class="tag tag-ok">Verified Capture</span>
+        </div>
+        <img src="../assets/captures/continuity/linux-panel-en.png" alt="Synapse Continuity Linux Qt6 QML desktop panel showing paired Windows workstation, consented pending file transfer with file-type icon, and 6 continuity sections" loading="lazy">
+        <figcaption>Linux Qt6/QML desktop surface (<code>--surface panel --locale en_US</code>) showing paired Windows 11 workstation, consented pending file queue, and 6 task sections.</figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Windows 10/11 Native Client (Win32)</strong> · Zero External DLLs</span>
+          <span class="tag tag-ok">Verified Capture</span>
+        </div>
+        <img src="../assets/captures/continuity/windows-gui-en.png" alt="Synapse Continuity native Windows 10/11 Win32 client in dark theme showing paired Synapse Linux Z13 node and pending SHA-256 verified file transfer" loading="lazy">
+        <figcaption>Zero-DLL native Win32 client (<code>synapse-continuity-gui.exe</code>, Per-Monitor-V2 HiDPI) paired over encrypted <code>SYC4</code> TCP <code>52419</code> with Synapse Linux.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="capture-frame">
+      <div class="capture-bar">
+        <span><strong>Auxiliary Touch Display Deck</strong> · Non-Activating Companion Surface</span>
+        <span class="tag tag-ok">Verified Capture</span>
+      </div>
+      <img src="../assets/captures/continuity/linux-touch-deck.png" alt="Synapse Continuity non-activating auxiliary touch screen deck hosting device status and continuity controls without stealing keyboard focus" loading="lazy">
+      <figcaption>Dedicated auxiliary touch surface (<code>--surface touch</code>) keeping companion device controls and incoming transfers accessible on a secondary touch screen without stealing focus from fullscreen tasks.</figcaption>
+    </figure>
+
+    <h2 id="next-steps" class="sec-title"><span class="sec-num">04</span> Quick Navigation</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><span>Step 1</span><span class="tag tag-ok">Binaries &amp; Hashes</span></div>
+        <h3 style="margin-top:0;"><a href="downloads.html">Downloads &amp; Verification →</a></h3>
+        <p class="muted">Download Windows Setup/Portable or Linux AppImage/Tarball/Pacman packages and verify <code>SHA-256</code> &amp; <code>Ed25519</code> signatures.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Step 2</span><span class="tag tag-ok">2-Minute Setup</span></div>
+        <h3 style="margin-top:0;"><a href="manual.html">Operator Manual &amp; Firewall →</a></h3>
+        <p class="muted">Pair Linux ↔ Windows in 2 minutes, configure minimal LAN firewall rules (TCP <code>52419</code>), and automate transfers via JSON CLI.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Step 3</span><span class="tag tag-info">Threat Model</span></div>
+        <h3 style="margin-top:0;"><a href="security.html">SYC4 Security Architecture →</a></h3>
+        <p class="muted">Inspect the <code>SYC4</code> wire handshake, symmetric SAS verification, sealed <code>memfd</code> clipboard, and 2s input neutralization bounds.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Cross-Platform Encrypted Workstation Suite · MIT First-Party Source</span>
+      <span><a href="downloads.html">Downloads</a> · <a href="security.html">SYC4 Security</a> · <a href="manual.html">Manual</a> · <a href="it/index.html">Italiano</a> · <a href="../index.html">Synapse Linux Portal</a></span>
+    </div>
+  </footer>
+</body>
+</html>
