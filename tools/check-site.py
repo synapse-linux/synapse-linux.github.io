@@ -58,7 +58,7 @@ def check() -> list[str]:
         if not (ROOT / font_rel).is_file():
             errors.append(f"missing bundled font asset: {font_rel}")
 
-    # Validate data/ecosystem.json
+    # Validate data/ecosystem.json and manifest-generated data/layers-catalog.json
     eco_path = ROOT / "data/ecosystem.json"
     try:
         eco = json.loads(eco_path.read_text(encoding="utf-8"))
@@ -66,6 +66,17 @@ def check() -> list[str]:
         assert isinstance(eco.get("components"), list) and len(eco["components"]) >= 15
     except Exception as exc:
         errors.append(f"invalid data/ecosystem.json: {exc}")
+
+    cat_path = ROOT / "data/layers-catalog.json"
+    try:
+        cat = json.loads(cat_path.read_text(encoding="utf-8"))
+        assert cat.get("schema") == "synapse.website.layers-catalog/v1"
+        assert cat.get("layerCount") == 17 and len(cat.get("layers", [])) == 17
+        assert cat.get("compositionCount") == 11 and len(cat.get("compositions", [])) == 11
+        assert cat.get("z13DesktopProfileLayerCount") == 12
+        assert cat.get("graphicalPluginV1CompliantCount") == 9
+    except Exception as exc:
+        errors.append(f"invalid data/layers-catalog.json: {exc}")
 
     # Validate CSS/JS/DSL SPDX and zero external CDN references
     for rel in ("assets/synapse-retro.css", "assets/synapse-retro.js", "data/c4-architecture.dsl", "tools/check-site.py", "README.md"):

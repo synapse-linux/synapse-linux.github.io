@@ -46,15 +46,18 @@
     <section class="page-hero">
       <div class="hero-meta">
         <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>Alpha Pre-Release Manual</span>
-        <span>Updated 2026-12-27</span>
-        <span class="tag tag-ok">9 Verified Captures</span>
+        <span>Updated 2026-12-30</span>
+        <span class="tag tag-ok">16 Verified Captures · Unified Theme</span>
       </div>
       <h1>Installation &amp; First-Owner Setup Manual</h1>
       <p class="muted">
-        End-to-end procedure covering signed release verification, whole-disk planning, atomic
-        <code>bootc</code> deployment, unprivileged first-owner OOBE on TTY1, and Wayland login.
-        Embryonic testing instructions live inside removable <code>data-maturity="pre-release"</code>
-        blocks — use the switch below to preview the definitive GA manual.
+        End-to-end procedure featuring a unified Synapse visual identity from Live ISO UEFI GRUB
+        <code>gfxterm</code> through the pre-verified MIT Qt6/QML live installer, installed
+        <strong>Limine UEFI removable</strong> bootloader (<code>2 GiB</code> FAT32 ESP, zero NVRAM
+        writes per <code>ADR-0008</code>; <code>systemd-boot</code> on Target B <code>bootc</code>
+        <code>release/v2</code>), unprivileged first-owner OOBE (with automatic TTY fallback),
+        <code>synapse-greeter</code> Wayland login, and atomic Btrfs update/rollback/bare-metal
+        backup recovery (<code>synapse-btrfs-lifecycle</code>).
       </p>
     </section>
 
@@ -118,23 +121,43 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-1">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 1</span> Boot Live Media (UEFI / BIOS) &amp; Verify Signed Release</span>
-        <span class="tag tag-ok">Real VM Boot Captures</span>
+        <span class="step-title"><span class="step-pill">Step 1</span> Boot Live Media (Unified UEFI GRUB Theme) &amp; Verify Signed Release</span>
+        <span class="tag tag-ok">Real QEMU UEFI + Qt6 Captures</span>
       </div>
       <p>
-        Boot the installation medium (UEFI GRUB on Z13-KJP, Bosgame M5, and MacBook9,1;
-        Syslinux BIOS on legacy diagnostic targets), then verify the detached Ed25519 signature,
-        <code>composition.lock.json</code> digest, <code>oci-manifest.json</code>, and every
-        local OCI blob before touching any storage device.
+        Boot the installation medium. On UEFI systems (Z13-KJP, Bosgame M5, MacBook9,1), GRUB2
+        loads the MIT <code>synapse</code> <code>gfxterm</code> theme matching the login greeter
+        palette and card geometry (automatically falling back to plain console on serial or
+        <code>safe graphics</code> entries). Next, <code>synapse-installer-gui</code> verifies
+        the detached Ed25519 signature, <code>composition.lock.json</code> digest,
+        <code>oci-manifest.json</code>, and every local OCI blob before touching any disk.
       </p>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>step01-uefi-grub.png</span>
-            <span class="tag tag-ok">Real QEMU UEFI</span>
+            <span>step01-uefi-grub-synapse.png</span>
+            <span class="tag tag-ok">Real QEMU UEFI (GRUB Theme)</span>
           </div>
-          <img src="assets/captures/step01-uefi-grub.png" alt="GNU GRUB UEFI boot menu displaying Synapse Alpha Installer UEFI, VM/serial, safe graphics, Shutdown, and Restart entries">
-          <figcaption>Step 1a — UEFI GRUB boot menu (ISO-R4 candidate QEMU VM).</figcaption>
+          <img src="assets/captures/step01-uefi-grub-synapse.png" alt="Unified Synapse Linux GRUB2 UEFI graphical boot menu matching synapse-greeter with dark neural backdrop, translucent glass card, and UEFI installer entries">
+          <figcaption>Step 1a — Unified Synapse GRUB2 UEFI <code>gfxterm</code> theme captured live in QEMU OVMF (1280×800; falls back cleanly to console on VM/serial).</figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step02-installer-gui-verify.png</span>
+            <span class="tag tag-ok">Real Qt6/QML (it_IT · 64 Locales)</span>
+          </div>
+          <img src="assets/captures/step02-installer-gui-verify.png" alt="Unified MIT Qt6/QML synapse-installer-gui release verification screen displaying hardware.asus.flow-z13-kjp profile, Composition SHA-256, OCI Manifest SHA-256, and verified Ed25519 status">
+          <figcaption>Step 1b — <code>synapse-installer-gui</code> Step 1: Ed25519 signature &amp; offline OCI blob verification card wrapping the C17 core.</figcaption>
+        </figure>
+      </div>
+      <div class="grid-2">
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step01-uefi-grub.png</span>
+            <span class="tag tag-ok">Console Fallback (QEMU UEFI)</span>
+          </div>
+          <img src="assets/captures/step01-uefi-grub.png" alt="GNU GRUB UEFI console fallback boot menu displaying Synapse Alpha Installer UEFI, VM/serial, safe graphics, Shutdown, and Restart entries">
+          <figcaption>Step 1c — Automatic text-console GRUB fallback used on serial / safe-graphics sessions.</figcaption>
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
@@ -142,12 +165,12 @@ $ synapse-installer/build/synapse-installer verify-release \
             <span class="tag tag-ok">Real QEMU BIOS</span>
           </div>
           <img src="assets/captures/step01-bios-syslinux.png" alt="Syslinux BIOS boot menu displaying Synapse Alpha Installer BIOS, VM/serial, safe graphics, Restart, and Shutdown entries">
-          <figcaption>Step 1b — BIOS Syslinux boot menu (ISO-R4 candidate QEMU VM).</figcaption>
+          <figcaption>Step 1d — BIOS Syslinux boot menu for legacy diagnostic targets.</figcaption>
         </figure>
       </div>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Read-only release &amp; OCI blob verification</span>
+          <span>Read-only release &amp; OCI blob verification (CLI equivalent)</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ synapse-installer verify-release \
@@ -159,110 +182,182 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-2">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 2</span> Hardware DMI Match &amp; Whole-Disk Plan</span>
-        <span class="tag tag-ok">Anti-TOCTOU planSha256</span>
+        <span class="step-title"><span class="step-pill">Step 2</span> Safe Removable External SSD Selection (USB / USB4) &amp; Whole-Disk Plan</span>
+        <span class="tag tag-ok">Internal NVMe Protected · Anti-TOCTOU</span>
       </div>
       <p>
-        Generate an installation plan bound to the live machine DMI identity
-        (<code>/sys/class/dmi/id/*</code>) and the target whole block device (<code>O_EXCL</code>,
-        <code>BLKGETSIZE64</code>, <code>BLKGETDISKSEQ</code>). Planning performs zero writes.
+        For a first physical test on machines like the <strong>ASUS ROG Flow Z13-KJP</strong>,
+        install onto an <strong>external removable USB or USB4 NVMe SSD</strong> to leave your
+        internal daily-driver OS disk completely untouched. Both <code>synapse-installer</code>
+        (via sysfs PCIe/USB <code>removable=removable</code> ancestor and <code>BLKGETDISKSEQ</code>
+        detection) and <code>synapse-install --removable-only</code> distinguish external
+        <code>usb4-nvme</code> / <code>usb</code> enclosures from fixed internal <code>nvme</code>
+        drives, invalidate confirmation automatically if a disk changes, verify 100% of the signed
+        bundle and streaming <code>rootfs.tar.zst</code> SHA-256 <strong>before</strong> partitioning,
+        and install <strong>Limine UEFI removable</strong> (<code>EFI/BOOT/BOOTX64.EFI</code> on a
+        <code>2 GiB</code> FAT32 ESP via <code>synapse-limine-sync</code>, per <code>ADR-0008</code>)
+        so your firmware NVRAM boot order and internal ESP are never modified (note: historical VM
+        terminal captures <code>step02-plan-disk.png</code> and <code>step03-apply-complete.png</code>
+        below show the earlier pre-ADR-0008 <code>512 MiB</code> GRUB trial layout).
       </p>
+      <div class="grid-2">
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step02-installer-gui-disk.png</span>
+            <span class="tag tag-ok">Real Qt6/QML · Removable Guard ON</span>
+          </div>
+          <img src="assets/captures/step02-installer-gui-disk.png" alt="Synapse Installer GUI disk selection screen with removable-only protection enabled, selecting an external USB4 NVMe SSD while locking the internal NVMe OS disk">
+          <figcaption>
+            Step 2a — <code>synapse-installer-gui</code> Step 2: removable-only protection active
+            by default (external USB4 NVMe selectable as safe target; internal NVMe locked and
+            protected; UEFI GRUB written with <code>--removable --no-nvram</code>).
+          </figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step02-plan-disk.png</span>
+            <span class="tag tag-ok">Real QEMU UEFI / CLI Plan</span>
+          </div>
+          <img src="assets/captures/step02-plan-disk.png" alt="Live Synapse Linux installer terminal running lsblk and synapse-install plan on a 20 GiB virtio target disk, showing GPT + 512 MiB ESP + Btrfs subvolumes and zero writes performed">
+          <figcaption>
+            Step 2b — Live QEMU UEFI VM capture of read-only CLI <code>synapse-install plan</code>
+            showing GPT + 512 MiB ESP + Btrfs subvolumes and zero disk writes.
+          </figcaption>
+        </figure>
+      </div>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Inspect target disk and compute planSha256 confirmation token</span>
+          <span>Inspect removable vs internal disks and generate read-only planSha256</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
-        <pre><code>$ synapse-installer plan \
+        <pre><code># 1. Enumerate physical disks (distinguishes internal nvme vs external usb4-nvme / usb)
+$ synapse-installer list-disks --format json
+
+# 2. Generate read-only plan bound to DMI + target external disk sequence (zero writes)
+$ synapse-installer plan \
     --bundle /run/synapse-media/release \
     --trust-key /etc/synapse/release-signing.pub \
     --verify-blobs \
-    --disk /dev/nvme0n1 \
-    --format json</code></pre>
+    --disk /dev/nvme1n1 \
+    --format json
+
+# Or on the Alpha live ISO (restricts selection strictly to removable external disks):
+$ sudo /usr/local/bin/synapse-install --removable-only plan /dev/nvme1n1</code></pre>
       </div>
     </article>
 
     <article class="step-card" id="step-3">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 3</span> Atomic Apply via bootc + composefs</span>
-        <span class="tag tag-warn">Destructive on Target Disk</span>
+        <span class="step-title"><span class="step-pill">Step 3</span> Atomic Apply (bootc / Btrfs @factory) on External Target Disk</span>
+        <span class="tag tag-ok">Real QEMU + Qt6 Captures · EXIT=0</span>
       </div>
       <p>
-        Pass the exact <code>planSha256</code> returned in Step 2. At mutation time,
-        <code>synapse-installer</code> acquires a per-device <code>flock</code>, restages verified
-        OCI blobs in a private directory, rechecks the disk sequence and <code>planSha256</code>,
-        and invokes <code>/usr/bin/bootc install to-disk --composefs-backend</code> using the
-        signed <code>release/v2</code> filesystem, bootloader, and kernel arguments.
+        Pass the exact <code>planSha256</code> (or exact disk wipe confirmation on the Alpha live
+        ISO) returned in Step 2. Before running <code>wipefs</code>, the installer verifies the
+        Ed25519 signature, OCI blobs, full streaming <code>rootfs.tar.zst</code> SHA-256, archive
+        structure, target disk capacity, and <code>diskSequence</code>; it then writes GPT +
+        <code>2 GiB</code> FAT32 ESP + root layout (<code>bootc install to-disk --composefs-backend</code>
+        with <code>systemd-boot</code> on Target B, or Btrfs subvolumes + read-only
+        <code>@factory</code> baseline + Limine UEFI removable <code>EFI/BOOT/BOOTX64.EFI</code>
+        on the Btrfs path) and exits cleanly with <code>EXIT=0</code>. To boot Synapse on Z13-KJP,
+        press <code>Esc</code> at firmware POST and pick the external USB4 SSD from the one-time
+        UEFI boot menu.
       </p>
+      <div class="grid-2">
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step03-installer-gui-complete.png</span>
+            <span class="tag tag-ok">Real Qt6/QML · Completed</span>
+          </div>
+          <img src="assets/captures/step03-installer-gui-complete.png" alt="Synapse Installer GUI completion screen confirming verified rootfs, @factory read-only baseline, untouched internal NVMe, and reboot into first-owner OOBE">
+          <figcaption>
+            Step 3a — <code>synapse-installer-gui</code> Step 3: installation completed on the
+            external USB4 SSD with internal NVMe untouched, ready to reboot into OOBE.
+          </figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step03-apply-complete.png</span>
+            <span class="tag tag-ok">Real QEMU UEFI / EXIT=0</span>
+          </div>
+          <img src="assets/captures/step03-apply-complete.png" alt="Live Synapse Linux installer terminal completing whole-disk apply on /dev/vda with initcpio generation, BIOS and UEFI GRUB install, read-only @factory Btrfs snapshot, and final lsblk showing vda1 BIOS, vda2 vfat SYNAPSE_EFI, and vda3 btrfs SYNAPSE_ROOT">
+          <figcaption>
+            Step 3b — Live QEMU UEFI VM capture of completed whole-disk apply (<code>initcpio</code>,
+            GRUB <code>--removable --no-nvram</code>, read-only <code>@factory</code> snapshot,
+            <code>APPLY EXIT=0</code>).
+          </figcaption>
+        </figure>
+      </div>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Apply verified OCI image to whole target disk</span>
+          <span>Apply verified image to confirmed external disk</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
         <pre><code>$ sudo synapse-installer apply \
     --bundle /run/synapse-media/release \
     --trust-key /etc/synapse/release-signing.pub \
-    --disk /dev/nvme0n1 \
+    --disk /dev/nvme1n1 \
     --confirm "$PLAN_SHA256" \
-    --format json</code></pre>
+    --format json
+# Or on the Alpha live ISO (enforcing removable external disk only):
+$ sudo /usr/local/bin/synapse-install --removable-only apply /dev/nvme1n1</code></pre>
       </div>
-      <figure class="capture-frame">
-        <div class="capture-bar">
-          <span>Step 3 Screenshot</span>
-          <span class="tag tag-amber">Capture Pending</span>
-        </div>
-        <div class="capture-todo">
-          <strong>TODO: Capture synapse-installer apply &amp; bootc completion</strong>
-          Capture during a qualified disposable UEFI VM run with a signed <code>release/v2</code>
-          bundle and save as <code>assets/captures/step03-apply-bootc.png</code>.
-        </div>
-        <figcaption>Expected view: <code>status: "installed"</code> and prompt to remove media and reboot.</figcaption>
-      </figure>
     </article>
 
     <article class="step-card" id="step-4">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 4</span> First Boot: Unprivileged First-Owner OOBE (TTY1)</span>
-        <span class="tag tag-ok">Real Screenshots Captured</span>
+        <span class="step-title"><span class="step-pill">Step 4</span> First Boot: Unified First-Owner OOBE (Qt6 GUI + Automatic TTY Fallback)</span>
+        <span class="tag tag-ok">Unified Theme · 0600 Request Boundary</span>
       </div>
       <p>
-        On first boot of the installed system, all login accounts remain locked until the
-        pre-login <code>synapse-oobe.service</code> creates the owner account. The TTY frontend
-        runs unprivileged as <code>synapse-oobe</code> and delegates persistent changes to a
-        narrow validating backend; once complete, it clears <code>/var/lib/synapse/oobe/pending</code>
-        and starts <code>greetd.service</code>. Click any capture to zoom.
+        On first boot of the installed system, all login accounts remain locked until
+        <code>synapse-oobe.service</code> creates the first owner (with <code>UID 1000</code>
+        reserved for the owner). When DRM KMS graphics are available, it launches the animated
+        MIT Qt6/QML <code>synapse-oobe-gui</code> matching <code>synapse-greeter</code>
+        identically across all 64 pinned locales — and automatically runs the read-only
+        <code>probe-existing-users</code> helper to detect any existing Linux user on another
+        partition (such as an intact internal OS NVMe) so you can import your username,
+        aligned <code>UID 1000</code>, agent CLIs (<code>tasks</code>, <code>herdr</code>,
+        <code>pi</code>, <code>codex</code>, <code>agy</code>), skills, and workspace with
+        strict read-only source access and explicit opt-in scopes (never reading
+        <code>/etc/shadow</code> or touching the other OS). On <code>nomodeset</code> or
+        serial-only consoles it falls back automatically to the deterministic TTY1
+        <code>dialog</code> frontend.
       </p>
-      <figure class="capture-frame">
-        <div class="capture-bar">
-          <span>oobe-step-menu.png</span>
-          <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
-        </div>
-        <img src="assets/captures/oobe-step-menu.png" alt="Synapse OOBE welcome menu on TTY1 showing owner creation, Wi-Fi setup, and recovery info choices">
-        <figcaption>
-          Step 4a — First-Owner OOBE main menu on TTY1 (select <code>owner</code> to provision the
-          first account, or <code>wifi</code> / <code>info</code> for network and recovery inspection).
-        </figcaption>
-      </figure>
       <div class="grid-2">
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>oobe-step-username.png</span>
-            <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
+            <span>step04-oobe-gui-welcome.png</span>
+            <span class="tag tag-ok">Real Qt6/QML · Auto-Detect Import (RO)</span>
           </div>
-          <img src="assets/captures/oobe-step-username.png" alt="Synapse OOBE dialog prompting for the first owner username on TTY1">
-          <figcaption>
-            Step 4b — Owner username prompt on TTY1 (lowercase, no spaces).
-          </figcaption>
+          <img src="assets/captures/step04-oobe-gui-welcome.png" alt="Unified Synapse First-Owner OOBE welcome screen detecting existing user paperboy UID 1000 on CachyOS Linux with human-readable preset toggles (AI Agents, Steam & Games, Git & SSH, Agent Logins) and personal user folder chips (Documenti, Immagini, Scaricati, workspace)">
+          <figcaption>Step 4a — <code>synapse-oobe-gui</code> Welcome: detects existing Linux user (<code>paperboy · UID 1000</code>) read-only with human-readable application presets (<strong>Agenti AI</strong>, <strong>Steam e Giochi</strong>, <strong>Git e SSH</strong>, <strong>Sessioni agenti</strong>) and classic selection for visible personal folders.</figcaption>
         </figure>
         <figure class="capture-frame">
           <div class="capture-bar">
-            <span>oobe-step-hostname.png</span>
-            <span class="tag tag-ok">Real VM Capture (Alpha 2)</span>
+            <span>step04-oobe-gui-identity.png</span>
+            <span class="tag tag-ok">Real Qt6/QML · Step 2</span>
           </div>
-          <img src="assets/captures/oobe-step-hostname.png" alt="Synapse OOBE dialog prompting for the computer hostname on TTY1">
-          <figcaption>
-            Step 4c — Hostname prompt on TTY1 (default <code>synapse</code>; followed by timezone
-            and 8+ char owner password confirmation).
-          </figcaption>
+          <img src="assets/captures/step04-oobe-gui-identity.png" alt="Unified Synapse First-Owner OOBE identity screen with username, full name, hostname, and timezone fields">
+          <figcaption>Step 4b — <code>synapse-oobe-gui</code> Owner Identity: pre-filled from the detected user (or customized cleanly) with aligned UID.</figcaption>
+        </figure>
+      </div>
+      <div class="grid-2">
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>step04-oobe-gui-password.png</span>
+            <span class="tag tag-ok">Real Qt6/QML · Step 3 (UID 1000 + RO Import)</span>
+          </div>
+          <img src="assets/captures/step04-oobe-gui-password.png" alt="Unified Synapse First-Owner OOBE password screen showing Paperboy UID 1000 with read-only import summary and isolated backend password fields">
+          <figcaption>Step 4c — <code>synapse-oobe-gui</code> Password: sets a fresh Synapse password (zero secrets imported from <code>/etc/shadow</code>), delegates provisioning + read-only import via <code>0600</code> request files, and transitions straight to <code>synapse-greeter</code>.</figcaption>
+        </figure>
+        <figure class="capture-frame">
+          <div class="capture-bar">
+            <span>oobe-step-menu.png</span>
+            <span class="tag tag-ok">Automatic TTY1 Fallback (Real VM)</span>
+          </div>
+          <img src="assets/captures/oobe-step-menu.png" alt="Synapse OOBE welcome menu on TTY1 showing owner creation, Wi-Fi setup, and recovery info choices">
+          <figcaption>Step 4d — Automatic TTY1 <code>dialog</code> fallback (<code>frontend-tty</code>) when booted with <code>nomodeset</code> or <code>synapse.oobe=tty</code>.</figcaption>
         </figure>
       </div>
     </article>
@@ -325,26 +420,98 @@ $ synapse-installer/build/synapse-installer verify-release \
 
     <article class="step-card" id="step-6">
       <div class="step-head">
-        <span class="step-title"><span class="step-pill">Step 6</span> Post-Install Checks, Z13 USB4 D0 &amp; Atomic Rollback</span>
-        <span class="tag tag-ok">bootc Generations</span>
+        <span class="step-title"><span class="step-pill">Step 6</span> Signed Magrathea Pacman Sync (ROCm 10.0), Z13 USB4 D0 &amp; Rollback</span>
+        <span class="tag tag-ok">Real QEMU VM → LAN :18088</span>
       </div>
       <p>
-        Inspect installed semantic layers, verify <code>sched_ext</code> and Z13 USB4 PCIe root-port
-        <code>power/control=on</code> (D0) status before attaching external NVMe enclosures, or roll
-        back to the previous healthy OCI generation if an update fails to boot:
+        Bootstrap the signed test Pacman channels served read-only by the Magrathea Registry
+        gateway (<code>synapse-linux-test</code> and <code>synapse-rocm10-test</code> with all
+        39 official <code>therock-10.0</code> Strix Halo <code>gfx1151</code> packages including
+        <code>hipblaslt</code> and <code>rocroller</code>), verify <code>sched_ext</code> and
+        Z13 USB4 PCIe root-port <code>power/control=on</code> (D0) before attaching external
+        NVMe enclosures, or roll back to the previous healthy generation:
+      </p>
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span>step06-pacman-rocm10.png</span>
+          <span class="tag tag-ok">Real QEMU VM / GPG Verified</span>
+        </div>
+        <img src="assets/captures/step06-pacman-rocm10.png" alt="Live Synapse Linux VM terminal verifying Magrathea GPG key fingerprint 74C625280147C1F36766D0F6DF13FE29F0A59372, synchronizing signed synapse-linux-test and synapse-rocm10-test databases, listing ROCm 10.0 packages including hipblaslt and rocroller, and passing pacman keyring and package integrity verification">
+        <figcaption>
+          Step 6 — Live QEMU UEFI VM capture verifying the signed Magrathea Pacman LAN channels
+          (<code>SigLevel = Required DatabaseRequired</code>): <code>synapse-linux-test</code> (7 pkgs)
+          + <code>synapse-rocm10-test</code> (39 official <code>therock-10.0</code> pkgs) + GPG
+          package integrity verification of <code>rocm-core</code>, <code>rocroller</code>,
+          <code>hipblaslt</code>, and <code>rocalution</code>.
+        </figcaption>
+      </figure>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>Verify signed Magrathea channels, layers, scheduler, Z13 USB4 D0, and rollback</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code># 1. Bootstrap signed test key &amp; sync Magrathea read-only Pacman channels
+$ curl -fsSL -o /tmp/test-signing.asc http://192.168.5.161:18088/keys/test-signing.asc
+$ gpg --show-keys --with-colons /tmp/test-signing.asc | awk -F: '/^fpr:/ {print $10; exit}'
+# Expected fingerprint: 74C625280147C1F36766D0F6DF13FE29F0A59372
+$ sudo pacman-key --init &amp;&amp; sudo pacman-key --add /tmp/test-signing.asc &amp;&amp; sudo pacman-key --lsign-key 74C625280147C1F36766D0F6DF13FE29F0A59372
+$ sudo pacman -Syy
+
+# 2. Inspect installed layers, requested vs installed packages, scheduler, and Z13 USB4 D0 state
+$ synapse-layers list
+$ synapse-layers packages --requested
+$ synapse-layers packages --installed | head -n 20
+$ synapse-scheduler status --format json
+# On ASUS ROG Flow Z13-KJP: confirm USB4 &amp; xHCI controllers report "on" (D0)
+$ for d in c4:00.4 c6:00.0 c6:00.3 c6:00.4 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
+# Recovery &amp; rollback (Target B OCI/bootc vs Btrfs + Limine + independent off-disk backup):
+$ sudo bootc rollback                                          # Target B OCI / bootc path
+$ sudo synapse-btrfs-lifecycle verify-boot --root-part /dev/nvme1n1p3 --esp-part /dev/nvme1n1p2
+$ sudo synapse-install --from-factory recover /dev/nvme1n1     # Atomic @factory reset preserving @home
+$ sudo synapse-btrfs-lifecycle backup-create --root-part /dev/nvme1n1p3 --output /mnt/ext-backup</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-7">
+      <div class="step-head">
+        <span class="step-title"><span class="step-pill">Step 7</span> First-Login Agent Bootstrap &amp; Ready-to-Code Doctor</span>
+        <span class="tag tag-ok">Read-Only Source · Zero Secrets in OS Image</span>
+      </div>
+      <p>
+        System packages in <code>experience.development</code> already provide
+        <code>antigravity-cli</code> (<code>agy</code>), <code>openai-codex</code>
+        (<code>codex</code>), <code>github-cli</code>, <code>git</code>, <code>podman</code>,
+        toolchains, and the XCOM 2 modding stack — while repositories, personal skills,
+        host-local <code>tasks</code>, and credentials deliberately stay out of the OS image.
+        After first login on the external SSD, optionally mount your untouched internal OS
+        disk <strong>read-only</strong> and use <code>synapse-dev-bootstrap</code> (dry-run
+        <code>plan</code> first, then explicit <code>apply</code>) followed by
+        <code>synapse-dev-doctor</code>:
       </p>
       <div class="cmd-block">
         <div class="cmd-top">
-          <span>Inspect installed layers, scheduler, Z13 USB4 D0 state, and bootc status</span>
+          <span>Day-0 developer &amp; multi-agent bootstrap from read-only internal OS mount</span>
           <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
         </div>
-        <pre><code>$ synapse-layers list
-$ bootc status
-$ synapse-scheduler status --format json
-# On ASUS ROG Flow Z13-KJP: confirm 00:01.1 and 00:01.2 report "on" before plugging USB4 NVMe
-$ for d in 00:01.1 00:01.2 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
-# Automatic boot counting rolls back failed generations, or trigger manually:
-$ sudo bootc rollback</code></pre>
+        <pre><code># 1. Mount internal OS partition strictly read-only (example; adjust partition)
+$ sudo mkdir -p /mnt/prev-os-ro
+$ sudo mount -o ro /dev/nvme0n1p2 /mnt/prev-os-ro
+
+# 2. Preview what will be imported (zero writes)
+$ synapse-dev-bootstrap plan \
+    --source /mnt/prev-os-ro/home/"$USER" \
+    --all-safe \
+    --extra-repo workspace/projects/xcom2
+
+# 3. Apply safe workspace/skills/tasks/gitconfig copy (add --ssh / --agent-state only if desired)
+$ synapse-dev-bootstrap apply \
+    --source /mnt/prev-os-ro/home/"$USER" \
+    --all-safe \
+    --extra-repo workspace/projects/xcom2
+$ sudo umount /mnt/prev-os-ro
+
+# 4. Run Ready-to-Code Doctor (Z13 USB4 D0, Keyring A4, agy/codex/tasks, ROCm 10, Magrathea LAN)
+$ synapse-dev-doctor --check-network</code></pre>
       </div>
     </article>
   </main>
