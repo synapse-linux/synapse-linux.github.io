@@ -125,10 +125,10 @@
     {
       "name": "synapse-continuity",
       "group": "System Applications",
-      "stack": "C17 + Qt6 QML (x86_64 & aarch64)",
+      "stack": "C17 + Qt6 QML + Win32 (Linux, Windows 10/11, macOS)",
       "license": "MIT",
-      "contract": "mDNS + Wayland / EIS + Touch Host",
-      "role": "Cross-device clipboard, short I/O file transfer, media control, input sharing, and standalone non-activating Qt6 secondary touch display host (synapse-continuity-touch)."
+      "contract": "SYC4 (Ed25519 / ChaCha20-Poly1305) + synapse.continuity.*/v1 + A5",
+      "role": "Cross-platform encrypted clipboard, SHA-256 consented file transfer, keyboard/pointer sharing (libei + Deskflow), URL handoff, media control, locator ring, and non-activating touch deck with ready Windows 10/11 & Linux packages (/continuity/)."
     },
     {
       "name": "synapse-knowledge + doc + editor + chart",

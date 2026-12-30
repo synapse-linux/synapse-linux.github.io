@@ -105,13 +105,19 @@
   }
 
   /* 4. Global Command Palette (Ctrl+K / Cmd+K / Search button) */
+  const siteRoot = root.getAttribute("data-site-root") || "";
+
   const PAGE_SUBS = {
     "index.html": "Architecture summary, captures, and directory",
     "layers.html": "ADR B0 (OCI + bootc + composefs) and Layer <-> Docker conversion",
     "install-manual.html": "Step-by-step installation, OOBE screenshots, pre-release tests",
-    "ecosystem.html": "Searchable catalog of 20 first-party components and contracts",
+    "ecosystem.html": "Searchable catalog of first-party components and contracts",
     "hardware.html": "MacBook9,1, Strix Halo (Bosgame M5, Flow Z13-KJP), DGX Spark",
-    "template-spec.html": "Shared synapse-retro-ui/v1 contract for sub-sites"
+    "template-spec.html": "Shared synapse-retro-ui/v1 contract for sub-sites",
+    "continuity/index.html": "Synapse Continuity: Windows & Linux downloads and 15-capability checklist",
+    "continuity/downloads.html": "Verified Windows 10/11 & Linux packages with SHA-256 checksums",
+    "continuity/security.html": "SYC4 Ed25519 + X25519 + ChaCha20-Poly1305 trust & consent model",
+    "continuity/manual.html": "2-minute pairing walkthrough, LAN firewall rules, and JSON CLI"
   };
 
   function collectNavPages() {
@@ -177,7 +183,7 @@
       title: c.name,
       sub: c.group + " · " + c.contract + " — " + c.role,
       kind: "Component",
-      url: "ecosystem.html?q=" + encodeURIComponent(c.name)
+      url: siteRoot + "ecosystem.html?q=" + encodeURIComponent(c.name)
     }));
     paletteItems = [...collectNavPages(), ...collectPageSections(), ...actions, ...comps];
   }
@@ -299,7 +305,7 @@
     paletteInput.focus();
 
     if (ecosystemCache === null) {
-      fetch("data/ecosystem.json")
+      fetch(siteRoot + "data/ecosystem.json")
         .then((r) => (r.ok ? r.json() : null))
         .then((doc) => {
           ecosystemCache = (doc && doc.components) ? doc.components : [];
@@ -485,5 +491,36 @@
       });
     }
     if (groupSelect) groupSelect.addEventListener("change", render);
+  }
+
+  /* 7. Progressive 15-Capability Checklist filter on /continuity/ homepage */
+  const capButtons = document.querySelectorAll("[data-cap-filter]");
+  const capRows = document.querySelectorAll(".cap-check-row[data-cap-status]");
+  if (capButtons.length && capRows.length) {
+    const capCountEl = document.getElementById("cap-visible-count");
+    let activeFilter = "all";
+
+    function applyCapFilter(nextFilter) {
+      activeFilter = nextFilter;
+      capButtons.forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.capFilter === activeFilter));
+      });
+      let shown = 0;
+      capRows.forEach((row) => {
+        const match = activeFilter === "all" || row.dataset.capStatus === activeFilter;
+        row.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (capCountEl) {
+        const tpl = capCountEl.dataset.countTemplate || "Showing {shown} / {total}";
+        capCountEl.textContent = tpl
+          .replace("{shown}", String(shown))
+          .replace("{total}", String(capRows.length));
+      }
+    }
+
+    capButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyCapFilter(btn.dataset.capFilter || "all"));
+    });
   }
 })();

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Offline static integrity validator for synapse-linux.github.io."""
+"""Offline static integrity validator for synapse-linux.github.io (including /continuity/)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 REQUIRED_HTML = [
     "index.html",
     "layers.html",
@@ -19,7 +20,19 @@ REQUIRED_HTML = [
     "ecosystem.html",
     "hardware.html",
     "template-spec.html",
+    "continuity/index.html",
+    "continuity/downloads.html",
+    "continuity/security.html",
+    "continuity/manual.html",
+    "continuity/it/index.html",
+    "continuity/it/downloads.html",
+    "continuity/it/security.html",
+    "continuity/it/manual.html",
 ]
+FORBIDDEN_PROPRIETARY_TERMS_RE = re.compile(
+    r"\b(airdrop|sidecar|universal\s+control|continuity\s+camera|iphone\s+mirroring|airplay|macos\s+clone|apple\s+clone)\b",
+    re.IGNORECASE,
+)
 
 
 class LinkCollector(HTMLParser):
@@ -28,11 +41,14 @@ class LinkCollector(HTMLParser):
         self.refs: list[tuple[str, str]] = []
         self.imgs: list[str] = []
         self.has_prerelease = False
+        self.cap_row_count = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_map = dict(attrs)
         if attr_map.get("data-maturity") == "pre-release":
             self.has_prerelease = True
+        if tag == "tr" and "cap-check-row" in (attr_map.get("class") or "").split():
+            self.cap_row_count += 1
         if tag in ("a", "link") and attr_map.get("href"):
             self.refs.append((tag, attr_map["href"] or ""))
         if tag == "script" and attr_map.get("src"):
@@ -78,8 +94,52 @@ def check() -> list[str]:
     except Exception as exc:
         errors.append(f"invalid data/layers-catalog.json: {exc}")
 
-    # Validate CSS/JS/DSL SPDX and zero external CDN references
-    for rel in ("assets/synapse-retro.css", "assets/synapse-retro.js", "data/c4-architecture.dsl", "tools/check-site.py", "README.md"):
+    # Validate Continuity releases & 15-capability checklists
+    rel_path = ROOT / "data/continuity-releases.json"
+    try:
+        rel_doc = json.loads(rel_path.read_text(encoding="utf-8"))
+        assert rel_doc.get("schema") == "synapse.continuity.releases/v1"
+        arts = rel_doc.get("artifacts", [])
+        assert len(arts) == 6, f"expected 6 release artifacts, got {len(arts)}"
+        for a in arts:
+            assert HEX64_RE.match(a.get("sha256", "")), f"invalid sha256 for {a.get('id')}"
+            assert int(a.get("sizeBytes", 0)) > 0, f"zero sizeBytes for {a.get('id')}"
+            assert str(a.get("downloadUrl", "")).startswith("https://github.com/synapse-linux/synapse-continuity/releases/download/")
+        assert "BEGIN PUBLIC KEY" in rel_doc.get("publicKeyPem", "")
+        if FORBIDDEN_PROPRIETARY_TERMS_RE.search(rel_path.read_text(encoding="utf-8")):
+            errors.append("forbidden proprietary comparison term in data/continuity-releases.json")
+    except Exception as exc:
+        errors.append(f"invalid data/continuity-releases.json: {exc}")
+
+    cap_path = ROOT / "data/continuity-capabilities.json"
+    expected_caps = 15
+    try:
+        cap_doc = json.loads(cap_path.read_text(encoding="utf-8"))
+        assert cap_doc.get("schema") == "synapse.continuity.capabilities/v1"
+        summ = cap_doc.get("summary", {})
+        assert summ.get("total") == 15
+        assert summ.get("ready") == 8
+        assert summ.get("inDevelopmentDesktop") == 3
+        assert summ.get("plannedMobile") == 4
+        caps = cap_doc.get("capabilities", [])
+        assert len(caps) == 15
+        assert sum(1 for c in caps if c.get("status") == "ready") == 8
+        assert sum(1 for c in caps if c.get("status") == "in-development") == 3
+        assert sum(1 for c in caps if c.get("status") == "planned") == 4
+        if FORBIDDEN_PROPRIETARY_TERMS_RE.search(cap_path.read_text(encoding="utf-8")):
+            errors.append("forbidden proprietary comparison term in data/continuity-capabilities.json")
+    except Exception as exc:
+        errors.append(f"invalid data/continuity-capabilities.json: {exc}")
+
+    # Validate CSS/JS/DSL/tools SPDX and zero external CDN references
+    for rel in (
+        "assets/synapse-retro.css",
+        "assets/synapse-retro.js",
+        "data/c4-architecture.dsl",
+        "tools/check-site.py",
+        "tools/sync-continuity-releases.py",
+        "README.md",
+    ):
         p = ROOT / rel
         if not p.is_file():
             errors.append(f"missing {rel}")
@@ -99,10 +159,16 @@ def check() -> list[str]:
         text = p.read_text(encoding="utf-8")
         if "SPDX-License-Identifier: MIT" not in text[:300]:
             errors.append(f"missing MIT SPDX marker in {name}")
+        if name.startswith("continuity/"):
+            m = FORBIDDEN_PROPRIETARY_TERMS_RE.search(text)
+            if m:
+                errors.append(f"{name}: forbidden proprietary term per AGENTS.md: {m.group(0)!r}")
         parser = LinkCollector()
         parser.feed(text)
-        if name == "install-manual.html" and not parser.has_prerelease:
-            errors.append("install-manual.html missing data-maturity=\"pre-release\" testing blocks")
+        if name in ("install-manual.html", "continuity/index.html", "continuity/it/index.html") and not parser.has_prerelease:
+            errors.append(f"{name} missing data-maturity=\"pre-release\" testing blocks")
+        if name in ("continuity/index.html", "continuity/it/index.html") and parser.cap_row_count != expected_caps:
+            errors.append(f"{name}: expected {expected_caps} capability checklist rows, found {parser.cap_row_count}")
         for tag, target in parser.refs:
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 if tag in ("link", "script", "img") and target.startswith(("http://", "https://")):
@@ -111,11 +177,11 @@ def check() -> list[str]:
             rel_part = target.split("#", 1)[0].split("?", 1)[0]
             if not rel_part:
                 continue
-            resolved = ROOT / rel_part
+            resolved = (p.parent / rel_part).resolve()
             if not resolved.is_file():
                 errors.append(f"{name}: broken local reference in <{tag}>: {target}")
         for img in parser.imgs:
-            img_path = ROOT / img
+            img_path = (p.parent / img.split("#", 1)[0].split("?", 1)[0]).resolve()
             if img_path.is_file() and img_path.suffix.lower() == ".png":
                 if img_path.read_bytes()[:8] != PNG_MAGIC:
                     errors.append(f"{name}: invalid PNG header in {img}")
@@ -129,7 +195,7 @@ def main() -> int:
         for e in errs:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
-    print(f"check-site=PASS pages={len(REQUIRED_HTML)} zero-external-cdns=true")
+    print(f"check-site=PASS pages={len(REQUIRED_HTML)} zero-external-cdns=true continuity-checklist=15/15")
     return 0
 
 

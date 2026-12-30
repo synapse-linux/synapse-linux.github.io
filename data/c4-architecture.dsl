@@ -34,6 +34,13 @@ workspace "Synapse Linux" "C4 Level 2 architecture of first-party application au
             downloadMgr = container "Model Download Engine (B8)" "4-stream parallel HTTP ranged downloader, Safetensors bundles, zombie-safe jobs, and USB/NAS sync." "C17 · sdm"
         }
 
+        synapseContinuity = softwareSystem "Synapse Continuity Cross-Platform Suite" "Encrypted peer-to-peer continuity across Linux, Windows 10/11, and macOS 13+ (15-capability architecture, SYC4 Ed25519 + X25519 + ChaCha20-Poly1305)." {
+            continuityDaemon = container "SYC4 Encrypted Peer Daemon" "Per-node 0600 Ed25519 identity, ephemeral X25519 + HKDF-SHA256 + ChaCha20-Poly1305 AEAD TCP listener (52419), consented transfer spool, and SHA-256 verification." "C17 · synapse-continuityd"
+            continuityCli = container "Portable C17 Authority CLI" "Deterministic en_US CLI and versioned synapse.continuity.*/v1 JSON contracts across Linux, Windows, and macOS." "C17 · synapse-continuity"
+            continuityQml = container "Linux Qt6 / QML Surface & Touch Deck" "6-section Desktop Panel + non-activating Auxiliary Touch Display with 64 pinned locales and live Synapse Theme (A5 v1)." "Qt6 QML · synapse-continuity-touch"
+            continuityWin32 = container "Windows 10/11 Zero-DLL Native GUI" "Per-Monitor-V2 HiDPI Dark-Mode Win32 client + Zero-UAC User-Scope Setup & Uninstaller." "Win32 C17 · synapse-continuity-gui.exe"
+        }
+
         // Authority Boundary relationships (index.html)
         user -> qmlSurface "Interacts with desktop UI" "Wayland / Input"
         user -> cCore "Runs CLI / TUI directly" "TTY / SSH · en_US"
@@ -58,6 +65,13 @@ workspace "Synapse Linux" "C4 Level 2 architecture of first-party application au
         sessionNet -> hostKernel "Isolates shell/window egress" "VPN / TB / Tor SOCKS5h"
         processSandbox -> hostKernel "Applies kernel confinement" "NO_NEW_PRIVS / seccomp-BPF"
         vmBroker -> hostKernel "Launches hardened QEMU/KVM guests" "EVP SHA-256 + -sandbox on"
+
+        // Synapse Continuity relationships (continuity/index.html & continuity/security.html)
+        user -> continuityQml "Operates Linux desktop panel & touch deck" "Wayland / X11 / AppImage"
+        user -> continuityWin32 "Operates Windows 10/11 desktop client" "Win32 Zero-DLL"
+        continuityQml -> continuityCli "Reads & triggers JSON contracts" "Fixed argv · JSON /v1"
+        continuityWin32 -> continuityCli "Reads & triggers JSON contracts" "CreateProcessW · JSON /v1"
+        continuityCli -> continuityDaemon "Coordinates trust, spool & peer sessions" "SYC4 TCP 52419 / AF_UNIX"
     }
 
     views {
@@ -75,6 +89,12 @@ workspace "Synapse Linux" "C4 Level 2 architecture of first-party application au
 
         container synapsePlatform "LayersOCI" "C4 Level 2 Container diagram of Semantic Layers, bidirectional Docker/OCI conversion, and bootc deployment (layers.html)." {
             include operator dockerEcosystem targetHardware
+            include *
+            autoLayout lr
+        }
+
+        container synapseContinuity "ContinuityCrossPlatform" "C4 Level 2 Container diagram of Synapse Continuity across Linux, Windows 10/11, and macOS (continuity/index.html)." {
+            include user
             include *
             autoLayout lr
         }

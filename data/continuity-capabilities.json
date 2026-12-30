@@ -1,0 +1,268 @@
+{
+  "schema": "synapse.continuity.capabilities/v1",
+  "updated": "2026-12-30",
+  "productVersion": "0.1.0-alpha.2",
+  "summary": {
+    "total": 15,
+    "ready": 8,
+    "inDevelopmentDesktop": 3,
+    "plannedMobile": 4
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "slug": "sealed-clipboard",
+      "contract": "synapse.continuity.clipboard/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Cross-Node Sealed Clipboard",
+      "titleIt": "Appunti Sigillati tra Postazioni",
+      "summaryEn": "Zero-temp-file clipboard transfer over ChaCha20-Poly1305 with memfd sealing and compositor retention verification.",
+      "summaryIt": "Trasferimento appunti cifrato ChaCha20-Poly1305 senza file temporanei su disco, con memfd sigillati e verifica di ritenzione.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "core-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "consented-file-share",
+      "contract": "synapse.continuity.files-and-urls/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Consented File & Folder Transfer (SHA-256)",
+      "titleIt": "Trasferimento File con Consenso ed SHA-256",
+      "summaryEn": "Direct peer-to-peer encrypted transfer with sanitized file names, two-step operator consent, and end-to-end SHA-256 verification.",
+      "summaryIt": "Invio peer-to-peer cifrato con sanitizzazione del nome file, consenso esplicito a due fasi e verifica integrale SHA-256.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "core-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "keyboard-pointer-sharing",
+      "contract": "synapse.continuity.input-sharing/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Cross-Node Keyboard & Pointer Control",
+      "titleIt": "Condivisione Tastiera e Puntatore",
+      "summaryEn": "Screen-edge cursor and keyboard sharing via native libei / XDG RemoteDesktop & InputCapture portals plus Deskflow interoperability.",
+      "summaryIt": "Controllo tastiera e mouse al bordo schermo tramite libei / portali XDG nativi e interoperabilità multipiattaforma Deskflow.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "adapter-ready",
+        "mobile": "n/a"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "activity-handoff",
+      "contract": "synapse.continuity.activity-handoff/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Registered Activity & URL Handoff",
+      "titleIt": "Passaggio Attività e Link (Handoff)",
+      "summaryEn": "TTL-bounded session and URL handoff (30–3600s) with strict URI scheme allowlists and zero shell command execution.",
+      "summaryIt": "Passaggio istantaneo di link e sessioni con scadenza TTL (30–3600s), allowlist rigorosa degli schemi URI e zero esecuzione shell.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "core-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "media-playback-control",
+      "contract": "synapse.continuity.media-control/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Session Media Inventory & Remote Playback",
+      "titleIt": "Inventario e Controllo Riproduzione Multimediale",
+      "summaryEn": "Signed cross-node playback snapshots and capability-gated transport commands (play, pause, next, previous, seek).",
+      "summaryIt": "Stato di riproduzione firmato tra postazioni e comandi remoti verificati (play, pausa, traccia successiva/precedente, seek).",
+      "platforms": {
+        "linux": "ready",
+        "windows": "partial",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "locator-ring-notifications",
+      "contract": "synapse.continuity.find-ring/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Opt-In Device Locator Ring & Notifications",
+      "titleIt": "Squillo Localizzazione Dispositivo e Notifiche",
+      "summaryEn": "Time-bounded opt-in acoustic/visual locator alerts (--require-verified, 10s rate limit) and consented inbox messages.",
+      "summaryIt": "Avviso sonoro/visivo opt-in a tempo (--require-verified, rate-limit 10s) e messaggi di sessione con consenso.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "core-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "ed25519-trust-telemetry",
+      "contract": "synapse.continuity.device-status/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Ed25519 Trust Store, SAS Pairing & Battery Telemetry",
+      "titleIt": "Fiducia Ed25519, Verifica SAS e Stato Batteria/Sistema",
+      "summaryEn": "Per-node 0600 Ed25519 identity, symmetric SAS verification, revocation store, and live battery/AC/memory status.",
+      "summaryIt": "Identità Ed25519 privata (0600), verifica simmetrica SAS, revoca immediata e telemetria batteria/alimentazione/memoria.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "ready",
+        "macos": "core-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "auxiliary-touch-display",
+      "contract": "synapse.continuity.touch-display/v1",
+      "status": "ready",
+      "tier": "desktop-core",
+      "titleEn": "Auxiliary Touch Display & Non-Activating Deck",
+      "titleIt": "Display Touch Ausiliario Senza Furto di Focus",
+      "summaryEn": "Dedicated secondary touch surface with independent power/brightness policy and zero focus-stealing from fullscreen apps.",
+      "summaryIt": "Superficie dedicata per schermi touch secondari con gestione luminosità/energia indipendente senza togliere il focus alle app a schermo intero.",
+      "platforms": {
+        "linux": "ready",
+        "windows": "adapter-ready",
+        "macos": "adapter-ready",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "sealed-wifi-profile-share",
+      "contract": "synapse.continuity.wifi-share/v1",
+      "status": "in-development",
+      "tier": "desktop-next",
+      "titleEn": "Sealed Wi-Fi Profile & Credential Share",
+      "titleIt": "Condivisione Sigillata Profili di Rete Wi-Fi",
+      "summaryEn": "Two-party consented transfer of wireless network profiles between trusted workstations without exposing plaintext passphrases.",
+      "summaryIt": "Invio cifrato con doppia conferma del profilo Wi-Fi tra computer associati senza mai mostrare la password in chiaro.",
+      "platforms": {
+        "linux": "in-development",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "audio-screen-receiver",
+      "contract": "synapse.continuity.av-stream/v1",
+      "status": "in-development",
+      "tier": "desktop-next",
+      "titleEn": "Authenticated Low-Latency Audio & Screen Receiver",
+      "titleIt": "Ricevitore Audio e Schermo a Bassa Latenza",
+      "summaryEn": "Encrypted LAN audio sink forwarding and window/display streaming across paired desktop nodes.",
+      "summaryIt": "Inoltro audio di rete a bassa latenza e streaming cifrato di finestre o schermi tra postazioni sulla LAN.",
+      "platforms": {
+        "linux": "in-development",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "cryptographic-peer-unlock",
+      "contract": "synapse.continuity.peer-approval/v1",
+      "status": "in-development",
+      "tier": "desktop-next",
+      "titleEn": "Cross-Node Cryptographic Session Unlock & Approval",
+      "titleIt": "Sblocco Sessione e Approvazione Crittografica da Secondo Nodo",
+      "summaryEn": "Hardware/proximity-bounded Ed25519 challenge-response approval from a trusted companion node on the local network.",
+      "summaryIt": "Approvazione challenge-response firmata Ed25519 da un secondo dispositivo fidato sulla rete locale.",
+      "platforms": {
+        "linux": "in-development",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "remote-camera-document-scan",
+      "contract": "synapse.continuity.remote-camera/v1",
+      "status": "planned",
+      "tier": "mobile-companion",
+      "titleEn": "Remote Mobile Camera & Document Capture",
+      "titleIt": "Fotocamera Mobile Remota e Scansione Documenti",
+      "summaryEn": "Use a paired phone camera as an encrypted virtual webcam (PipeWire / V4L2 / DirectShow) or instant document scanner.",
+      "summaryIt": "Utilizzo della fotocamera dello smartphone associato come webcam virtuale cifrata o scanner istantaneo di documenti.",
+      "platforms": {
+        "linux": "planned",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "mobile-screen-mirroring",
+      "contract": "synapse.continuity.mobile-mirroring/v1",
+      "status": "planned",
+      "tier": "mobile-companion",
+      "titleEn": "Mobile Screen Mirroring & Remote Interaction",
+      "titleIt": "Mirroring Schermo Mobile e Controllo da Desktop",
+      "summaryEn": "View and control a paired smartphone screen inside a desktop window over an authenticated low-latency stream.",
+      "summaryIt": "Visualizzazione e interazione con lo schermo dello smartphone in finestra sul desktop su canale autenticato.",
+      "platforms": {
+        "linux": "planned",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "cellular-call-sms-relay",
+      "contract": "synapse.continuity.telephony-relay/v1",
+      "status": "planned",
+      "tier": "mobile-companion",
+      "titleEn": "Cellular Call, SMS & Mobile Notification Relay",
+      "titleIt": "Inoltro Chiamate, SMS e Notifiche Mobili",
+      "summaryEn": "Answer cellular calls, reply to SMS/RCS messages, and mirror actionable phone notifications directly from the desktop.",
+      "summaryIt": "Risposta a chiamate vocali, invio/lettura SMS e sincronizzazione notifiche dello smartphone direttamente dal PC.",
+      "platforms": {
+        "linux": "planned",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "instant-hotspot-stylus-markup",
+      "contract": "synapse.continuity.hotspot-and-sketch/v1",
+      "status": "planned",
+      "tier": "mobile-companion",
+      "titleEn": "Instant Cellular Hotspot & Tablet Stylus Markup",
+      "titleIt": "Hotspot Istantaneo e Annotazione su Tablet con Stilo",
+      "summaryEn": "One-click LTE/5G tethering activation on a paired phone and live vector sketch/PDF markup returned from a companion tablet.",
+      "summaryIt": "Attivazione hotspot LTE/5G con un clic dallo smartphone associato e annotazione live di PDF/disegni su tablet con pennino.",
+      "platforms": {
+        "linux": "planned",
+        "windows": "planned",
+        "macos": "planned",
+        "mobile": "planned"
+      }
+    }
+  ]
+}

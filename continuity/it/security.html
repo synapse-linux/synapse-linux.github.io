@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" data-theme="dark" data-maturity-view="pre-release" data-site-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Architettura crittografica SYC4 e modello di consenso di Synapse Continuity: identità Ed25519 per nodo, codice SAS, sessioni X25519 + HKDF-SHA256 + ChaCha20-Poly1305, memfd sigillati e neutralizzazione input.">
+  <title>Protocollo SYC4 &amp; Architettura di Fiducia — Synapse Continuity</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/synapse-retro.css">
+  <script src="../../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html">
+        <img class="brand-mark" src="../../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="../../index.html">Overview</a>
+        <a href="../../layers.html">Layers &amp; OCI</a>
+        <a href="../../install-manual.html">Install Manual</a>
+        <a href="../../ecosystem.html">Ecosystem</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../index.html" aria-current="page">Continuity</a>
+        <a href="../../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Apri ricerca rapida">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Navigazione sezione Synapse Continuity">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html">Panoramica &amp; Checklist 15 Funzioni</a>
+        <a href="downloads.html">Download &amp; SHA-256</a>
+        <a href="security.html" aria-current="page">Protocollo SYC4 &amp; Sicurezza</a>
+        <a href="manual.html">Manuale Rapido &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Selettore lingua">
+        <a href="../security.html">EN · English</a>
+        <a href="security.html" aria-current="page">IT</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>Protocollo Wire: SYC4</span>
+        <span>Ed25519 · X25519 · HKDF-SHA256 · ChaCha20-Poly1305</span>
+        <span>Fail-Closed Predefinito</span>
+      </div>
+      <h1>Protocollo Crittografico <code>SYC4</code> &amp; Modello di Consenso</h1>
+      <p class="muted">
+        Il rilevamento sulla rete locale è trattato esclusivamente come suggerimento di indirizzo
+        (<code>visibilità mDNS != fiducia</code>). Ogni connessione è autenticata tramite chiavi
+        <code>Ed25519</code> registrate esplicitamente dall'utente, cifrata con forward secrecy
+        <code>X25519</code> + <code>ChaCha20-Poly1305</code> AEAD e soggetta a conferma locale prima
+        di scrivere su disco, appunti o sessione grafica.
+      </p>
+    </section>
+
+    <h2 id="invariants" class="sec-title"><span class="sec-num">01</span> Sei Confini di Sicurezza Invarianti</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span>1. Identità &amp; Pairing</span><span class="tag tag-ok">Ed25519 · 0600</span></div>
+        <p>Ogni postazione genera una coppia di chiavi <code>Ed25519</code> privata (permessi <code>0600</code> su Linux/macOS, profilo utente <code>%LOCALAPPDATA%\SynapseContinuity</code> su Windows). L'associazione avviene confrontando l'impronta simmetrica SAS / <code>SHA-256</code> e può essere revocata istantaneamente con <code>trust revoke</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>2. Rete != Fiducia</span><span class="tag tag-ok">Zero Auth Implicita</span></div>
+        <p>Con il daemon avviato in modalità predefinita <code>--crypto required</code> (porta TCP <code>52419</code>), qualsiasi nodo non presente in <code>trusted-peers.json</code> viene rifiutato durante l'handshake prima ancora di leggere il payload.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>3. Appunti Sigillati</span><span class="tag tag-ok">Zero File Temporanei</span></div>
+        <p>Il testo degli appunti viene decifrato in RAM e consegnato al compositore Wayland tramite descrittori <code>memfd</code> sigillati (o direttamente alle API Win32 su Windows), senza mai creare file temporanei in chiaro su disco.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>4. Spool File a Due Fasi</span><span class="tag tag-ok">Verifica SHA-256</span></div>
+        <p>I file ricevuti vengono sanitizzati da qualsiasi carattere di path traversal (<code>/</code>, <code>\</code>, <code>..</code>), verificati tramite digest <code>SHA-256</code> e trattenuti nello spool privato finché l'utente non conferma esplicitamente il salvataggio.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>5. Handoff URI Allowlist</span><span class="tag tag-ok">Zero Shell Exec</span></div>
+        <p>Il passaggio attività accetta esclusivamente URI validati (<code>https://</code>, <code>http://</code>, <code>synapse://</code>) con host valido e scadenza TTL (30–3600 s). Qualsiasi comando shell o percorso locale arbitrario viene bloccato.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>6. Neutralizzazione Input</span><span class="tag tag-ok">Timeout 2 Secondi</span></div>
+        <p>La condivisione tastiera/puntatore rilascia automaticamente tutti i tasti modificatori e i pulsanti entro 2 secondi in caso di disconnessione o perdita della rete Wi-Fi.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Sicurezza SYC4 · Licenza MIT First-Party</span>
+      <span><a href="downloads.html">← Download</a> · <a href="manual.html">Manuale Operativo &amp; Firewall →</a> · <a href="../security.html">English</a></span>
+    </div>
+  </footer>
+</body>
+</html>

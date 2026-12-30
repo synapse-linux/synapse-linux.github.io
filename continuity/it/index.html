@@ -1,0 +1,443 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" data-theme="dark" data-maturity-view="pre-release" data-site-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Synapse Continuity: appunti cifrati peer-to-peer, trasferimento file con consenso ed SHA-256, condivisione tastiera/mouse, handoff link e display touch ausiliario tra Linux, Windows 10/11 e macOS.">
+  <title>Synapse Continuity — Suite Multipiattaforma Cifrata per Postazioni di Lavoro</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/synapse-retro.css">
+  <script src="../../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html">
+        <img class="brand-mark" src="../../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="../../index.html">Overview</a>
+        <a href="../../layers.html">Layers &amp; OCI</a>
+        <a href="../../install-manual.html">Install Manual</a>
+        <a href="../../ecosystem.html">Ecosystem</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../index.html" aria-current="page">Continuity</a>
+        <a href="../../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Apri ricerca rapida">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Navigazione sezione Synapse Continuity">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html" aria-current="page">Panoramica &amp; Checklist 15 Funzioni</a>
+        <a href="downloads.html">Download &amp; SHA-256</a>
+        <a href="security.html">Protocollo SYC4 &amp; Sicurezza</a>
+        <a href="manual.html">Manuale Rapido &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Selettore lingua">
+        <a href="../index.html">EN · English</a>
+        <a href="index.html" aria-current="page">IT</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>v0.1.0-alpha.2 · Client Pronti Windows &amp; Linux</span>
+        <span>Protocollo: SYC4 (Ed25519 + ChaCha20-Poly1305)</span>
+        <span>Codice First-Party MIT · Zero Cloud</span>
+      </div>
+      <h1>Continuità cifrata peer-to-peer tra postazioni Linux, Windows 10/11 e macOS</h1>
+      <p class="muted">
+        Condivisione appunti sigillati in rete locale, invio file con consenso esplicito e verifica
+        integrale <code>SHA-256</code>, controllo tastiera e puntatore tra schermi, passaggio
+        istantaneo di link (handoff), controllo multimediale remoto, squillo di localizzazione e
+        display touch ausiliario senza furto di focus — con pacchetti già pronti da scaricare per
+        <strong>Windows 10/11</strong> e <strong>qualsiasi distribuzione Linux</strong>.
+      </p>
+<!-- BEGIN:CONTINUITY-HERO-DOWNLOADS -->
+      <div class="hero-actions">
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe">⬇ Windows 10/11 Setup (696.5 KiB)</a>
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage">⬇ Linux Universal AppImage (54.02 MiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip">Windows Portable .zip (142.9 KiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst">Linux CLI/Daemon .tar.zst (67.8 KiB)</a>
+        <a class="cta-link" href="downloads.html">Tutti i pacchetti &amp; SHA-256 (0.1.0-alpha.2) →</a>
+      </div>
+<!-- END:CONTINUITY-HERO-DOWNLOADS -->
+    </section>
+
+    <div class="maturity-bar">
+      <div class="maturity-copy">
+        <strong>Vista Trasparenza Pre-Release:</strong> mostra o nasconde le note tecniche Alpha e
+        lo stato di avanzamento dei pacchetti multipiattaforma.
+      </div>
+      <button class="switch-btn" type="button" role="switch" aria-checked="true" data-action="toggle-maturity">
+        <span data-switch-label>Pre-release steps: Shown</span>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+    </div>
+
+    <section class="grid-4" aria-label="Indicatori tecnici principali">
+      <div class="card">
+        <div class="card-head"><span>Client Pronti</span><span class="tag tag-ok">Win 10/11 + Linux</span></div>
+        <strong class="kpi-val">6 Pacchetti</strong>
+        <span class="kpi-sub">Setup utente Windows <code>.exe</code> (zero UAC), Portable <code>.zip</code> zero-DLL, Linux <code>AppImage</code> Qt6 autonoma, tarball <code>.tar.zst</code>/<code>.tar.gz</code> e pacchetto Arch.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Crittografia</span><span class="tag tag-ok">SYC4 · AEAD</span></div>
+        <strong class="kpi-val">Ed25519 + SAS</strong>
+        <span class="kpi-sub">Identità privata <code>0600</code> per nodo, codice SAS simmetrico, sessioni <code>X25519</code> + <code>HKDF-SHA256</code> + <code>ChaCha20-Poly1305</code>. La rete non equivale mai a fiducia.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Copertura Suite</span><span class="tag tag-amber">8 / 15 Pronte</span></div>
+        <strong class="kpi-val">15 Capacità</strong>
+        <span class="kpi-sub">8 capacità desktop già operative oggi, 3 estensioni desktop in sviluppo e 4 integrazioni companion mobile pianificate.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Localizzazione</span><span class="tag tag-ok">64 Lingue GUI</span></div>
+        <strong class="kpi-val">Zero Cloud</strong>
+        <span class="kpi-sub">64 lingue nella GUI desktop Qt6 Linux, interfaccia nativa Win32 bilingue <code>en_US</code>/<code>it_IT</code> e CLI JSON deterministica.</span>
+      </div>
+    </section>
+
+    <h2 id="capability-checklist" class="sec-title"><span class="sec-num">01</span> Checklist Completa delle 15 Capacità &amp; Roadmap Multipiattaforma</h2>
+    <p>
+      Synapse Continuity punta a coprire l'intero spettro della continuità operativa tra computer
+      desktop (<strong>Linux</strong>, <strong>Windows 10/11</strong> e <strong>macOS 13+</strong>) e
+      dispositivi mobili companion, senza account cloud né vincoli a un singolo produttore hardware.
+      Usa i filtri qui sotto per distinguere immediatamente ciò che è già pronto e scaricabile oggi
+      da ciò che è in sviluppo lato desktop o pianificato lato mobile.
+    </p>
+<!-- BEGIN:CONTINUITY-CAPABILITIES-CHECKLIST -->
+    <div class="cap-progress-wrap">
+      <div class="cap-progress-head">
+        <span>Avanzamento Suite Completa Multi-Dispositivo: <strong>8 / 15 Capacità Pronte</strong> (3 in sviluppo Desktop · 4 pianificate Companion Mobile)</span>
+        <span><code>schema: synapse.continuity.capabilities/v1</code></span>
+      </div>
+      <div class="cap-progress-bar" role="img" aria-label="8 ready, 3 in development, 4 planned out of 15">
+        <span class="cap-seg-ready" style="width:53.3%"></span>
+        <span class="cap-seg-dev" style="width:20.0%"></span>
+        <span class="cap-seg-planned" style="width:26.7%"></span>
+      </div>
+    </div>
+
+    <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
+      <div class="cap-filter-pills">
+        <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">Tutte (15)</button>
+        <button class="ui-btn" type="button" data-cap-filter="ready" aria-pressed="false">Già Pronte (8)</button>
+        <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">Da Fare · Desktop (3)</button>
+        <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">Pianificate · Mobile (4)</button>
+      </div>
+      <span id="cap-visible-count" class="muted" style="font-size:12px;" data-count-template="Visualizzate {shown} / {total} capacità">Visualizzate 15 / 15 capacità</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Capacità &amp; Contratto JSON</th>
+            <th>Stato Suite</th>
+            <th>Linux</th>
+            <th>Windows 10/11</th>
+            <th>macOS 13+</th>
+            <th>Mobile</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-01">
+              <td><code>#01</code></td>
+              <td>
+                <strong>Appunti Sigillati tra Postazioni</strong><br>
+                <code>synapse.continuity.clipboard/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Trasferimento appunti cifrato ChaCha20-Poly1305 senza file temporanei su disco, con memfd sigillati e verifica di ritenzione.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Core Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-02">
+              <td><code>#02</code></td>
+              <td>
+                <strong>Trasferimento File con Consenso ed SHA-256</strong><br>
+                <code>synapse.continuity.files-and-urls/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Invio peer-to-peer cifrato con sanitizzazione del nome file, consenso esplicito a due fasi e verifica integrale SHA-256.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Core Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-03">
+              <td><code>#03</code></td>
+              <td>
+                <strong>Condivisione Tastiera e Puntatore</strong><br>
+                <code>synapse.continuity.input-sharing/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Controllo tastiera e mouse al bordo schermo tramite libei / portali XDG nativi e interoperabilità multipiattaforma Deskflow.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Adapter Pronto</span></td>
+              <td><span class="tag">— Solo Desktop</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-04">
+              <td><code>#04</code></td>
+              <td>
+                <strong>Passaggio Attività e Link (Handoff)</strong><br>
+                <code>synapse.continuity.activity-handoff/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Passaggio istantaneo di link e sessioni con scadenza TTL (30–3600s), allowlist rigorosa degli schemi URI e zero esecuzione shell.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Core Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-05">
+              <td><code>#05</code></td>
+              <td>
+                <strong>Inventario e Controllo Riproduzione Multimediale</strong><br>
+                <code>synapse.continuity.media-control/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Stato di riproduzione firmato tra postazioni e comandi remoti verificati (play, pausa, traccia successiva/precedente, seek).</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-amber">◐ Parziale</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-06">
+              <td><code>#06</code></td>
+              <td>
+                <strong>Squillo Localizzazione Dispositivo e Notifiche</strong><br>
+                <code>synapse.continuity.find-ring/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Avviso sonoro/visivo opt-in a tempo (--require-verified, rate-limit 10s) e messaggi di sessione con consenso.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Core Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-07">
+              <td><code>#07</code></td>
+              <td>
+                <strong>Fiducia Ed25519, Verifica SAS e Stato Batteria/Sistema</strong><br>
+                <code>synapse.continuity.device-status/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Identità Ed25519 privata (0600), verifica simmetrica SAS, revoca immediata e telemetria batteria/alimentazione/memoria.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Core Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="ready" id="cap-08">
+              <td><code>#08</code></td>
+              <td>
+                <strong>Display Touch Ausiliario Senza Furto di Focus</strong><br>
+                <code>synapse.continuity.touch-display/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Superficie dedicata per schermi touch secondari con gestione luminosità/energia indipendente senza togliere il focus alle app a schermo intero.</div>
+              </td>
+              <td><span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ PRONTA ORA</span></td>
+              <td><span class="tag tag-ok">✓ Pronta</span></td>
+              <td><span class="tag tag-info">● Adapter Pronto</span></td>
+              <td><span class="tag tag-info">● Adapter Pronto</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-09">
+              <td><code>#09</code></td>
+              <td>
+                <strong>Condivisione Sigillata Profili di Rete Wi-Fi</strong><br>
+                <code>synapse.continuity.wifi-share/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Invio cifrato con doppia conferma del profilo Wi-Fi tra computer associati senza mai mostrare la password in chiaro.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ DA SVILUPPARE · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Sviluppo</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-10">
+              <td><code>#10</code></td>
+              <td>
+                <strong>Ricevitore Audio e Schermo a Bassa Latenza</strong><br>
+                <code>synapse.continuity.av-stream/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Inoltro audio di rete a bassa latenza e streaming cifrato di finestre o schermi tra postazioni sulla LAN.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ DA SVILUPPARE · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Sviluppo</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" id="cap-11">
+              <td><code>#11</code></td>
+              <td>
+                <strong>Sblocco Sessione e Approvazione Crittografica da Secondo Nodo</strong><br>
+                <code>synapse.continuity.peer-approval/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Approvazione challenge-response firmata Ed25519 da un secondo dispositivo fidato sulla rete locale.</div>
+              </td>
+              <td><span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ DA SVILUPPARE · DESKTOP</span></td>
+              <td><span class="tag tag-amber">◐ In Sviluppo</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-12">
+              <td><code>#12</code></td>
+              <td>
+                <strong>Fotocamera Mobile Remota e Scansione Documenti</strong><br>
+                <code>synapse.continuity.remote-camera/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Utilizzo della fotocamera dello smartphone associato come webcam virtuale cifrata o scanner istantaneo di documenti.</div>
+              </td>
+              <td><span class="tag">○ PIANIFICATA · MOBILE</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-13">
+              <td><code>#13</code></td>
+              <td>
+                <strong>Mirroring Schermo Mobile e Controllo da Desktop</strong><br>
+                <code>synapse.continuity.mobile-mirroring/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Visualizzazione e interazione con lo schermo dello smartphone in finestra sul desktop su canale autenticato.</div>
+              </td>
+              <td><span class="tag">○ PIANIFICATA · MOBILE</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-14">
+              <td><code>#14</code></td>
+              <td>
+                <strong>Inoltro Chiamate, SMS e Notifiche Mobili</strong><br>
+                <code>synapse.continuity.telephony-relay/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Risposta a chiamate vocali, invio/lettura SMS e sincronizzazione notifiche dello smartphone direttamente dal PC.</div>
+              </td>
+              <td><span class="tag">○ PIANIFICATA · MOBILE</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" id="cap-15">
+              <td><code>#15</code></td>
+              <td>
+                <strong>Hotspot Istantaneo e Annotazione su Tablet con Stilo</strong><br>
+                <code>synapse.continuity.hotspot-and-sketch/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Attivazione hotspot LTE/5G con un clic dallo smartphone associato e annotazione live di PDF/disegni su tablet con pennino.</div>
+              </td>
+              <td><span class="tag">○ PIANIFICATA · MOBILE</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+              <td><span class="tag">○ Pianificata</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- END:CONTINUITY-CAPABILITIES-CHECKLIST -->
+
+    <div class="prerelease-box" data-maturity="pre-release">
+      <div class="prerelease-banner">
+        <span>NOTE DI PIATTAFORMA PRE-RELEASE · v0.1.0-alpha.2</span>
+        <span>Obiettivo parità completa: v0.2 (Desktop) · v0.3 (Companion Mobile)</span>
+      </div>
+      <p style="margin-bottom:6px;">
+        <strong>Stato macOS 13+:</strong> il core portabile C17 <code>SYC4</code>, la CLI, l'adapter
+        Bonjour <code>dns_sd.h</code> e la superficie Cocoa non-attivante sono già presenti nei
+        sorgenti (<code>adapters/macos/</code>); il confezionamento del bundle firmato
+        <code>.app</code> Universal2 è pianificato insieme alle capacità desktop <code>#09</code>–<code>#11</code>.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>Condivisione tastiera e mouse multipiattaforma (<code>#03</code>):</strong> su Linux
+        sono integrati sia i portali nativi Wayland <code>libei</code> / XDG
+        <code>RemoteDesktop</code> + <code>InputCapture</code> sia l'interoperabilità diretta con
+        <strong>Deskflow</strong> per condividere subito cursore, tastiera e appunti tra Linux,
+        Windows e macOS.
+      </p>
+    </div>
+    <div class="ga-placeholder">
+      Modalità anteprima GA attiva — note di qualificazione pre-release nascoste.
+    </div>
+
+    <h2 id="captures" class="sec-title"><span class="sec-num">02</span> Schermate Reali Verificate (Linux Qt6/QML &amp; Windows 10/11 Nativo)</h2>
+    <p>
+      Catture eseguite direttamente dai binari rilasciati <code>v0.1.0-alpha.2</code> in
+      localizzazione italiana durante una sessione cifrata <code>SYC4</code> reale tra un nodo
+      Linux e un nodo Windows (clicca su un'immagine per ingrandirla).
+    </p>
+
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Pannello Desktop Linux (Qt6/QML · Italiano)</strong></span>
+          <span class="tag tag-ok">Cattura Verificata</span>
+        </div>
+        <img src="../../assets/captures/continuity/linux-panel-it.png" alt="Pannello grafico Linux Qt6 QML di Synapse Continuity in italiano con postazione Windows associata e trasferimento file in attesa di consenso" loading="lazy">
+        <figcaption>Superficie grafica Linux Qt6/QML (<code>--surface panel --locale it_IT</code>) con postazione Windows 11 associata, coda file con icone per tipo e 6 sezioni operative.</figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Client Nativo Windows 10/11 (Win32 · Italiano)</strong></span>
+          <span class="tag tag-ok">Cattura Verificata</span>
+        </div>
+        <img src="../../assets/captures/continuity/windows-gui-it.png" alt="Client nativo Windows 10 e 11 di Synapse Continuity in italiano connesso via SYC4 a Synapse Linux" loading="lazy">
+        <figcaption>Client nativo Win32 zero-DLL (<code>synapse-continuity-gui.exe --lang it</code>, HiDPI Per-Monitor-V2) associato su canale cifrato <code>SYC4</code> TCP <code>52419</code>.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="next-steps" class="sec-title"><span class="sec-num">03</span> Percorso Rapido</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><span>Passo 1</span><span class="tag tag-ok">Binari &amp; Hash</span></div>
+        <h3 style="margin-top:0;"><a href="downloads.html">Centro Download &amp; SHA-256 →</a></h3>
+        <p class="muted">Scarica l'installer o lo zip portabile per Windows 10/11 oppure l'AppImage / tarball / pacchetto Pacman per Linux.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Passo 2</span><span class="tag tag-ok">Setup in 2 Minuti</span></div>
+        <h3 style="margin-top:0;"><a href="manual.html">Manuale Operativo &amp; Firewall →</a></h3>
+        <p class="muted">Associa Linux ↔ Windows in 2 minuti, configura la porta TCP <code>52419</code> sul firewall LAN e usa la CLI JSON.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Passo 3</span><span class="tag tag-info">Architettura</span></div>
+        <h3 style="margin-top:0;"><a href="security.html">Protocollo &amp; Sicurezza SYC4 →</a></h3>
+        <p class="muted">Esamina l'handshake <code>Ed25519</code>/<code>X25519</code>, la verifica SAS, i <code>memfd</code> sigillati e il consenso esplicito.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Suite Multipiattaforma Cifrata · Licenza MIT First-Party</span>
+      <span><a href="downloads.html">Download</a> · <a href="security.html">Sicurezza SYC4</a> · <a href="manual.html">Manuale</a> · <a href="../index.html">English</a> · <a href="../../index.html">Portale Synapse Linux</a></span>
+    </div>
+  </footer>
+</body>
+</html>
