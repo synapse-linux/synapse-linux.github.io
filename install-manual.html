@@ -46,16 +46,18 @@
     <section class="page-hero">
       <div class="hero-meta">
         <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>Alpha Pre-Release Manual</span>
-        <span>Updated 2026-12-27</span>
+        <span>Updated 2026-12-30</span>
         <span class="tag tag-ok">16 Verified Captures · Unified Theme</span>
       </div>
       <h1>Installation &amp; First-Owner Setup Manual</h1>
       <p class="muted">
-        End-to-end procedure featuring a unified Synapse visual identity from static UEFI GRUB
-        <code>gfxterm</code> through the continuously animated MIT Qt6/QML live installer,
-        unprivileged first-owner OOBE (with automatic TTY fallback), and
-        <code>synapse-greeter</code> Wayland login — plus safe first-time installation onto an
-        external USB/USB4 SSD and a Day-0 developer/agent bootstrap step.
+        End-to-end procedure featuring a unified Synapse visual identity from Live ISO UEFI GRUB
+        <code>gfxterm</code> through the pre-verified MIT Qt6/QML live installer, installed
+        <strong>Limine UEFI removable</strong> bootloader (<code>2 GiB</code> FAT32 ESP, zero NVRAM
+        writes per <code>ADR-0008</code>; <code>systemd-boot</code> on Target B <code>bootc</code>
+        <code>release/v2</code>), unprivileged first-owner OOBE (with automatic TTY fallback),
+        <code>synapse-greeter</code> Wayland login, and atomic Btrfs update/rollback/bare-metal
+        backup recovery (<code>synapse-btrfs-lifecycle</code>).
       </p>
     </section>
 
@@ -187,11 +189,16 @@ $ synapse-installer/build/synapse-installer verify-release \
         For a first physical test on machines like the <strong>ASUS ROG Flow Z13-KJP</strong>,
         install onto an <strong>external removable USB or USB4 NVMe SSD</strong> to leave your
         internal daily-driver OS disk completely untouched. Both <code>synapse-installer</code>
-        (via sysfs PCIe/USB <code>removable=removable</code> ancestor detection) and
-        <code>synapse-install --removable-only</code> distinguish external <code>usb4-nvme</code> /
-        <code>usb</code> enclosures from fixed internal <code>nvme</code> drives, protect internal
-        disks by default in the GUI, and install UEFI GRUB with <code>--removable --no-nvram</code>
-        so your firmware NVRAM boot order and internal ESP are never modified.
+        (via sysfs PCIe/USB <code>removable=removable</code> ancestor and <code>BLKGETDISKSEQ</code>
+        detection) and <code>synapse-install --removable-only</code> distinguish external
+        <code>usb4-nvme</code> / <code>usb</code> enclosures from fixed internal <code>nvme</code>
+        drives, invalidate confirmation automatically if a disk changes, verify 100% of the signed
+        bundle and streaming <code>rootfs.tar.zst</code> SHA-256 <strong>before</strong> partitioning,
+        and install <strong>Limine UEFI removable</strong> (<code>EFI/BOOT/BOOTX64.EFI</code> on a
+        <code>2 GiB</code> FAT32 ESP via <code>synapse-limine-sync</code>, per <code>ADR-0008</code>)
+        so your firmware NVRAM boot order and internal ESP are never modified (note: historical VM
+        terminal captures <code>step02-plan-disk.png</code> and <code>step03-apply-complete.png</code>
+        below show the earlier pre-ADR-0008 <code>512 MiB</code> GRUB trial layout).
       </p>
       <div class="grid-2">
         <figure class="capture-frame">
@@ -246,12 +253,15 @@ $ sudo /usr/local/bin/synapse-install --removable-only plan /dev/nvme1n1</code><
       </div>
       <p>
         Pass the exact <code>planSha256</code> (or exact disk wipe confirmation on the Alpha live
-        ISO) returned in Step 2. At mutation time, the installer acquires a per-device lock,
-        rechecks the target disk identity, writes GPT + ESP + root layout (<code>bootc install
-        to-disk --composefs-backend</code> on Target B, or Btrfs subvolumes + read-only
-        <code>@factory</code> baseline + UEFI <code>--removable --no-nvram</code> GRUB on Alpha),
-        and exits cleanly with <code>EXIT=0</code>. To boot Synapse on Z13-KJP, press <code>Esc</code>
-        at firmware POST and pick the external USB4 SSD from the one-time UEFI boot menu.
+        ISO) returned in Step 2. Before running <code>wipefs</code>, the installer verifies the
+        Ed25519 signature, OCI blobs, full streaming <code>rootfs.tar.zst</code> SHA-256, archive
+        structure, target disk capacity, and <code>diskSequence</code>; it then writes GPT +
+        <code>2 GiB</code> FAT32 ESP + root layout (<code>bootc install to-disk --composefs-backend</code>
+        with <code>systemd-boot</code> on Target B, or Btrfs subvolumes + read-only
+        <code>@factory</code> baseline + Limine UEFI removable <code>EFI/BOOT/BOOTX64.EFI</code>
+        on the Btrfs path) and exits cleanly with <code>EXIT=0</code>. To boot Synapse on Z13-KJP,
+        press <code>Esc</code> at firmware POST and pick the external USB4 SSD from the one-time
+        UEFI boot menu.
       </p>
       <div class="grid-2">
         <figure class="capture-frame">
@@ -447,14 +457,18 @@ $ gpg --show-keys --with-colons /tmp/test-signing.asc | awk -F: '/^fpr:/ {print 
 $ sudo pacman-key --init &amp;&amp; sudo pacman-key --add /tmp/test-signing.asc &amp;&amp; sudo pacman-key --lsign-key 74C625280147C1F36766D0F6DF13FE29F0A59372
 $ sudo pacman -Syy
 
-# 2. Inspect installed layers, scheduler, Z13 USB4 D0 state, and bootc status
+# 2. Inspect installed layers, requested vs installed packages, scheduler, and Z13 USB4 D0 state
 $ synapse-layers list
-$ bootc status
+$ synapse-layers packages --requested
+$ synapse-layers packages --installed | head -n 20
 $ synapse-scheduler status --format json
-# On ASUS ROG Flow Z13-KJP: confirm 00:01.1 and 00:01.2 report "on" before plugging USB4 NVMe
-$ for d in 00:01.1 00:01.2 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
-# Automatic boot counting rolls back failed generations, or trigger manually:
-$ sudo bootc rollback</code></pre>
+# On ASUS ROG Flow Z13-KJP: confirm USB4 &amp; xHCI controllers report "on" (D0)
+$ for d in c4:00.4 c6:00.0 c6:00.3 c6:00.4 c6:00.5 c6:00.6; do printf '0000:%s=%s\n' "$d" "$(cat /sys/bus/pci/devices/0000:$d/power/control)"; done
+# Recovery &amp; rollback (Target B OCI/bootc vs Btrfs + Limine + independent off-disk backup):
+$ sudo bootc rollback                                          # Target B OCI / bootc path
+$ sudo synapse-btrfs-lifecycle verify-boot --root-part /dev/nvme1n1p3 --esp-part /dev/nvme1n1p2
+$ sudo synapse-install --from-factory recover /dev/nvme1n1     # Atomic @factory reset preserving @home
+$ sudo synapse-btrfs-lifecycle backup-create --root-part /dev/nvme1n1p3 --output /mnt/ext-backup</code></pre>
       </div>
     </article>
 

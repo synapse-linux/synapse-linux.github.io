@@ -18,8 +18,8 @@ workspace "Synapse Linux" "C4 Level 2 architecture of first-party application au
             cCore = container "Headless Authority Core" "Autonomous en_US CLI/TUI, plan/apply confirmation gates, CAS SHA-256, and atomic filesystem updates." "C11 / C17 Binary"
         }
 
-        synapsePlatform = softwareSystem "Synapse OS & Deployment Platform" "Declarative semantic layer graph (14 layers), bidirectional OCI engine (B0/B1), kernel/sched_ext control (K0/K1), and atomic bootc deployment (B2)." {
-            layerComposer = container "Semantic Layer Composer" "Resolves layer.toml graph (14 layers, 8 compositions), enforces requires/provides/conflicts and overlay uniqueness, emits composition.lock.json." "Python 3 · compose-layers.py"
+        synapsePlatform = softwareSystem "Synapse OS & Deployment Platform" "Declarative semantic layer graph (17 layers, 12 compositions), bidirectional OCI engine (B0/B1), kernel/sched_ext control (K0/K1), and pre-verified Btrfs/Limine or atomic bootc deployment (B2)." {
+            layerComposer = container "Semantic Layer Composer" "Resolves Git-tracked layer.toml graph (17 layers, 12 compositions; 12 layers in Z13-KJP desktop profile), enforces requires/provides/conflicts and overlay uniqueness, emits composition.lock.json." "Python 3 · compose-layers.py"
             ociEngine = container "OCI Layer Engine (B0/B1)" "Deterministic PAX export (mtime=0, Containerfile, SBOM) and fail-closed import-oci with whiteouts." "Python 3 · oci-layers.py"
             schedulerBroker = container "Scheduler Broker (K0/K1)" "Read-only sched_ext sysfs probe and plan/apply presets gated by kernel:sched_ext capability." "C17 · synapse-scheduler"
             installerHost = container "Installer & Atomic Host (B2)" "Verifies Ed25519 release/v2 and OCI blobs offline, enforces DMI/O_EXCL/planSha256, deploys bootc + composefs." "C17 · synapse-installer + bootc"

@@ -68,10 +68,10 @@
         </ul>
       </div>
       <div class="card">
-        <div class="card-head"><span>Semantic Graph Above OCI</span><span class="tag tag-amber">B1 Engine</span></div>
+        <div class="card-head"><span>Semantic Graph Above OCI</span><span class="tag tag-amber">17 Layers · 12 Compositions</span></div>
         <ul>
-          <li>Each layer declares <code>id</code>, <code>type</code>, <code>requires</code>, <code>provides</code>, <code>conflicts</code>, <code>packages.x86_64</code>, and <code>overlay/</code> in <code>layer.toml</code>.</li>
-          <li><code>tools/compose-layers.py</code> rejects missing dependencies, duplicate capabilities, conflicting hardware layers, and overlay file collisions before any image is built.</li>
+          <li><strong>17 Git-tracked semantic layers</strong> in <code>layers/</code> and <strong>12 compositions</strong> in <code>compositions/</code> (e.g., 12 layers selected in <code>workstation-flow-z13-kjp-desktop-rocm10</code>; machine-readable manifest export: <a href="data/layers-catalog.json"><code>data/layers-catalog.json</code></a>).</li>
+          <li><code>tools/compose-layers.py</code> deterministically excludes untracked/bytecode residuals, normalizes permissions/<code>mtime=0</code>, and rejects missing dependencies, duplicate capabilities, conflicting hardware layers, floating base images, and overlay collisions.</li>
           <li><code>tools/oci-layers.py</code> preserves all Synapse metadata inside canonical <code>org.synapse.layer.*</code> OCI annotations and emits a reproducible <code>Containerfile</code> + <code>sbom.json</code>.</li>
         </ul>
       </div>
