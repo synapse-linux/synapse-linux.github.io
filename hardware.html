@@ -113,10 +113,11 @@
     <h2 id="arm-roadmap" class="sec-title"><span class="sec-num">02</span> Synapse ARM (AArch64) Roadmap &amp; Upstream Strategy</h2>
     <p>
       Upstream Arch Linux officially targets <code>x86_64</code> only, and independent community
-      ARM ports carry maintainer bottlenecks and package lag. Rather than depending on an
-      unmaintained third-party ARM fork, <strong>Synapse ARM</strong> builds directly from official
-      upstream <strong>Arch Linux GitLab</strong> PKGBUILDs overlaid with official upstream
-      <strong>CachyOS</strong> PKGBUILDs where CachyOS maintains patches or optimizations.
+      ARM ports carry maintainer bottlenecks and package lag. Rather than building a divergent
+      downstream fork, <strong>Synapse ARM</strong> is engineered to <strong>upstream quality</strong>
+      so every <code>PKGBUILD</code> patch, build gate, and SystemReady profile can be adopted
+      directly by <strong>official Arch Linux (RFC 0032 / Arch Linux Ports)</strong> and
+      <strong>official CachyOS</strong> <code>aarch64</code> branches.
     </p>
 
     <section class="grid-4" aria-label="Synapse ARM roadmap summary">
@@ -167,21 +168,59 @@
           </tr>
           <tr>
             <td><code>ARM-2</code></td>
-            <td><strong>Deterministic <code>aarch64</code> Cross-Bootstrap &amp; Signed Repo</strong></td>
-            <td>Reproducible <code>glibc</code>/<code>gcc</code>/toolchain bootstrap, porting of <code>x86_64</code>-only recipes flagged by <code>arm64-readiness.tsv</code>, and signed <code>aarch64</code> Pacman repository.</td>
+            <td><strong>Deterministic <code>aarch64</code> Cross-Bootstrap &amp; Atomic Staging Repo</strong></td>
+            <td>Reproducible <code>glibc</code>/<code>gcc</code>/toolchain bootstrap, atomic <code>[core-staging]</code>/<code>[extra-staging]</code> transitions with ELF <code>DT_NEEDED</code> audits, dual-tier <code>armv8-a</code> baseline + optional <code>v8.2</code>/<code>v9</code> overlay, and signed <code>aarch64</code> Pacman repository.</td>
             <td><span class="tag">Planned</span></td>
           </tr>
           <tr>
             <td><code>ARM-3</code></td>
-            <td><strong>Multi-Arch Semantic Layers &amp; <code>linux/arm64</code> OCI/bootc</strong></td>
-            <td>Extend <code>tools/compose-layers.py</code> with architecture-pinned base image digests and independent <code>aarch64</code> lockfiles.</td>
+            <td><strong>Multi-Arch Semantic Layers, Hardening &amp; <code>linux/arm64</code> OCI/bootc</strong></td>
+            <td>Extend <code>tools/compose-layers.py</code> with architecture-pinned base digests, independent <code>aarch64</code> lockfiles, <code>RELRO</code>/<code>PIE</code>/<code>FORTIFY_SOURCE</code> + <code>PAC</code>/<code>BTI</code> hardening, <code>repro</code> checks, and <code>debuginfod</code> symbols.</td>
             <td><span class="tag">Planned</span></td>
           </tr>
           <tr>
             <td><code>ARM-4</code></td>
-            <td><strong>Isolated AArch64 UEFI/SBSA VM &amp; Board Qualification</strong></td>
-            <td>QEMU <code>virt</code> UEFI/SBSA boot, install, and rollback baseline first, followed by per-board DMI/DeviceTree hardware qualification.</td>
+            <td><strong>SystemReady UEFI/SBSA QA &amp; Upstream PR/MR Adoption</strong></td>
+            <td>QEMU <code>virt</code> UEFI/SBSA boot, <code>pacman -Syu</code> upgrade and rollback baseline first, then isolated board profiles; submit minimal <code>RFC 0032</code> and CachyOS-compatible PRs/MRs directly upstream.</td>
             <td><span class="tag">Planned</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Solving Legacy ARM Port Failure Modes (Upstream Adoptability Standard)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Legacy Port Issue</th>
+            <th>Synapse ARM Engineering Remedy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bus-factor &amp; opaque build infra</strong></td>
+            <td>Declarative, reproducible clean-chroot / OCI build pipelines with pinned inputs and open build logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Monolithic fork drift</strong></td>
+            <td>Minimal, self-contained <code>arch=('x86_64' 'aarch64')</code> and <code>CARCH</code>-guarded diffs compatible with Arch <code>RFC 0032</code> and CachyOS overlays.</td>
+          </tr>
+          <tr>
+            <td><strong>Partial soname / ABI breakages</strong></td>
+            <td>Mandatory atomic <code>[staging]</code> repository transitions gated by reverse-dependency rebuild graphs and ELF <code>DT_NEEDED</code> / <code>checkrebuild</code> audits.</td>
+          </tr>
+          <tr>
+            <td><strong>Fragmented board bootloaders</strong></td>
+            <td>First-class <strong>ARM SystemReady (UEFI + ACPI/DTB, SBSA/SBBR)</strong> with UKI / Limine / <code>systemd-boot</code> and isolated opt-in hardware layers.</td>
+          </tr>
+          <tr>
+            <td><strong>Generic vs tuned ISA tension</strong></td>
+            <td>Clean <code>armv8-a</code> baseline matching official Arch Linux Ports plus optional <code>aarch64_v8.2</code> / <code>aarch64_v9</code> / LTO overlay aligned with CachyOS.</td>
+          </tr>
+          <tr>
+            <td><strong>Untested drops &amp; weak hardening</strong></td>
+            <td><code>namcap</code>, <code>PAC</code>/<code>BTI</code>, <code>RELRO</code>/<code>PIE</code>, <code>repro</code>, <code>debuginfod</code>, signed keyring rotation, and automated QEMU SBSA boot/rollback QA.</td>
           </tr>
         </tbody>
       </table>
