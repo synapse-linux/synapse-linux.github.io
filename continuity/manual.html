@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Synapse Continuity cross-platform operator manual: 2-minute pairing between Linux and Windows 10/11, minimal LAN firewall rules (ufw, firewalld, nftables, Windows Defender Private profile, OPNsense mDNS), and headless JSON CLI contracts.">
+  <title>Operator Manual, Firewall &amp; CLI — Synapse Continuity</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/synapse-retro.css">
+  <script src="../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../layers.html">Layers &amp; OCI</a>
+        <a href="../install-manual.html">Install Manual</a>
+        <a href="../ecosystem.html">Ecosystem</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="index.html" aria-current="page">Continuity</a>
+        <a href="../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Synapse Continuity section navigation">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html">Overview &amp; 24-Capability Matrix</a>
+        <a href="downloads.html">Downloads &amp; SHA-256</a>
+        <a href="security.html">SYC4 Protocol &amp; Trust</a>
+        <a href="manual.html" aria-current="page">Operator Manual &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Language selector">
+        <a href="manual.html" aria-current="page">EN</a>
+        <a href="it/manual.html">IT · Italiano</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>Cross-Platform Setup Guide</span>
+        <span>TCP 52419 (SYC4) · UDP 5353 (Optional mDNS)</span>
+      </div>
+      <h1>Cross-Platform Operator Manual, LAN Firewall &amp; JSON CLI</h1>
+      <p class="muted">
+        Step-by-step guide to pair <strong>Linux ↔ Windows 10/11</strong> (or Linux ↔ Linux and
+        Windows ↔ Windows) in under two minutes, open only the minimal private-LAN port required by
+        <code>synapse-continuityd</code>, and automate workflows via the locale-neutral JSON CLI.
+      </p>
+    </section>
+
+    <h2 id="first-two-minutes" class="sec-title"><span class="sec-num">01</span> First 2 Minutes — Pairing Linux &amp; Windows 10/11</h2>
+
+    <article class="step-card" id="step-1">
+      <div class="step-head">
+        <span class="step-title">Inspect Each Node's Ed25519 Identity</span>
+        <span class="step-pill">Step 1 / 3</span>
+      </div>
+      <p>
+        Launch the graphical client (<em>6. Devices &amp; Pairing</em> tab on both Linux and Windows)
+        or run <code>identity</code> in a terminal to display each workstation's <code>peerId</code>,
+        64-hex <code>Ed25519</code> public key, and <code>SHA-256</code> fingerprint:
+      </p>
+      <div class="grid-2">
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Linux (Native, Portable, or AppImage)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>synapse-continuity identity --format json
+# Or directly from the Universal AppImage:
+./SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage cli identity --format json</code></pre>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Windows 10 / 11 PowerShell</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>&amp; "$env:LOCALAPPDATA\Programs\SynapseContinuity\synapse-continuity.exe" `
+  identity --format json</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-2">
+      <div class="step-head">
+        <span class="step-title">Mutual Trust Registration (SAS / Fingerprint Match)</span>
+        <span class="step-pill">Step 2 / 3</span>
+      </div>
+      <p>
+        Verify that the displayed <code>SHA-256</code> fingerprint matches on both screens, then
+        register each peer in the other node's <code>trusted-peers.json</code> store (either in the
+        GUI <em>Devices &amp; Pairing</em> form or via CLI):
+      </p>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>On Linux — register the Windows 10/11 workstation (example LAN IP 192.168.5.42)</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code>synapse-continuity trust add \
+  --peer peer-win11studio01 \
+  --pubkey &lt;64-HEX-WINDOWS-ED25519-PUBKEY&gt; \
+  --label "Studio-WS01 (Windows 11)" \
+  --host 192.168.5.42 --port 52419</code></pre>
+      </div>
+      <div class="cmd-block" style="margin-bottom:0;">
+        <div class="cmd-top">
+          <span>On Windows 10/11 — register the Linux workstation (example LAN IP 192.168.5.10)</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code>&amp; "$env:LOCALAPPDATA\Programs\SynapseContinuity\synapse-continuity.exe" trust add `
+  --peer peer-z13linux0001 `
+  --pubkey &lt;64-HEX-LINUX-ED25519-PUBKEY&gt; `
+  --label "Flow-Z13-KJP (Linux)" `
+  --host 192.168.5.10 --port 52419</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-3">
+      <div class="step-head">
+        <span class="step-title">Send Sealed Clipboard, SHA-256 Files &amp; URL Handoffs</span>
+        <span class="step-pill">Step 3 / 3</span>
+      </div>
+      <p>
+        On Windows, <code>synapse-continuity-gui.exe</code> automatically starts and supervises
+        <code>synapse-continuityd.exe</code> on TCP port <code>52419</code>. On Linux, enable the
+        <code>systemd --user</code> daemon (or run <code>./SynapseContinuity-*.AppImage daemon</code>),
+        then transfer items from the GUI or CLI:
+      </p>
+      <div class="cmd-block" style="margin-bottom:0;">
+        <div class="cmd-top">
+          <span>Encrypted SYC4 file transfer, URL handoff &amp; consented save</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code># Send an encrypted file with SHA-256 verification to the paired peer:
+synapse-continuity file send --peer peer-win11studio01 --file ./report.pdf --crypto --format json
+
+# Send a TTL-bounded URL handoff:
+synapse-continuity handoff send --peer peer-win11studio01 \
+  --app org.synapse.browser --uri https://synapse-linux.github.io/continuity/ \
+  --title "Continuity Docs" --ttl 600 --crypto --format json
+
+# On the receiving machine, inspect pending spool and save after consent:
+synapse-continuity transfer pending --format json
+synapse-continuity transfer save &lt;transfer-id&gt; --out ~/Downloads/report.pdf --format json</code></pre>
+      </div>
+    </article>
+
+    <h2 id="firewall" class="sec-title"><span class="sec-num">02</span> Minimal LAN Firewall &amp; Multi-Subnet / Dual-WLAN Rules</h2>
+    <p>
+      Synapse Continuity uses a single authenticated TCP port (<strong><code>52419/tcp</code></strong>)
+      for all <code>SYC4</code> traffic, plus optional <code>5353/udp</code> when using automatic
+      mDNS discovery on the same broadcast domain. Restrict ingress strictly to your private LAN!
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span>Windows Defender Firewall</span><span class="tag tag-amber">Private Profile Only</span></div>
+        <p class="muted">Run once in an elevated PowerShell window to allow TCP <code>52419</code> exclusively on trusted <code>Private</code> networks (never on <code>Public</code> Wi-Fi):</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>PowerShell (Administrator — Private LAN only)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>New-NetFirewallRule `
+  -DisplayName "Synapse Continuity (SYC4 Private LAN)" `
+  -Direction Inbound -Action Allow `
+  -Protocol TCP -LocalPort 52419 `
+  -Profile Private</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Linux Firewall</span><span class="tag tag-ok">ufw / firewalld / nftables</span></div>
+        <p class="muted">Allow TCP <code>52419</code> from your RFC1918 LAN subnet (adjust <code>192.168.0.0/16</code> if your LAN uses <code>10.0.0.0/8</code>):</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Linux (ufw or firewalld)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code># UFW (Ubuntu / Debian):
+sudo ufw allow from 192.168.0.0/16 to any port 52419 proto tcp comment 'Synapse Continuity SYC4'
+
+# firewalld (Fedora / RHEL):
+sudo firewall-cmd --permanent --zone=home --add-port=52419/tcp
+sudo firewall-cmd --reload</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Multi-VLAN, OPNsense &amp; Dual-WLAN Topologies</span><span class="tag tag-info">Routed Subnets</span></div>
+      <p style="margin-bottom:0;">
+        Because <code>synapse-continuity</code> supports direct IP/hostname endpoint pinning
+        (<code>trust add --host &lt;IP&gt; --port 52419</code>), encrypted <code>SYC4</code> sessions
+        work transparently across routed VLANs, dual-WLAN workstations, and WireGuard/VPN links even
+        where multicast mDNS (<code>224.0.0.251:5353</code>) does not cross router boundaries. On
+        OPNsense gateways, enabling <code>os-mdns-repeater</code> across trusted internal VLANs also
+        restores automatic peer discovery alongside TCP <code>52419</code> pass rules.
+      </p>
+    </div>
+
+    <h2 id="cli-contracts" class="sec-title"><span class="sec-num">03</span> Headless CLI &amp; Versioned JSON Contracts</h2>
+    <p>
+      All subcommands emit deterministic, locale-neutral JSON when <code>--format json</code> is
+      supplied, enabling safe scripting over SSH without screen-scraping:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Output Schema</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>synapse-continuity selftest --format json</code></td>
+            <td><code>synapse.continuity.selftest/v1</code></td>
+            <td>Verifies built-in RFC <code>SHA-256</code>, <code>Ed25519</code>, <code>X25519</code>, and <code>ChaCha20-Poly1305</code> test vectors.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity identity --format json</code></td>
+            <td><code>synapse.continuity.identity/v1</code></td>
+            <td>Returns local <code>peerId</code>, 64-hex <code>Ed25519</code> public key, and <code>SHA-256</code> fingerprint.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity device --format json</code></td>
+            <td><code>synapse.continuity.device/v1</code></td>
+            <td>Reports OS, kernel, architecture, memory, AC state, and battery percentage.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity trust list --format json</code></td>
+            <td><code>synapse.continuity.trust-store/v1</code></td>
+            <td>Lists explicitly paired <code>Ed25519</code> peers and human labels.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity transfer pending --format json</code></td>
+            <td><code>synapse.continuity.transfers/v1</code></td>
+            <td>Lists incoming encrypted clipboard/file items waiting for local operator consent.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity handoff list --format json</code></td>
+            <td><code>synapse.continuity.handoffs/v1</code></td>
+            <td>Lists active TTL-bounded URI handoffs received from verified peers.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity ring status --format json</code></td>
+            <td><code>synapse.continuity.ring-status/v1</code></td>
+            <td>Reports opt-in device locator arming window and verified-peer enforcement.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity display status --format json</code></td>
+            <td><code>synapse.continuity.touch-display/v1</code></td>
+            <td>Queries auxiliary touch display power state, brightness, and temporary input lease.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Operator Manual &amp; CLI Contracts · MIT First-Party Source</span>
+      <span><a href="security.html">← SYC4 Security</a> · <a href="index.html">Back to Continuity Overview</a> · <a href="it/manual.html">Italiano</a></span>
+    </div>
+  </footer>
+</body>
+</html>

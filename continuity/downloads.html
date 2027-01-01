@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Download verified Synapse Continuity clients for Windows 10/11 (Zero-UAC Setup .exe and Portable .zip) and Linux (Universal AppImage, Portable CLI/Daemon tarballs, and Arch/Synapse package) with SHA-256 and Ed25519 signatures.">
+  <title>Downloads &amp; SHA-256 Verification — Synapse Continuity</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/synapse-retro.css">
+  <script src="../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../layers.html">Layers &amp; OCI</a>
+        <a href="../install-manual.html">Install Manual</a>
+        <a href="../ecosystem.html">Ecosystem</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="index.html" aria-current="page">Continuity</a>
+        <a href="../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Synapse Continuity section navigation">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html">Overview &amp; 24-Capability Matrix</a>
+        <a href="downloads.html" aria-current="page">Downloads &amp; SHA-256</a>
+        <a href="security.html">SYC4 Protocol &amp; Trust</a>
+        <a href="manual.html">Operator Manual &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Language selector">
+        <a href="downloads.html" aria-current="page">EN</a>
+        <a href="it/downloads.html">IT · Italiano</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>Verified Release Manifest: synapse.continuity.releases/v1</span>
+        <span>v0.1.0-alpha.2 · x86_64</span>
+      </div>
+      <h1>Downloads &amp; Cryptographic Verification Center</h1>
+      <p class="muted">
+        Every downloadable package is built reproducibly from MIT first-party C17/Qt6 source,
+        tested in clean-room cross-OS interoperability suites, and published with deterministic
+        <code>SHA-256</code> digests and a detached <code>Ed25519</code> signature.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-link" href="../data/continuity-releases.json">Machine Manifest (<code>continuity-releases.json</code>)</a>
+        <a class="cta-link" href="manual.html">First 2 Minutes Pairing Guide →</a>
+      </div>
+    </section>
+
+    <h2 id="packages" class="sec-title"><span class="sec-num">01</span> Ready-to-Run Packages (Windows 10/11 &amp; Linux)</h2>
+<!-- BEGIN:CONTINUITY-DOWNLOAD-CARDS -->
+    <h3>Ready-to-Use Windows 10 / 11 Packages (x86_64 · Zero External DLLs)</h3>
+    <div class="grid-2">
+      <div class="card" id="pkg-windows-user-setup-exe">
+        <div class="card-head"><span>WINDOWS · x86_64</span><span class="tag tag-ok">Recommended</span></div>
+        <h3 style="margin-top:0;">Windows 10/11 User-Scope Graphical Setup (.exe, Zero Admin/UAC)</h3>
+        <p class="muted" style="font-size:12.5px;">Windows 10 / 11 (64-bit), zero external DLLs, user-profile install without Administrator UAC</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe</code> (696.5 KiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe">⬇ Download (696.5 KiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>PowerShell SHA-256</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>(Get-FileHash .\SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe -Algorithm SHA256).Hash -eq &#x27;EF60896E0125EEF63BCEF3844FE66CA97803618E805264B70D2811135B0CB4F9&#x27;</code></pre>
+        </div>
+      </div>
+      <div class="card" id="pkg-windows-portable-zip">
+        <div class="card-head"><span>WINDOWS · x86_64</span><span class="tag">portable-zip</span></div>
+        <h3 style="margin-top:0;">Windows 10/11 Portable Zero-DLL Bundle (.zip)</h3>
+        <p class="muted" style="font-size:12.5px;">Windows 10 / 11 (64-bit), extract and run synapse-continuity-gui.exe directly</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip</code> (142.9 KiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip">⬇ Download (142.9 KiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>PowerShell SHA-256</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>(Get-FileHash .\SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip -Algorithm SHA256).Hash -eq &#x27;D3A6D7A7C8E5BC67C3042F2A5AD764735D4F3BA3CDAD0AC99514A4387C2F37C3&#x27;</code></pre>
+        </div>
+      </div>
+    </div>
+    <h3>Ready-to-Use Linux Packages (x86_64 · Any Distro + Native Synapse/Arch)</h3>
+    <div class="grid-2">
+      <div class="card" id="pkg-linux-appimage">
+        <div class="card-head"><span>LINUX · x86_64</span><span class="tag tag-ok">Recommended</span></div>
+        <h3 style="margin-top:0;">Universal Linux Desktop GUI AppImage (Qt6/QML, 64 Locales Bundled)</h3>
+        <p class="muted" style="font-size:12.5px;">Any x86_64 Linux distro (Ubuntu 24.04+, Fedora, Debian, Arch, SteamOS), self-contained Qt6 runtime</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage</code> (54.02 MiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage">⬇ Download (54.02 MiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>POSIX sha256sum</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>echo &#x27;a0617394f3df3b94ec0e516c75fc047981096e92d416847d664b61d4729cdcac  SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage&#x27; | sha256sum -c -</code></pre>
+        </div>
+      </div>
+      <div class="card" id="pkg-linux-portable-tar-zst">
+        <div class="card-head"><span>LINUX · x86_64</span><span class="tag">tar.zst</span></div>
+        <h3 style="margin-top:0;">Universal Linux Zero-Dep CLI + SYC4 Daemon (.tar.zst)</h3>
+        <p class="muted" style="font-size:12.5px;">Any glibc x86-64-baseline Linux host (SSH/headless/desktop), includes systemd --user unit</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst</code> (67.8 KiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst">⬇ Download (67.8 KiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>POSIX sha256sum</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>echo &#x27;fbc702fcc2a21bc7ba679df70bf83b68db30a6f5a3d731a8b20d02d593e9279e  SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst&#x27; | sha256sum -c -</code></pre>
+        </div>
+      </div>
+      <div class="card" id="pkg-linux-portable-tar-gz">
+        <div class="card-head"><span>LINUX · x86_64</span><span class="tag">tar.gz</span></div>
+        <h3 style="margin-top:0;">Universal Linux Zero-Dep CLI + SYC4 Daemon (.tar.gz)</h3>
+        <p class="muted" style="font-size:12.5px;">Same zero-dependency portable CLI + daemon archive compressed with standard gzip</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.gz</code> (120.5 KiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.gz">⬇ Download (120.5 KiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>POSIX sha256sum</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>echo &#x27;fcc4c2a5a1c60c7bef61f6f331c5a1c21ca2fe0c1e27dfe4b1240799052bb160  SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.gz&#x27; | sha256sum -c -</code></pre>
+        </div>
+      </div>
+      <div class="card" id="pkg-linux-arch-pkg">
+        <div class="card-head"><span>LINUX · x86_64</span><span class="tag">pkg.tar.zst</span></div>
+        <h3 style="margin-top:0;">Native Synapse Linux / Arch Linux Package (.pkg.tar.zst)</h3>
+        <p class="muted" style="font-size:12.5px;">Synapse Linux &amp; Arch Linux (native Wayland ext-data-control-v1, libei portal, libsynapse-mdns, A5 plugin v1)</p>
+        <p style="font-size:12px;"><strong>File:</strong> <code>synapse-continuity-0.1.0.alpha.2-1-x86_64.pkg.tar.zst</code> (540.3 KiB)</p>
+        <div class="hero-actions" style="margin-top:10px;margin-bottom:12px;">
+          <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/synapse-continuity-0.1.0.alpha.2-1-x86_64.pkg.tar.zst">⬇ Download (540.3 KiB)</a>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>POSIX sha256sum</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>echo &#x27;bcfd4bbb0e01b659c46918cd390f94fd7bba922d1ca96967140a318f3d3dfe75  synapse-continuity-0.1.0.alpha.2-1-x86_64.pkg.tar.zst&#x27; | sha256sum -c -</code></pre>
+        </div>
+      </div>
+    </div>
+<!-- END:CONTINUITY-DOWNLOAD-CARDS -->
+
+    <h2 id="checksums" class="sec-title"><span class="sec-num">02</span> SHA-256 Checksum Inventory &amp; Ed25519 Signature Verification</h2>
+    <p>
+      Always verify both the detached <code>Ed25519</code> signature over <code>SHA256SUMS</code>
+      and the file digest before executing any binary downloaded over the network.
+    </p>
+<!-- BEGIN:CONTINUITY-SHA256-TABLE -->
+    <p style="font-size:12.5px;">Signed release metadata: <a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SHA256SUMS"><code>SHA256SUMS</code></a> · <a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SHA256SUMS.ed25519.sig"><code>SHA256SUMS.ed25519.sig</code></a> · <a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/release-signing-ed25519.pub"><code>release-signing-ed25519.pub</code></a> · <a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/THIRD-PARTY-NOTICES.txt"><code>THIRD-PARTY-NOTICES.txt</code></a> · Source commit: <code>0611b45a6ff8</code></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Release Artifact</th>
+            <th>Platform</th>
+            <th>Size</th>
+            <th>SHA-256 Digest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe"><code>SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe</code></a></td>
+            <td>windows / x86_64</td>
+            <td>696.5 KiB (<code>713216</code> B)</td>
+            <td><code>ef60896e0125eef63bcef3844fe66ca97803618e805264b70d2811135b0cb4f9</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip"><code>SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip</code></a></td>
+            <td>windows / x86_64</td>
+            <td>142.9 KiB (<code>146368</code> B)</td>
+            <td><code>d3a6d7a7c8e5bc67c3042f2a5ad764735d4f3ba3cdad0ac99514a4387c2f37c3</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage"><code>SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage</code></a></td>
+            <td>linux / x86_64</td>
+            <td>54.02 MiB (<code>56642040</code> B)</td>
+            <td><code>a0617394f3df3b94ec0e516c75fc047981096e92d416847d664b61d4729cdcac</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst"><code>SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst</code></a></td>
+            <td>linux / x86_64</td>
+            <td>67.8 KiB (<code>69381</code> B)</td>
+            <td><code>fbc702fcc2a21bc7ba679df70bf83b68db30a6f5a3d731a8b20d02d593e9279e</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.gz"><code>SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.gz</code></a></td>
+            <td>linux / x86_64</td>
+            <td>120.5 KiB (<code>123434</code> B)</td>
+            <td><code>fcc4c2a5a1c60c7bef61f6f331c5a1c21ca2fe0c1e27dfe4b1240799052bb160</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/synapse-continuity-0.1.0.alpha.2-1-x86_64.pkg.tar.zst"><code>synapse-continuity-0.1.0.alpha.2-1-x86_64.pkg.tar.zst</code></a></td>
+            <td>linux / x86_64</td>
+            <td>540.3 KiB (<code>553217</code> B)</td>
+            <td><code>bcfd4bbb0e01b659c46918cd390f94fd7bba922d1ca96967140a318f3d3dfe75</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- END:CONTINUITY-SHA256-TABLE -->
+<!-- BEGIN:CONTINUITY-PUBKEY-VERIFY -->
+    <div class="cmd-block">
+      <div class="cmd-top">
+        <span>Verify Ed25519 detached signature + SHA256SUMS (OpenSSL)</span>
+        <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+      </div>
+      <pre><code>cat &lt;&lt;'EOF' &gt; release-signing-ed25519.pub
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAa28cX2APAKw7pZ0znALrO1twdrJerAJgc3h89YJWhBw=
+-----END PUBLIC KEY-----
+EOF
+openssl pkeyutl -verify -pubin -inkey release-signing-ed25519.pub \
+  -rawin -in SHA256SUMS -sigfile SHA256SUMS.ed25519.sig
+sha256sum --ignore-missing -c SHA256SUMS</code></pre>
+    </div>
+<!-- END:CONTINUITY-PUBKEY-VERIFY -->
+
+    <h2 id="install-quick" class="sec-title"><span class="sec-num">03</span> Quick Installation Commands</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span>Windows 10 / 11</span><span class="tag tag-ok">Zero UAC Prompt</span></div>
+        <p class="muted">Run the graphical user-scope installer (or pass <code>/S</code> for unattended deployment into <code>%LOCALAPPDATA%\Programs\SynapseContinuity</code>):</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Windows PowerShell (Standard User)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>.\SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe
+# Silent user-profile deployment + login autostart:
+.\SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe /S /AUTOSTART</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Universal Linux</span><span class="tag tag-ok">AppImage or ~/.local/bin</span></div>
+        <p class="muted">Mark the self-contained Qt6 <code>AppImage</code> executable on any distro, or install the 67 KiB headless CLI + daemon into <code>~/.local/bin</code>:</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>POSIX Shell (Ubuntu / Fedora / Debian / Arch / SteamOS)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>chmod +x SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage
+./SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage
+
+# Or zero-dependency CLI + systemd --user daemon:
+tar -xf SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst
+./SynapseContinuity-0.1.0-alpha.2-linux-x86_64/install-user.sh
+systemctl --user enable --now synapse-continuityd.service</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="source-and-licensing" class="sec-title"><span class="sec-num">04</span> Build from Source &amp; Licensing Transparency</h2>
+    <p>
+      All first-party Synapse Continuity code (C17 cryptographic core, <code>SYC4</code> wire
+      protocol, CLI, daemon, Qt6 bridge/QML, and native Win32 GUI/installer) is licensed under the
+      <strong>MIT License</strong>.
+    </p>
+    <ul>
+      <li><strong>Windows <code>.exe</code> / <code>.zip</code> &amp; Linux Portable <code>.tar.*</code>:</strong> zero third-party shared libraries bundled (pure built-in C17 RFC <code>Ed25519</code>, <code>X25519</code>, <code>SHA-256</code>, <code>HKDF</code>, and <code>ChaCha20-Poly1305</code>).</li>
+      <li><strong>Linux Universal <code>AppImage</code>:</strong> bundles dynamically linked Qt 6 runtime libraries and QML modules under their upstream <strong>LGPL-3.0</strong> license alongside <code>THIRD-PARTY-NOTICES.txt</code>; users can inspect or replace any bundled library via <code>--appimage-extract</code>.</li>
+    </ul>
+    <div class="cmd-block">
+      <div class="cmd-top">
+        <span>Build portable C17 core + Qt6 GUI from Git source (CMake)</span>
+        <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+      </div>
+      <pre><code>git clone https://github.com/synapse-linux/synapse-continuity.git
+cd synapse-continuity
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DSYNAPSE_BUILD_QT_GUI=ON
+cmake --build build -j4
+ctest --test-dir build --output-on-failure</code></pre>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Downloads &amp; Verification · MIT First-Party Source</span>
+      <span><a href="index.html">← Overview &amp; Checklist</a> · <a href="manual.html">Operator Manual →</a> · <a href="it/downloads.html">Italiano</a></span>
+    </div>
+  </footer>
+</body>
+</html>

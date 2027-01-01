@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="it" data-theme="dark" data-maturity-view="pre-release" data-site-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Manuale operativo multipiattaforma di Synapse Continuity: primo accoppiamento in 2 minuti tra Linux e Windows 10/11, regole firewall LAN (ufw, firewalld, Windows Defender, OPNsense) e riferimento CLI JSON.">
+  <title>Manuale Operativo, Firewall &amp; CLI — Synapse Continuity</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/synapse-retro.css">
+  <script src="../../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../../index.html">
+        <img class="brand-mark" src="../../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="../../index.html">Overview</a>
+        <a href="../../layers.html">Layers &amp; OCI</a>
+        <a href="../../install-manual.html">Install Manual</a>
+        <a href="../../ecosystem.html">Ecosystem</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../index.html" aria-current="page">Continuity</a>
+        <a href="../../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Apri ricerca rapida">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Navigazione sezione Synapse Continuity">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html">Panoramica &amp; Matrice 24 Capacità</a>
+        <a href="downloads.html">Download &amp; SHA-256</a>
+        <a href="security.html">Protocollo SYC4 &amp; Sicurezza</a>
+        <a href="manual.html" aria-current="page">Manuale Rapido &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Selettore lingua">
+        <a href="../manual.html">EN · English</a>
+        <a href="manual.html" aria-current="page">IT</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>Guida Operativa Multipiattaforma</span>
+        <span>TCP 52419 (SYC4) · UDP 5353 (mDNS opzionale)</span>
+      </div>
+      <h1>Manuale Operativo Rapido, Firewall LAN &amp; CLI JSON</h1>
+      <p class="muted">
+        Procedura pratica per associare <strong>Linux ↔ Windows 10/11</strong> in meno di due
+        minuti, aprire unicamente la porta <code>52419/tcp</code> sulla rete privata locale (anche
+        in scenari Dual-WLAN o VLAN con OPNsense) e automatizzare le operazioni da terminale.
+      </p>
+    </section>
+
+    <h2 id="first-two-minutes" class="sec-title"><span class="sec-num">01</span> Primi 2 Minuti — Associazione Linux ↔ Windows 10/11</h2>
+
+    <article class="step-card" id="step-1">
+      <div class="step-head">
+        <span class="step-title">Lettura dell'Identità Ed25519 su Entrambi i PC</span>
+        <span class="step-pill">Passo 1 / 3</span>
+      </div>
+      <p>
+        Apri la scheda <em>6. Dispositivi e Associazione</em> nella GUI (su Linux o Windows) oppure
+        esegui <code>identity</code> per leggere <code>peerId</code>, chiave pubblica esadecimale a
+        64 caratteri e impronta <code>SHA-256</code>:
+      </p>
+      <div class="grid-2">
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Linux (Nativo, Tarball o AppImage)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>synapse-continuity identity --format json
+# Oppure dall'AppImage universale:
+./SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage cli identity --format json</code></pre>
+        </div>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Windows 10 / 11 PowerShell</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>&amp; "$env:LOCALAPPDATA\Programs\SynapseContinuity\synapse-continuity.exe" `
+  identity --format json</code></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-2">
+      <div class="step-head">
+        <span class="step-title">Registrazione Reciproca della Fiducia (SAS / Impronta)</span>
+        <span class="step-pill">Passo 2 / 3</span>
+      </div>
+      <p>
+        Confronta l'impronta <code>SHA-256</code> sui due schermi e registra ciascuna postazione
+        nell'archivio <code>trusted-peers.json</code> dell'altra (dalla GUI o da CLI):
+      </p>
+      <div class="cmd-block">
+        <div class="cmd-top">
+          <span>Su Linux — aggiungi il PC Windows 10/11 (es. IP LAN 192.168.5.42)</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code>synapse-continuity trust add \
+  --peer peer-win11studio01 \
+  --pubkey &lt;64-HEX-PUBKEY-WINDOWS&gt; \
+  --label "Studio-WS01 (Windows 11)" \
+  --host 192.168.5.42 --port 52419</code></pre>
+      </div>
+      <div class="cmd-block" style="margin-bottom:0;">
+        <div class="cmd-top">
+          <span>Su Windows 10/11 — aggiungi la postazione Linux (es. IP LAN 192.168.5.10)</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code>&amp; "$env:LOCALAPPDATA\Programs\SynapseContinuity\synapse-continuity.exe" trust add `
+  --peer peer-z13linux0001 `
+  --pubkey &lt;64-HEX-PUBKEY-LINUX&gt; `
+  --label "Flow-Z13-KJP (Linux)" `
+  --host 192.168.5.10 --port 52419</code></pre>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-3">
+      <div class="step-head">
+        <span class="step-title">Invio Appunti, File con SHA-256 e Link Handoff</span>
+        <span class="step-pill">Passo 3 / 3</span>
+      </div>
+      <p>
+        Su Windows, <code>synapse-continuity-gui.exe</code> avvia automaticamente in background
+        <code>synapse-continuityd.exe</code> sulla porta <code>52419</code>. Su Linux abilita il
+        servizio utente systemd (o avvia <code>./SynapseContinuity-*.AppImage daemon</code>) e invia
+        subito file o link dalla GUI oppure da CLI:
+      </p>
+      <div class="cmd-block" style="margin-bottom:0;">
+        <div class="cmd-top">
+          <span>Invio file cifrato SYC4 + salvataggio con consenso</span>
+          <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+        </div>
+        <pre><code>synapse-continuity file send --peer peer-win11studio01 --file ./report.pdf --crypto --format json
+synapse-continuity transfer pending --format json
+synapse-continuity transfer save &lt;transfer-id&gt; --out ~/Scaricati/report.pdf --format json</code></pre>
+      </div>
+    </article>
+
+    <h2 id="firewall" class="sec-title"><span class="sec-num">02</span> Regole Minime Firewall LAN, Dual-WLAN &amp; OPNsense</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><span>Windows Defender Firewall</span><span class="tag tag-amber">Solo Profilo Private</span></div>
+        <p class="muted">Consenti la porta TCP <code>52419</code> unicamente sulle reti domestiche/ufficio (profilo <code>Private</code>, mai <code>Public</code>):</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>PowerShell (Amministratore — una tantum)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>New-NetFirewallRule `
+  -DisplayName "Synapse Continuity (SYC4 Private LAN)" `
+  -Direction Inbound -Action Allow `
+  -Protocol TCP -LocalPort 52419 `
+  -Profile Private</code></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Linux &amp; Reti Multi-Interfaccia</span><span class="tag tag-ok">ufw / firewalld / VLAN</span></div>
+        <p class="muted">Apri TCP <code>52419</code> solo per la tua sottorete LAN (funziona anche tra VLAN o doppie schede Wi-Fi con gateway OPNsense):</p>
+        <div class="cmd-block" style="margin-bottom:0;">
+          <div class="cmd-top">
+            <span>Linux (ufw o firewalld)</span>
+            <button class="ui-btn ui-btn-subtle" type="button" data-action="copy-code">Copy</button>
+          </div>
+          <pre><code>sudo ufw allow from 192.168.0.0/16 to any port 52419 proto tcp comment 'Synapse Continuity SYC4'
+# Oppure con firewalld:
+sudo firewall-cmd --permanent --zone=home --add-port=52419/tcp &amp;&amp; sudo firewall-cmd --reload</code></pre>
+        </div>
+      </div>
+    </div>
+    <h2 id="cli-contracts" class="sec-title"><span class="sec-num">03</span> CLI Headless &amp; Contratti JSON Versionati</h2>
+    <p>
+      Tutti i sottocomandi restituiscono JSON deterministico e indipendente dalla lingua con
+      <code>--format json</code>, permettendo automazione sicura via SSH e integrazione GUI:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Comando</th>
+            <th>Schema</th>
+            <th>Funzione</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>synapse-continuity identity --format json</code></td>
+            <td><code>synapse.continuity.identity/v1</code></td>
+            <td>Restituisce <code>peerId</code>, chiave pubblica <code>Ed25519</code> e impronta <code>SHA-256</code>.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity device --format json</code></td>
+            <td><code>synapse.continuity.device/v1</code></td>
+            <td>Riporta OS, kernel, architettura, memoria, alimentazione AC e batteria.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity ring status --format json</code></td>
+            <td><code>synapse.continuity.ring-status/v1</code></td>
+            <td>Mostra la finestra di attivazione opt-in dello squillo di localizzazione.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity display status --format json</code></td>
+            <td><code>synapse.continuity.touch-display/v1</code></td>
+            <td>Interroga stato alimentazione e luminosità del display touch ausiliario.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Manuale Operativo &amp; Firewall · Licenza MIT First-Party</span>
+      <span><a href="security.html">← Sicurezza SYC4</a> · <a href="index.html">Torna alla Panoramica</a> · <a href="../manual.html">English</a></span>
+    </div>
+  </footer>
+</body>
+</html>

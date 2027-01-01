@@ -1,0 +1,1255 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark" data-maturity-view="pre-release" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <meta name="description" content="Synapse Continuity: encrypted peer-to-peer clipboard, SHA-256 consented file transfer, keyboard/pointer sharing, URL handoff, and auxiliary touch display across Linux, Windows 10/11, and macOS.">
+  <title>Synapse Continuity — Cross-Platform Encrypted Workstation Suite</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/synapse-retro.css">
+  <script src="../assets/synapse-retro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-mark" src="../assets/favicon.svg" alt="" width="20" height="20">
+        <span>Synapse Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Overview</a>
+        <a href="../layers.html">Layers &amp; OCI</a>
+        <a href="../install-manual.html">Install Manual</a>
+        <a href="../ecosystem.html">Ecosystem</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="index.html" aria-current="page">Continuity</a>
+        <a href="../template-spec.html">Template</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://synapse-linux.github.io/synapse-lie/">Synapse LIE ↗</a>
+        <a href="https://github.com/synapse-linux/synapse-continuity">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ui-btn" type="button" data-action="open-palette" aria-label="Open quick navigation and search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m11 11 3.2 3.2"/></svg>
+          <span>Search</span>
+          <kbd data-mod-key>Ctrl K</kbd>
+        </button>
+        <button class="ui-btn" type="button" data-action="toggle-theme" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-bar" role="navigation" aria-label="Synapse Continuity section navigation">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="index.html" aria-current="page">Overview &amp; 24-Capability Matrix</a>
+        <a href="downloads.html">Downloads &amp; SHA-256</a>
+        <a href="security.html">SYC4 Protocol &amp; Trust</a>
+        <a href="manual.html">Operator Manual &amp; Firewall</a>
+      </div>
+      <div class="subnav-links" aria-label="Language selector">
+        <a href="index.html" aria-current="page">EN</a>
+        <a href="it/index.html">IT · Italiano</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="shell">
+    <section class="page-hero">
+      <div class="hero-meta">
+        <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>v0.1.0-alpha.2 · Ready for Windows &amp; Linux</span>
+        <span>Protocol: SYC4 (Ed25519 + ChaCha20-Poly1305)</span>
+        <span>MIT First-Party Source · Zero Cloud</span>
+      </div>
+      <h1>Encrypted peer-to-peer workstation continuity across Linux, Windows 10/11, and macOS</h1>
+      <p class="muted">
+        Direct LAN clipboard sealing, two-step consented file transfer with end-to-end
+        <code>SHA-256</code> verification, cross-node keyboard and pointer sharing, TTL-bounded URL
+        handoff, remote playback control, device locator ring, and a non-activating auxiliary touch
+        display surface — built on a zero-cloud C17 cryptographic core with ready-to-run downloads
+        for <strong>Windows 10/11</strong> and <strong>any Linux distribution</strong>.
+      </p>
+<!-- BEGIN:CONTINUITY-HERO-DOWNLOADS -->
+      <div class="hero-actions">
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-setup.exe">⬇ Windows 10/11 Setup (696.5 KiB)</a>
+        <a class="cta-link cta-primary" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-x86_64.AppImage">⬇ Linux Universal AppImage (54.02 MiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-windows-x86_64-portable.zip">Windows Portable .zip (142.9 KiB)</a>
+        <a class="cta-link" href="https://github.com/synapse-linux/synapse-continuity/releases/download/v0.1.0-alpha.2/SynapseContinuity-0.1.0-alpha.2-linux-x86_64-portable.tar.zst">Linux CLI/Daemon .tar.zst (67.8 KiB)</a>
+        <a class="cta-link" href="downloads.html">All Packages &amp; SHA-256 (0.1.0-alpha.2) →</a>
+      </div>
+<!-- END:CONTINUITY-HERO-DOWNLOADS -->
+    </section>
+
+    <div class="maturity-bar">
+      <div class="maturity-copy">
+        <strong>Pre-Release Transparency View:</strong> toggle whether Alpha qualification notes and
+        cross-OS packaging milestones are displayed inline.
+      </div>
+      <button class="switch-btn" type="button" role="switch" aria-checked="true" data-action="toggle-maturity">
+        <span data-switch-label>Pre-release steps: Shown</span>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+    </div>
+
+    <section class="grid-4" aria-label="Synapse Continuity technical highlights">
+      <div class="card">
+        <div class="card-head"><span>Ready Clients</span><span class="tag tag-ok">Win 10/11 + Linux</span></div>
+        <strong class="kpi-val">6 Packages</strong>
+        <span class="kpi-sub">Zero-UAC Windows Setup <code>.exe</code>, zero-DLL Portable <code>.zip</code>, self-contained Qt6 Linux <code>AppImage</code>, zero-dep <code>.tar.zst</code>/<code>.tar.gz</code>, and Arch <code>.pkg.tar.zst</code>.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Wire Security</span><span class="tag tag-ok">SYC4 · AEAD</span></div>
+        <strong class="kpi-val">Ed25519 + SAS</strong>
+        <span class="kpi-sub">Per-node <code>0600</code> identity, symmetric SAS verification, <code>X25519</code> + <code>HKDF-SHA256</code> + <code>ChaCha20-Poly1305</code>. Network reachability never grants trust.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Suite Coverage</span><span class="tag tag-amber">6 / 24 Available</span></div>
+        <strong class="kpi-val">24 Capabilities</strong>
+        <span class="kpi-sub">6 available today, 3 partial, 1 experimental, 2 in development, 7 planned (mobile), and 5 deferred. Automated tests passed; physical multi-host sign-off pending.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Localization</span><span class="tag tag-ok">64 GUI Locales</span></div>
+        <strong class="kpi-val">Zero Cloud</strong>
+        <span class="kpi-sub">64 pinned locales in the Qt6 desktop client, bilingual <code>en_US</code>/<code>it_IT</code> native Win32 client, and deterministic <code>en_US</code>/JSON CLI.</span>
+      </div>
+    </section>
+
+    <h2 id="capability-checklist" class="sec-title"><span class="sec-num">01</span> Interactive 24-Capability Matrix &amp; Two-Device Selector</h2>
+    <p>
+      Synapse Continuity targets full cross-device parity across desktop workstations
+      (<strong>Linux</strong>, <strong>Windows 10/11</strong>, and <strong>macOS 13+</strong>) and
+      future companion mobile nodes — without vendor lock-in or cloud accounts. Use the
+      <strong>Source Device (A)</strong> and <strong>Target Device (B)</strong> selector plus the
+      status filters below to inspect what is available today versus partial, experimental, in
+      development, planned, or deferred.
+    </p>
+<!-- BEGIN:CONTINUITY-CAPABILITIES-CHECKLIST -->
+    <div class="cap-progress-wrap">
+      <div class="cap-progress-head">
+        <span>Complete Cross-Device Matrix: <strong>6 / 24 Available</strong> · 3 partial · 1 experimental · 2 in dev · 7 planned · 5 deferred</span>
+        <span><code>schema: synapse.continuity.capability-matrix/v2</code> · <code>2027-01-01</code></span>
+      </div>
+      <div class="cap-progress-bar" role="img" aria-label="6 available, 3 partial, 1 experimental, 2 in development, 7 planned, 5 deferred out of 24">
+        <span class="cap-seg-ready" style="width:25.0%"></span>
+        <span class="cap-seg-partial" style="width:12.5%"></span>
+        <span class="cap-seg-experimental" style="width:4.2%"></span>
+        <span class="cap-seg-dev" style="width:8.3%"></span>
+        <span class="cap-seg-planned" style="width:29.2%"></span>
+        <span class="cap-seg-unavailable" style="width:20.8%"></span>
+      </div>
+    </div>
+
+    <div id="device-selector" class="cap-device-selector" role="region" aria-label="Two-device compatibility selector">
+      <div class="cap-select-group">
+        <label for="cap-source-os">Source Device (A)</label>
+        <select id="cap-source-os">
+            <option value="all">All platforms</option>
+            <option value="linux-synapse">Synapse Linux</option>
+            <option value="linux-other">Other Linux (AppImage / Portable)</option>
+            <option value="windows">Windows 10 &amp; 11</option>
+            <option value="macos">macOS 13+</option>
+            <option value="android">Android</option>
+            <option value="ios-ipados">iOS &amp; iPadOS</option>
+        </select>
+      </div>
+      <button id="cap-swap-os" class="ui-btn" type="button">⇄ Swap</button>
+      <div class="cap-select-group">
+        <label for="cap-target-os">Target Device (B)</label>
+        <select id="cap-target-os">
+            <option value="all">All platforms</option>
+            <option value="linux-synapse">Synapse Linux</option>
+            <option value="linux-other">Other Linux (AppImage / Portable)</option>
+            <option value="windows">Windows 10 &amp; 11</option>
+            <option value="macos">macOS 13+</option>
+            <option value="android">Android</option>
+            <option value="ios-ipados">iOS &amp; iPadOS</option>
+        </select>
+      </div>
+    </div>
+    <div id="cap-pair-summary" class="cap-pair-summary" role="status" aria-live="polite" data-summary-template="Selected pair: {src} → {dst} · {shown} capabilities shown ({avail} available, {partial} partial, {planned} planned)." data-all-label="All platforms">Active selection: All platforms → All platforms · 24 / 24 capabilities match current filter.</div>
+
+    <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
+      <div class="cap-filter-pills">
+        <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">All (24)</button>
+        <button class="ui-btn" type="button" data-cap-filter="available" aria-pressed="false">Available (6)</button>
+        <button class="ui-btn" type="button" data-cap-filter="partial" aria-pressed="false">Partial (3)</button>
+        <button class="ui-btn" type="button" data-cap-filter="experimental" aria-pressed="false">Experimental (1)</button>
+        <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">In Development (2)</button>
+        <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">Planned (7)</button>
+        <button class="ui-btn" type="button" data-cap-filter="unavailable" aria-pressed="false">Unavailable (5)</button>
+      </div>
+      <span id="cap-visible-count" class="muted" style="font-size:12px;" data-count-template="Showing {shown} / {total} capabilities">Showing 24 / 24 capabilities</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Capability, Contract &amp; Requirements</th>
+            <th>Status &amp; Qualification</th>
+            <th>Platforms &amp; Direction</th>
+            <th>Version &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-01">
+              <td><code>CONT-01</code></td>
+              <td>
+                <strong>Consented File &amp; Directory Share</strong><br>
+                <code>synapse.continuity.file-stream/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Send files and folders directly over the local network with recipient consent, progress tracking, resume support, and SHA-256 integrity verification.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Mutual Ed25519 pairing and SYC4 TCP 52419 reachability on private LAN.</span>
+                  <span><strong>Limitations:</strong> Two-host physical throughput benchmark pending; 64 KiB constant-memory streaming verified at 24 MiB bidirectional (~1.2 MiB RSS delta) with .part resume, free-space guard, recursive directory trees, and M04 files grant.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#file-sharing">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/test-m05-file-stream.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-02">
+              <td><code>CONT-02</code></td>
+              <td>
+                <strong>Shared &amp; Opt-In Synchronized Clipboard</strong><br>
+                <code>synapse.continuity.clipboard/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Manual sealed-memfd clipboard send/receive works today over ChaCha20-Poly1305; automatic opt-in multi-MIME continuous sync (clipboard-sync/v2) is scheduled in M06.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Wayland ext-data-control-v1 (or wlr-data-control) on Linux; Win32 session on Windows.</span>
+                  <span><strong>Limitations:</strong> Manual send/receive works today; continuous background opt-in multi-MIME sync lands in M06.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ PARTIAL</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#clipboard">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/desktop-suite-run.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-03">
+              <td><code>CONT-03</code></td>
+              <td>
+                <strong>Cross-Platform Application Activity Handoff</strong><br>
+                <code>synapse.continuity.activity-handoff/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Start reading a document, editing source code, or playing media on Linux and resume at the exact file, revision, page, cursor line/column, selection, or timestamp on Windows or another workstation.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Registered declarative local non-shell handler or compatible URI/SDK app; explicit operator acceptance and M04 handoff grant.</span>
+                  <span><strong>Limitations:</strong> M07 verified on linux-vs-portable and linux-vs-windows-wine; mismatched document revisions trigger an explicit conflict prompt instead of overwriting local unsaved edits.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#activity-handoff">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/test-m07-activity-handoff.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-04">
+              <td><code>CONT-04</code></td>
+              <td>
+                <strong>Cross-Screen Keyboard &amp; Pointer Control</strong><br>
+                <code>synapse.continuity.input-sharing/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Move the cursor across screen edges to control an adjacent computer with one keyboard and mouse over an authenticated SYC4 session or Deskflow adapter, with emergency local return and 2-second key release.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Protected-mode (--crypto-mode required) receiver fixed in M01; Linux native path requires libei + XDG InputCapture &amp; RemoteDesktop portals; cross-OS path supports Deskflow 1.27+.</span>
+                  <span><strong>Limitations:</strong> Multi-monitor edge topology lands in M08; physical latency and wakeup recovery across heterogeneous compositors pending hardware sign-off.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ PARTIAL</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#input-sharing">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/input-sharing-protocol.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" data-cap-sources="linux-synapse,linux-other" data-cap-targets="linux-synapse,linux-other,windows,android" id="cap-CONT-05">
+              <td><code>CONT-05</code></td>
+              <td>
+                <strong>Wireless Extended Desktop Display</strong><br>
+                <code>synapse.continuity.wireless-display/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Use a tablet, laptop, or secondary PC over LAN as a virtual extended monitor with touch/stylus return. Tracked separately from the already-available local Auxiliary Touch Deck (SYN-04).</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Planned PipeWire ScreenCast + hardware VAAPI/Vulkan encoder (M11).</span>
+                  <span><strong>Limitations:</strong> Wireless virtual monitor streaming is not yet implemented; attached touch monitors work today via SYN-04.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◌ IN DEV</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">Android</span></span>
+                  <span class="muted"><code>source-to-target</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#touch-and-display">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/touch-display-hardware-checklist.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-06">
+              <td><code>CONT-06</code></td>
+              <td>
+                <strong>Remote Audio/Video Stream Receiver &amp; Media Control</strong><br>
+                <code>synapse.continuity.media-control/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">MPRIS playback status and remote play/pause/skip/seek work today; real-time network audio/video stream reception is designed separately for M12.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> MPRIS2-compatible media player for transport controls; PipeWire network sink planned for live A/V streams.</span>
+                  <span><strong>Limitations:</strong> Audio and video frames stay on the source workstation in v0.1.0-alpha.2.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ PARTIAL</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/media-inventory.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-07">
+              <td><code>CONT-07</code></td>
+              <td>
+                <strong>Mobile SMS/RCS Relay &amp; Peer Message Inbox</strong><br>
+                <code>synapse.continuity.notifications/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Workstations already exchange encrypted 4 KiB inbox messages and notifications; cellular SMS/RCS relay requires the Android companion (M10).</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Planned Android companion with explicit SMS/NotificationListener permissions.</span>
+                  <span><strong>Limitations:</strong> Internal peer message inbox does not relay carrier SMS messages yet; iOS prohibits third-party SMS relay.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>source-to-target</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-08">
+              <td><code>CONT-08</code></td>
+              <td>
+                <strong>Phone Camera as Desktop Webcam</strong><br>
+                <code>synapse.continuity.remote-camera/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Expose a paired smartphone camera as an authenticated virtual PipeWire / DirectShow webcam for video calls with an active on-screen tally and instant revoke.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Android companion + PipeWire camera source / V4L2 node (M10/M12).</span>
+                  <span><strong>Limitations:</strong> Not available in v0.1.0-alpha.2.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag">Impl: TODO</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>source-to-target</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android,ios-ipados" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-09">
+              <td><code>CONT-09</code></td>
+              <td>
+                <strong>Desktop-Triggered Photo &amp; Document Scan</strong><br>
+                <code>synapse.continuity.capture-request/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Request a one-shot photo or cropped PDF document scan from the desktop and receive the verified file directly in the active folder or application.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Priority #1 camera feature for the Android (and iOS share-sheet) companion in M10.</span>
+                  <span><strong>Limitations:</strong> Today you can send already-captured scans via CONT-01 file transfer.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span> <span class="tag">iOS/iPadOS</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="in-development" data-cap-sources="linux-synapse,linux-other,windows,android" data-cap-targets="linux-synapse,linux-other,windows,android" id="cap-CONT-10">
+              <td><code>CONT-10</code></td>
+              <td>
+                <strong>Tablet / Secondary-Device Document Markup &amp; Sketch</strong><br>
+                <code>synapse.continuity.activity-handoff/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Hand off a PDF or image to a stylus-equipped tablet or secondary touch PC, annotate it, and merge the verified revision back with conflict checking.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Built on M07 revisioned Activity Handoff + M05 streaming file return.</span>
+                  <span><strong>Limitations:</strong> Live incremental stroke streaming is not yet implemented.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◌ IN DEV</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">Android</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#activity-handoff">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-11">
+              <td><code>CONT-11</code></td>
+              <td>
+                <strong>One-Click Mobile Hotspot Activation</strong><br>
+                <code>synapse.continuity.hotspot/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Prompt a paired Android phone over Bluetooth/LAN to enable Wi-Fi tethering with metered-network confirmation and automatic Wi-Fi profile handoff.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Android companion tethering permission; restricted on unprivileged iOS apps.</span>
+                  <span><strong>Limitations:</strong> Not available in v0.1.0-alpha.2.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag">Impl: TODO</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android" data-cap-targets="linux-synapse,linux-other" id="cap-CONT-12">
+              <td><code>CONT-12</code></td>
+              <td>
+                <strong>Mobile Voice Call Notification &amp; Audio Relay</strong><br>
+                <code>synapse.continuity.telephony/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">See incoming phone calls, accept/reject from the desktop, and route bidirectional voice audio via PipeWire Bluetooth HFP.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Android companion + Bluetooth HFP / PipeWire telephony profile.</span>
+                  <span><strong>Limitations:</strong> Not available in v0.1.0-alpha.2.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag">Impl: TODO</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="android" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-13">
+              <td><code>CONT-13</code></td>
+              <td>
+                <strong>Smartphone Screen Mirroring &amp; Desktop Control</strong><br>
+                <code>synapse.continuity.mobile-mirror/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">View and interact with an Android phone screen inside an encrypted desktop window with explicit on-phone session indicator and instant lock/revoke.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Android MediaProjection / scrcpy-derived Apache-2.0 transport; blocked on iOS by platform sandbox.</span>
+                  <span><strong>Limitations:</strong> Not available in v0.1.0-alpha.2.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#mobile-roadmap">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/open-source-ecosystem-audit.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="planned" data-cap-sources="linux-synapse,linux-other,windows,android" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-14">
+              <td><code>CONT-14</code></td>
+              <td>
+                <strong>Remote Device Summary Cards &amp; Widgets</strong><br>
+                <code>synapse.continuity.remote-widgets/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Pin signed, bounded summary cards from a paired phone or workstation (battery, network, media, timers) onto the desktop or Touch Deck with explicit staleness timestamps.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Builds on SYN-01 device telemetry + SYN-04 Touch Dashboard widget schema.</span>
+                  <span><strong>Limitations:</strong> Local dashboard widgets exist today; remote mobile widget feeds are planned for M10/M11.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">○ PLANNED</span>
+                  <span class="tag tag-info">Impl: DESIGN</span>
+                  <span class="tag">Test: TODO</span>
+                  <span class="tag">HW: TODO</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">Android</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>source-to-target</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#touch-and-display">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="unavailable" data-cap-sources="" data-cap-targets="" id="cap-CONT-15">
+              <td><code>CONT-15</code></td>
+              <td>
+                <strong>Cross-Device Financial Payment Approval</strong><br>
+                <span class="muted">none</span>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Out of scope: pairing workstations for productivity never grants financial or payment authority.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Deferred outside product scope.</span>
+                  <span><strong>Limitations:</strong> Unavailable by design.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">— DEFERRED</span>
+                  <span class="tag">Impl: DEFERRED</span>
+                  <span class="tag">Test: DEFERRED</span>
+                  <span class="tag">HW: DEFERRED</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="muted">—</span></span>
+                  <span><strong>B:</strong> <span class="muted">—</span></span>
+                  <span class="muted"><code>none</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="security.html">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="unavailable" data-cap-sources="" data-cap-targets="" id="cap-CONT-16">
+              <td><code>CONT-16</code></td>
+              <td>
+                <strong>Wearable Proximity Login Unlock</strong><br>
+                <span class="muted">none</span>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Deferred: peer transport trust is intentionally separated from OS PAM login authentication.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Requires dedicated FIDO2 / PAM hardware proximity specification.</span>
+                  <span><strong>Limitations:</strong> Unavailable in current scope.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">— DEFERRED</span>
+                  <span class="tag">Impl: DEFERRED</span>
+                  <span class="tag">Test: DEFERRED</span>
+                  <span class="tag">HW: DEFERRED</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="muted">—</span></span>
+                  <span><strong>B:</strong> <span class="muted">—</span></span>
+                  <span class="muted"><code>none</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="security.html">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="unavailable" data-cap-sources="" data-cap-targets="" id="cap-CONT-17">
+              <td><code>CONT-17</code></td>
+              <td>
+                <strong>Mobile Camera for Television Set-Top Receiver</strong><br>
+                <span class="muted">none</span>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Deferred: no dedicated TV appliance target is currently part of the Synapse Continuity scope.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Re-evaluate only after desktop virtual webcam (CONT-08).</span>
+                  <span><strong>Limitations:</strong> Unavailable.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">— DEFERRED</span>
+                  <span class="tag">Impl: DEFERRED</span>
+                  <span class="tag">Test: DEFERRED</span>
+                  <span class="tag">HW: DEFERRED</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="muted">—</span></span>
+                  <span><strong>B:</strong> <span class="muted">—</span></span>
+                  <span class="muted"><code>none</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="unavailable" data-cap-sources="" data-cap-targets="" id="cap-CONT-18">
+              <td><code>CONT-18</code></td>
+              <td>
+                <strong>Immersive XR Headset Virtual Desktop</strong><br>
+                <span class="muted">none</span>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Deferred: XR spatial display streaming belongs to dedicated OpenXR compositors rather than LAN workstation continuity.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Deferred.</span>
+                  <span><strong>Limitations:</strong> Unavailable.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">— DEFERRED</span>
+                  <span class="tag">Impl: DEFERRED</span>
+                  <span class="tag">Test: DEFERRED</span>
+                  <span class="tag">HW: DEFERRED</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="muted">—</span></span>
+                  <span><strong>B:</strong> <span class="muted">—</span></span>
+                  <span class="muted"><code>none</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="unavailable" data-cap-sources="" data-cap-targets="" id="cap-CONT-19">
+              <td><code>CONT-19</code></td>
+              <td>
+                <strong>XR Headset View Broadcast</strong><br>
+                <span class="muted">none</span>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Deferred alongside CONT-18 until an OpenXR headset profile enters scope.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Deferred.</span>
+                  <span><strong>Limitations:</strong> Unavailable.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag">— DEFERRED</span>
+                  <span class="tag">Impl: DEFERRED</span>
+                  <span class="tag">Test: DEFERRED</span>
+                  <span class="tag">HW: DEFERRED</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="muted">—</span></span>
+                  <span><strong>B:</strong> <span class="muted">—</span></span>
+                  <span class="muted"><code>none</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>none</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/roadmap.md">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-SYN-01">
+              <td><code>SYN-01</code></td>
+              <td>
+                <strong>Authenticated Cross-OS Device Status, QR Pairing &amp; Grants</strong><br>
+                <code>synapse.continuity.device/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Inspect verified peer OS, architecture, uptime, RAM, AC power, and battery level; pair via synapse://pair/v1 QR codes with 8 fail-closed per-peer capability grants.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> SYC4 paired peer; M04 QR pairing and per-peer grants verified Linux &lt;-&gt; Windows under Wine.</span>
+                  <span><strong>Limitations:</strong> Unpaired LAN peers remain marked unattested.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#privacy-and-grants">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/test-m04-pairing-grants.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-SYN-02">
+              <td><code>SYN-02</code></td>
+              <td>
+                <strong>Opt-In Time-Bounded Device Locator Ring</strong><br>
+                <code>synapse.continuity.ring-status/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Trigger an acoustic/visual locator alert on a misplaced laptop or workstation only during a locally armed time window, with 10-second rate limiting and zero GPS tracking.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Target node must explicitly run ring arm (--require-verified default).</span>
+                  <span><strong>Limitations:</strong> Acoustic output depends on local audio sink volume.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="manual.html#cli-contracts">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/desktop-suite-run.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-SYN-03">
+              <td><code>SYN-03</code></td>
+              <td>
+                <strong>Public Cross-App Handoff SDK &amp; Revision Conflict Guard</strong><br>
+                <code>synapse.continuity.activity-handoff/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Synapse differentiator: zero-dependency public C17 SDK (include/synapse/continuity_handoff_sdk.h) letting any editor, IDE, PDF reader, or media player export and resume cursor/page/revision state.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Declarative handler JSON manifest in user config dir; zero arbitrary command execution.</span>
+                  <span><strong>Limitations:</strong> Built-in presets ship for Markdown/code editors, document viewers, media timestamps, and HTTPS URLs.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/include/synapse/continuity_handoff_sdk.h">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows" data-cap-targets="linux-synapse,linux-other,windows" id="cap-SYN-04">
+              <td><code>SYN-04</code></td>
+              <td>
+                <strong>Context-Aware Non-Activating Auxiliary Touch Deck</strong><br>
+                <code>synapse.continuity.touch-display/v1</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Synapse differentiator: dedicate a secondary attached touch screen to app-aware controls, incoming transfers, and peer telemetry without stealing focus from fullscreen tasks or games.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Secondary physical HDMI/USB-C/DisplayPort touch display attached to the workstation.</span>
+                  <span><strong>Limitations:</strong> Physical focus-preservation sign-off across external multi-touch panels tracked in hardware checklist.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span></span>
+                  <span class="muted"><code>local-and-fleet</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2026-12-30</span>
+                  <span class="cap-links"><a href="index.html#touch-and-display">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/touch-display-run.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+            <tr class="cap-check-row" data-cap-status="experimental" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-SYN-05">
+              <td><code>SYN-05</code></td>
+              <td>
+                <strong>Consent-Gated Local AI &amp; Automation Continuity Interface</strong><br>
+                <code>synapse.continuity.capabilities/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Synapse differentiator: deterministic, schema-validated JSON commands let authorized local coding agents stage file handoffs or workspace continuations while human consent gates every execution.</div>
+                <div class="cap-meta-list">
+                  <span><strong>Requirements:</strong> Same-UID local execution; M04 ai-agent grant plus M03 0-fork/min snapshot/watch IPC; remote actions require paired peer + recipient approval.</span>
+                  <span><strong>Limitations:</strong> Clipboard payloads remain unreadable via JSON status by security invariant.</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-badge-stack">
+                  <span class="tag tag-info">◈ EXPERIMENTAL</span>
+                  <span class="tag tag-amber">Impl: IMPLEMENTED</span>
+                  <span class="tag tag-ok">Test: AUTOMATED TESTS PASSED</span>
+                  <span class="tag tag-amber">HW: PHYSICAL TEST PENDING</span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span><strong>B:</strong> <span class="tag">Synapse Linux</span> <span class="tag">Other Linux</span> <span class="tag">Win 10/11</span> <span class="tag">macOS 13+</span></span>
+                  <span class="muted"><code>bidirectional</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>0.1.0-alpha.2</code></span>
+                  <span class="muted">2027-01-01</span>
+                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/benchmark-gui-reactivity.py">Evidence ↗</a></span>
+                </div>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- END:CONTINUITY-CAPABILITIES-CHECKLIST -->
+
+    <div class="prerelease-box" data-maturity="pre-release">
+      <div class="prerelease-banner">
+        <span>PRE-RELEASE PLATFORM NOTES · v0.1.0-alpha.2</span>
+        <span>Target GA parity: v0.2 (Desktop) · v0.3 (Mobile Companion)</span>
+      </div>
+      <p style="margin-bottom:6px;">
+        <strong>macOS 13+ status:</strong> the portable C17 <code>SYC4</code> daemon, CLI, Bonjour
+        <code>dns_sd.h</code> discovery adapter, and Cocoa non-activating surface adapter already
+        compile cleanly in source (`adapters/macos/`); signed <code>.app</code> / Universal2 bundle
+        packaging is scheduled for the next desktop milestone alongside capabilities <code>#09</code>–<code>#11</code>.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>Cross-OS keyboard &amp; pointer sharing (<code>#03</code>):</strong> native Wayland
+        <code>libei</code> / XDG <code>RemoteDesktop</code> + <code>InputCapture</code> portals are
+        integrated on Linux alongside interoperable <strong>Deskflow</strong> LAN transport for
+        immediate Linux ↔ Windows ↔ macOS cursor and clipboard workflows.
+      </p>
+    </div>
+    <div class="ga-placeholder">
+      GA preview mode active — pre-release milestone notes hidden.
+    </div>
+
+    <h2 id="core-capabilities" class="sec-title"><span class="sec-num">02</span> Core Workstation Capabilities (M01–M07)</h2>
+    <div class="grid-2">
+      <div class="card" id="file-sharing">
+        <div class="card-head"><span>CONT-01 · file-stream/v2</span><span class="tag tag-ok">M05 Verified</span></div>
+        <h3 style="margin-top:0;">Streaming File &amp; Directory Transfer</h3>
+        <p class="muted" style="margin-bottom:0;">Constant-memory 64 KiB chunk streaming verified at 24 MiB bidirectional (~1.2 MiB RSS delta) with <code>.part</code> resume, free-space guard, recursive directory trees, SHA-256 verification, and M04 <code>files</code> grant.</p>
+      </div>
+      <div class="card" id="clipboard">
+        <div class="card-head"><span>CONT-02 · clipboard/v1</span><span class="tag tag-amber">Partial · M06 Next</span></div>
+        <h3 style="margin-top:0;">Sealed Clipboard Transfer</h3>
+        <p class="muted" style="margin-bottom:0;">Manual sealed-<code>memfd</code> clipboard send/receive works today over ChaCha20-Poly1305 with zero temp files. Automatic opt-in multi-MIME continuous sync (<code>clipboard-sync/v2</code>) is scheduled in <code>M06</code>.</p>
+      </div>
+      <div class="card" id="activity-handoff">
+        <div class="card-head"><span>CONT-03 · activity-handoff/v2</span><span class="tag tag-ok">M07 Verified</span></div>
+        <h3 style="margin-top:0;">Activity Handoff at the Exact Spot</h3>
+        <p class="muted" style="margin-bottom:0;">Resume documents, source files, or media at the exact revision, page, cursor line/column, selection, or timestamp via declarative local non-shell handlers and explicit conflict prompts. Verified <code>linux-vs-portable</code> and <code>linux-vs-windows-wine</code>.</p>
+      </div>
+      <div class="card" id="input-sharing">
+        <div class="card-head"><span>CONT-04 · input-sharing/v1</span><span class="tag tag-amber">Partial · M08 Topology</span></div>
+        <h3 style="margin-top:0;">Keyboard &amp; Pointer Control</h3>
+        <p class="muted" style="margin-bottom:0;">Protected-mode (<code>--crypto-mode required</code>) receiver fixed in <code>M01</code>; Wayland <code>libei</code> / XDG portals and Deskflow 1.27+ interop are available with 2-second key release. Multi-monitor edge topology lands in <code>M08</code>.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="touch-and-display">
+        <div class="card-head"><span>SYN-04 vs CONT-05</span><span class="tag tag-info">Hardware vs Wireless</span></div>
+        <h3 style="margin-top:0;">Auxiliary Touch Deck &amp; Wireless Display</h3>
+        <p class="muted" style="margin-bottom:0;">The attached non-activating <strong>Auxiliary Touch Deck</strong> (<code>SYN-04</code>) works today without stealing focus from fullscreen apps. Wireless virtual extended display streaming (<code>CONT-05</code>, PipeWire + VAAPI/Vulkan) is designed separately for <code>M11</code>.</p>
+      </div>
+      <div class="card" id="mobile-roadmap">
+        <div class="card-head"><span>CONT-07..14 · M10</span><span class="tag">Planned</span></div>
+        <h3 style="margin-top:0;">Android Companion &amp; iOS Limits</h3>
+        <p class="muted" style="margin-bottom:0;">Android is the priority mobile companion (<code>M10</code>) for QR pairing, files, photo/document scan (<code>CONT-09</code>), notifications, and locator ring. Platform API restrictions on iOS limit SMS relay, hotspot control, and mirroring.</p>
+      </div>
+      <div class="card" id="privacy-and-grants">
+        <div class="card-head"><span>SYN-01 · M04</span><span class="tag tag-ok">Fail-Closed</span></div>
+        <h3 style="margin-top:0;">QR Pairing &amp; 8 Per-Peer Capability Grants</h3>
+        <p class="muted" style="margin-bottom:0;">Pair via <code>synapse://pair/v1</code> QR codes (ISO/IEC 18004, verified against <code>libqrencode</code>) and manage 8 independent per-peer grants: <code>files</code>, <code>clipboard</code>, <code>clipboard-sync</code>, <code>handoff</code>, <code>input</code>, <code>media</code>, <code>ring</code>, and <code>ai-agent</code>.</p>
+      </div>
+      <div class="card" id="roadmap-and-sdk">
+        <div class="card-head"><span>SYN-03 &amp; SYN-05</span><span class="tag tag-ok">M03 + M07</span></div>
+        <h3 style="margin-top:0;">Public C17 Handoff SDK &amp; Reactive IPC</h3>
+        <p class="muted" style="margin-bottom:0;">Zero-dependency C17 SDK (<code>include/synapse/continuity_handoff_sdk.h</code>) for third-party editors/IDEs, paired with the <code>M03</code> 0-fork/min <code>snapshot</code>/<code>watch</code> IPC and <code>M04</code> <code>ai-agent</code> consent grant.</p>
+      </div>
+    </div>
+
+    <h2 id="architecture" class="sec-title"><span class="sec-num">02</span> Cross-Platform Authority &amp; Adapter Architecture (C4 Level 2)</h2>
+    <p>
+      Both the Linux Qt6/QML surface (<code>synapse-continuity-touch</code>) and the zero-DLL
+      Windows 10/11 Win32 client (<code>synapse-continuity-gui.exe</code>) remain pure presentation
+      frontends over the versioned <code>synapse.continuity.*/v1</code> JSON contracts exposed by
+      the C17 CLI and <code>SYC4</code> peer daemon.
+    </p>
+
+    <div class="diagram-card">
+      <div class="diagram-bar">
+        <span><strong>C4 Level 2 · Container Diagram</strong> — Synapse Continuity Cross-Platform Topology</span>
+        <span>Structurizr DSL: <a href="../data/c4-architecture.dsl"><code>data/c4-architecture.dsl</code></a></span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 960 470" role="img" aria-label="C4 Level 2 Container diagram of Synapse Continuity across Linux, Windows 10/11, and macOS">
+          <defs>
+            <marker id="cc-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="cc-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="cc-arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ok)"/>
+            </marker>
+          </defs>
+
+          <!-- Person -->
+          <g>
+            <rect x="355" y="24" width="250" height="66" rx="10" fill="var(--c4-person-bg)" stroke="var(--c4-person-stroke)" stroke-width="1.6"/>
+            <text x="480" y="47" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">Multi-OS Workstation Operator</text>
+            <text x="480" y="63" text-anchor="middle" fill="var(--accent)" font-size="10.5">[Person · Linux / Windows 10-11 / macOS]</text>
+            <text x="480" y="79" text-anchor="middle" fill="var(--muted)" font-size="10">Explicit SAS pairing &amp; two-step transfer consent</text>
+          </g>
+
+          <!-- System Boundary -->
+          <rect x="18" y="122" width="924" height="328" rx="8" fill="none" stroke="var(--c4-boundary)" stroke-width="1.5" stroke-dasharray="7 5"/>
+          <text x="34" y="436" fill="var(--muted)" font-size="11" font-weight="600">Synapse Continuity  [Software System · MIT First-Party Source]</text>
+
+          <!-- Frontends row -->
+          <g>
+            <rect x="40" y="146" width="268" height="114" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="174" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Linux Qt6 / QML Surface</text>
+            <text x="174" y="187" text-anchor="middle" fill="var(--info)" font-size="10">[C++17 / Qt6 QML · AppImage &amp; Native]</text>
+            <text x="174" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Desktop panel + non-activating</text>
+            <text x="174" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">touch deck · 64 pinned locales ·</text>
+            <text x="174" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">graphical-plugin-manifest/v1</text>
+          </g>
+
+          <g>
+            <rect x="346" y="146" width="268" height="114" rx="6" fill="var(--c4-container-bg)" stroke="var(--c4-container-stroke)" stroke-width="1.6"/>
+            <text x="480" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Windows 10/11 Native GUI</text>
+            <text x="480" y="187" text-anchor="middle" fill="var(--info)" font-size="10">[C17 Win32 · Zero External DLLs]</text>
+            <text x="480" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Per-Monitor-V2 HiDPI · EN / IT live</text>
+            <text x="480" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">toggle · auto-supervises daemon ·</text>
+            <text x="480" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">User Setup .exe &amp; Portable .zip</text>
+          </g>
+
+          <g>
+            <rect x="652" y="146" width="268" height="114" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="786" y="170" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">synapse-continuity CLI</text>
+            <text x="786" y="187" text-anchor="middle" fill="var(--ok)" font-size="10">[Portable C17 Contract Authority]</text>
+            <text x="786" y="209" text-anchor="middle" fill="var(--muted)" font-size="10.5">Locale-neutral JSON schemas</text>
+            <text x="786" y="225" text-anchor="middle" fill="var(--muted)" font-size="10.5">synapse.continuity.*/v1 · usable</text>
+            <text x="786" y="241" text-anchor="middle" fill="var(--muted)" font-size="10.5">headless over SSH, scripts, or GUI</text>
+          </g>
+
+          <!-- Core Daemon & OS Adapters row -->
+          <g>
+            <rect x="40" y="302" width="574" height="112" rx="6" fill="var(--c4-core-bg)" stroke="var(--c4-core-stroke)" stroke-width="1.6"/>
+            <text x="327" y="327" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600">synapse-continuityd  (SYC4 Encrypted Peer Daemon)</text>
+            <text x="327" y="344" text-anchor="middle" fill="var(--ok)" font-size="10.5">[C17 · Built-in RFC Ed25519 / X25519 / HKDF-SHA256 / ChaCha20-Poly1305 · TCP 52419]</text>
+            <text x="327" y="368" text-anchor="middle" fill="var(--muted)" font-size="10.5">0600 identity &amp; trust store · replay-protected SYC4 framing · consented pending spool (SHA-256) ·</text>
+            <text x="327" y="385" text-anchor="middle" fill="var(--muted)" font-size="10.5">TTL-bounded URI handoff allowlist · rate-limited opt-in locator ring · live device/battery status</text>
+          </g>
+
+          <g>
+            <rect x="652" y="302" width="268" height="112" rx="6" fill="var(--c4-ext-bg)" stroke="var(--c4-ext-stroke)" stroke-width="1.5"/>
+            <text x="786" y="327" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="600">Platform &amp; Discovery Adapters</text>
+            <text x="786" y="344" text-anchor="middle" fill="var(--muted)" font-size="10">[Linux / Win32 / macOS Bridges]</text>
+            <text x="786" y="366" text-anchor="middle" fill="var(--muted)" font-size="10.5">Wayland ext-data-control &amp; memfd ·</text>
+            <text x="786" y="382" text-anchor="middle" fill="var(--muted)" font-size="10.5">libei / XDG Portals &amp; Deskflow ·</text>
+            <text x="786" y="398" text-anchor="middle" fill="var(--muted)" font-size="10.5">libsynapse-mdns / Win32 / Bonjour</text>
+          </g>
+
+          <!-- Arrows -->
+          <path d="M 390 90 L 174 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+          <path d="M 480 90 L 480 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+          <path d="M 570 90 L 786 146" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#cc-arr-acc)"/>
+
+          <path d="M 308 203 L 346 203" fill="none" stroke="none"/>
+          <path d="M 308 196 L 652 196" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#cc-arr)"/>
+          <path d="M 614 214 L 652 214" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#cc-arr)"/>
+
+          <path d="M 740 260 L 460 302" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#cc-arr-ok)"/>
+          <text x="588" y="283" text-anchor="middle" class="c4-rel-label" fill="var(--ok)" font-size="10" font-weight="600">SYC4 TCP 52419 + 0600 State</text>
+
+          <path d="M 614 358 L 652 358" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#cc-arr)"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 id="captures" class="sec-title"><span class="sec-num">03</span> Verified Cross-Platform Client Captures (Linux &amp; Windows 10/11)</h2>
+    <p>
+      Every screenshot below is captured directly from the released <code>v0.1.0-alpha.2</code>
+      binaries exchanging encrypted <code>SYC4</code> traffic between a Linux node and a Windows
+      node (click any capture to zoom).
+    </p>
+
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Linux Desktop Panel (Qt6/QML)</strong> · Universal AppImage / Native</span>
+          <span class="tag tag-ok">Verified Capture</span>
+        </div>
+        <img src="../assets/captures/continuity/linux-panel-en.png" alt="Synapse Continuity Linux Qt6 QML desktop panel showing paired Windows workstation, consented pending file transfer with file-type icon, and 6 continuity sections" loading="lazy">
+        <figcaption>Linux Qt6/QML desktop surface (<code>--surface panel --locale en_US</code>) showing paired Windows 11 workstation, consented pending file queue, and 6 task sections.</figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Windows 10/11 Native Client (Win32)</strong> · Zero External DLLs</span>
+          <span class="tag tag-ok">Verified Capture</span>
+        </div>
+        <img src="../assets/captures/continuity/windows-gui-en.png" alt="Synapse Continuity native Windows 10/11 Win32 client in dark theme showing paired Synapse Linux Z13 node and pending SHA-256 verified file transfer" loading="lazy">
+        <figcaption>Zero-DLL native Win32 client (<code>synapse-continuity-gui.exe</code>, Per-Monitor-V2 HiDPI) paired over encrypted <code>SYC4</code> TCP <code>52419</code> with Synapse Linux.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="capture-frame">
+      <div class="capture-bar">
+        <span><strong>Auxiliary Touch Display Deck</strong> · Non-Activating Companion Surface</span>
+        <span class="tag tag-ok">Verified Capture</span>
+      </div>
+      <img src="../assets/captures/continuity/linux-touch-deck.png" alt="Synapse Continuity non-activating auxiliary touch screen deck hosting device status and continuity controls without stealing keyboard focus" loading="lazy">
+      <figcaption>Dedicated auxiliary touch surface (<code>--surface touch</code>) keeping companion device controls and incoming transfers accessible on a secondary touch screen without stealing focus from fullscreen tasks.</figcaption>
+    </figure>
+
+    <h2 id="next-steps" class="sec-title"><span class="sec-num">04</span> Quick Navigation</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><span>Step 1</span><span class="tag tag-ok">Binaries &amp; Hashes</span></div>
+        <h3 style="margin-top:0;"><a href="downloads.html">Downloads &amp; Verification →</a></h3>
+        <p class="muted">Download Windows Setup/Portable or Linux AppImage/Tarball/Pacman packages and verify <code>SHA-256</code> &amp; <code>Ed25519</code> signatures.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Step 2</span><span class="tag tag-ok">2-Minute Setup</span></div>
+        <h3 style="margin-top:0;"><a href="manual.html">Operator Manual &amp; Firewall →</a></h3>
+        <p class="muted">Pair Linux ↔ Windows in 2 minutes, configure minimal LAN firewall rules (TCP <code>52419</code>), and automate transfers via JSON CLI.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Step 3</span><span class="tag tag-info">Threat Model</span></div>
+        <h3 style="margin-top:0;"><a href="security.html">SYC4 Security Architecture →</a></h3>
+        <p class="muted">Inspect the <code>SYC4</code> wire handshake, symmetric SAS verification, sealed <code>memfd</code> clipboard, and 2s input neutralization bounds.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Synapse Continuity · Cross-Platform Encrypted Workstation Suite · MIT First-Party Source</span>
+      <span><a href="downloads.html">Downloads</a> · <a href="security.html">SYC4 Security</a> · <a href="manual.html">Manual</a> · <a href="it/index.html">Italiano</a> · <a href="../index.html">Synapse Linux Portal</a></span>
+    </div>
+  </footer>
+</body>
+</html>

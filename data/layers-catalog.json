@@ -1,0 +1,414 @@
+{
+  "schema": "synapse.website.layers-catalog/v1",
+  "updated": "2026-12-30",
+  "layerCount": 17,
+  "compositionCount": 11,
+  "selectionManifest": "installation-selection.toml",
+  "z13DesktopProfileLayerCount": 12,
+  "graphicalPluginV1CompliantCount": 9,
+  "layers": [
+    {
+      "id": "base",
+      "type": "base",
+      "version": "0.1.0-alpha.2",
+      "requires": [],
+      "provides": [
+        "bootable-system",
+        "cli",
+        "network-manager",
+        "oobe-runtime",
+        "btrfs-factory-baseline"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "config.development",
+      "type": "configuration",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "remote-development-access",
+        "ssh:key-only",
+        "sudo:development",
+        "network-provisioning",
+        "first-owner-oobe"
+      ],
+      "conflicts": [
+        "config.production"
+      ]
+    },
+    {
+      "id": "config.portable-boot-test",
+      "type": "configuration",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "boot:portable-external-to-internal-test"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "config.sched-ext",
+      "type": "config",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "scheduler:sched_ext",
+        "scheduler:presets-v1"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "experience.dev.bosgame-m5",
+      "type": "experience",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "hardware.bosgame.m5"
+      ],
+      "provides": [
+        "experience:bosgame-m5-dev"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "experience.dev.flow-z13-kjp",
+      "type": "experience",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "hardware.asus.flow-z13-kjp"
+      ],
+      "provides": [
+        "experience:flow-z13-kjp-dev"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "experience.development",
+      "type": "experience",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "experience:development-provisional"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "experience.rocm10.strix-halo",
+      "type": "experience",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "hardware.amd.strix-halo"
+      ],
+      "provides": [
+        "rocm:10.0-gfx1151",
+        "hipblaslt:10.0-gfx1151"
+      ],
+      "conflicts": [
+        "hardware.apple-intel.macbook9-1"
+      ]
+    },
+    {
+      "id": "gui.hyprland",
+      "type": "gui",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "gui",
+        "wayland-session",
+        "desktop:hyprland",
+        "graphical-login:greetd",
+        "audio-session:pipewire"
+      ],
+      "conflicts": [
+        "gui.labwc"
+      ]
+    },
+    {
+      "id": "hardware.amd.strix-halo",
+      "type": "hardware",
+      "version": "0.1.0-alpha.2",
+      "requires": [],
+      "provides": [
+        "cpu-microcode:amd",
+        "gpu:strix-halo"
+      ],
+      "conflicts": [
+        "hardware.apple-intel.macbook9-1"
+      ]
+    },
+    {
+      "id": "hardware.apple-intel.macbook9-1",
+      "type": "hardware",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "cpu-microcode:intel",
+        "firmware:wifi-broadcom",
+        "input:applespi",
+        "audio:cs4208-internal",
+        "console-native:2304x1440"
+      ],
+      "conflicts": [
+        "hardware.generic",
+        "hardware.apple-t2"
+      ]
+    },
+    {
+      "id": "hardware.asus.flow-z13-kjp",
+      "type": "hardware",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "hardware.amd.strix-halo"
+      ],
+      "provides": [
+        "power:gz302eac-usb4-runtime-pm"
+      ],
+      "conflicts": [
+        "hardware.bosgame.m5"
+      ]
+    },
+    {
+      "id": "hardware.bosgame.m5",
+      "type": "hardware",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "hardware.amd.strix-halo"
+      ],
+      "provides": [
+        "fan:axb35"
+      ],
+      "conflicts": [
+        "hardware.asus.flow-z13-kjp"
+      ]
+    },
+    {
+      "id": "kernel.arch.baseline",
+      "type": "kernel",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "kernel",
+        "kernel:arch-baseline",
+        "kernel:sched_ext"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "kernel.cachyos.bore",
+      "type": "kernel",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "kernel",
+        "kernel:cachyos-bore",
+        "kernel:sched_ext"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "kernel.cachyos.lts",
+      "type": "kernel",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "kernel",
+        "kernel:cachyos-lts",
+        "kernel:sched_ext"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "localization.it-IT",
+      "type": "localization",
+      "version": "0.1.0-alpha.2",
+      "requires": [
+        "base"
+      ],
+      "provides": [
+        "locale:it_IT.UTF-8",
+        "keyboard-layout:it"
+      ],
+      "conflicts": []
+    }
+  ],
+  "compositions": [
+    {
+      "id": "alpha-macbook9-1",
+      "file": "alpha-macbook9-1.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "alpha",
+      "layerCount": 5,
+      "layers": [
+        "base",
+        "gui.hyprland",
+        "hardware.apple-intel.macbook9-1",
+        "config.development",
+        "localization.it-IT"
+      ]
+    },
+    {
+      "id": "dev-bosgame-m5",
+      "file": "dev-bosgame-m5.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 3,
+      "layers": [
+        "hardware.amd.strix-halo",
+        "hardware.bosgame.m5",
+        "experience.dev.bosgame-m5"
+      ]
+    },
+    {
+      "id": "dev-flow-z13-kjp",
+      "file": "dev-flow-z13-kjp.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 3,
+      "layers": [
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp",
+        "experience.dev.flow-z13-kjp"
+      ]
+    },
+    {
+      "id": "hardware-bosgame-m5",
+      "file": "hardware-bosgame-m5.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 2,
+      "layers": [
+        "hardware.amd.strix-halo",
+        "hardware.bosgame.m5"
+      ]
+    },
+    {
+      "id": "hardware-flow-z13-kjp",
+      "file": "hardware-flow-z13-kjp.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 2,
+      "layers": [
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp"
+      ]
+    },
+    {
+      "id": "workstation-bosgame-m5-cachyos",
+      "file": "workstation-bosgame-m5-cachyos.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 6,
+      "layers": [
+        "base",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.bosgame.m5",
+        "config.sched-ext",
+        "experience.dev.bosgame-m5"
+      ]
+    },
+    {
+      "id": "workstation-bosgame-m5-rocm10",
+      "file": "workstation-bosgame-m5-rocm10.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 7,
+      "layers": [
+        "base",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.bosgame.m5",
+        "config.sched-ext",
+        "experience.dev.bosgame-m5",
+        "experience.rocm10.strix-halo"
+      ]
+    },
+    {
+      "id": "workstation-flow-z13-kjp-cachyos",
+      "file": "workstation-flow-z13-kjp-cachyos.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 6,
+      "layers": [
+        "base",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp",
+        "config.sched-ext",
+        "experience.dev.flow-z13-kjp"
+      ]
+    },
+    {
+      "id": "workstation-flow-z13-kjp-desktop-rocm10",
+      "file": "workstation-flow-z13-kjp-desktop-rocm10.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 12,
+      "layers": [
+        "base",
+        "gui.hyprland",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp",
+        "config.sched-ext",
+        "config.development",
+        "config.portable-boot-test",
+        "localization.it-IT",
+        "experience.dev.flow-z13-kjp",
+        "experience.development",
+        "experience.rocm10.strix-halo"
+      ]
+    },
+    {
+      "id": "workstation-flow-z13-kjp-development",
+      "file": "workstation-flow-z13-kjp-development.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 7,
+      "layers": [
+        "base",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp",
+        "config.sched-ext",
+        "experience.dev.flow-z13-kjp",
+        "experience.development"
+      ]
+    },
+    {
+      "id": "workstation-flow-z13-kjp-rocm10",
+      "file": "workstation-flow-z13-kjp-rocm10.toml",
+      "version": "0.1.0-alpha.2",
+      "channel": "development",
+      "layerCount": 8,
+      "layers": [
+        "base",
+        "kernel.cachyos.bore",
+        "hardware.amd.strix-halo",
+        "hardware.asus.flow-z13-kjp",
+        "config.sched-ext",
+        "experience.dev.flow-z13-kjp",
+        "experience.development",
+        "experience.rocm10.strix-halo"
+      ]
+    }
+  ]
+}

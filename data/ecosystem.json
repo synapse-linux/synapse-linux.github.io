@@ -1,14 +1,14 @@
 {
   "schema": "synapse.website.ecosystem/v1",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "components": [
     {
       "name": "synapse-os",
       "group": "OS & Immutability",
       "stack": "C17 / Python 3 / ArchISO / QML",
       "license": "MIT (mixed default)",
-      "contract": "synapse.layers.oci-export/v1 + synapse.scheduler.scx/v1",
-      "role": "14 semantic layers, bidirectional Synapse <-> Docker/OCI engine (B0/B1), kernel & sched_ext controller (K0/K1), Keyring Candidate A4 (A9), A5 plugin validator, and unified Makefile."
+      "contract": "synapse.layers.oci-export/v1 + synapse.btrfs.lifecycle/v1 + synapse.scheduler.scx/v1",
+      "role": "17 Git-tracked semantic layers (12 compositions), bidirectional Synapse <-> Docker/OCI engine (B0/B1), Limine 2 GiB ESP + Btrfs lifecycle/backup tool, kernel & sched_ext controller (K0/K1), Keyring Candidate A4 (A9), and 9/9 A5 plugin validation."
     },
     {
       "name": "synapse-isolation (env / sandbox / vm)",
@@ -21,10 +21,10 @@
     {
       "name": "synapse-installer",
       "group": "OS & Immutability",
-      "stack": "C17 / OpenSSL / json-c",
+      "stack": "C17 / OpenSSL / json-c / Qt6 QML",
       "license": "MIT",
-      "contract": "synapse.install.release/v2",
-      "role": "Offline Ed25519 + OCI Image Layout v1.0.0 verifier, DMI/disk planner, and bootc/composefs deployer (B2)."
+      "contract": "synapse.install.release/v1+v2 + A5",
+      "role": "Pre-destructive Ed25519 + OCI Image Layout + streaming payload SHA-256 verifier, BLKGETDISKSEQ anti-TOCTOU planner, A5 Qt6 GUI, and bootc/composefs or Btrfs/@factory deployer (B2)."
     },
     {
       "name": "libsynapse-core",
@@ -125,10 +125,10 @@
     {
       "name": "synapse-continuity",
       "group": "System Applications",
-      "stack": "C17 + Qt6 QML (x86_64 & aarch64)",
+      "stack": "C17 + Qt6 QML + Win32 (Linux, Windows 10/11, macOS)",
       "license": "MIT",
-      "contract": "mDNS + Wayland / EIS + Touch Host",
-      "role": "Cross-device clipboard, short I/O file transfer, media control, input sharing, and standalone non-activating Qt6 secondary touch display host (synapse-continuity-touch)."
+      "contract": "SYC4 (Ed25519 / ChaCha20-Poly1305) + synapse.continuity.*/v1 + A5",
+      "role": "Cross-platform encrypted clipboard, SHA-256 consented file transfer, keyboard/pointer sharing (libei + Deskflow), URL handoff, media control, locator ring, and non-activating touch deck with ready Windows 10/11 & Linux packages (/continuity/)."
     },
     {
       "name": "synapse-knowledge + doc + editor + chart",
@@ -149,10 +149,10 @@
     {
       "name": "synapse-ai-manager (B7)",
       "group": "Local AI Stack",
-      "stack": "C17 + json-c + YAML adapters",
+      "stack": "C17 + libsynapse-core + json-c + YAML adapters",
       "license": "MIT",
       "contract": "synapse.ai.manager/v1",
-      "role": "Deterministic local AI engine manager with 6 pinned YAML adapters (llama.cpp, vLLM, ComfyUI, ds4, gufo, synapse-lie), exclusive GPU/VRAM admission, conformance kit, and loopback-only bind guard."
+      "role": "Deterministic local AI engine manager with 6 pinned YAML adapters, exclusive GPU/VRAM admission, concurrency slot reservations, lease ownership & TTL reaping, and bounded loopback HTTP probe."
     },
     {
       "name": "synapse-download-manager (sdm · B8)",
