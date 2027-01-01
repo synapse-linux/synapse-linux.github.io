@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Synchronize /continuity/ (EN + IT) HTML pages from verified JSON contracts:
   - data/continuity-releases.json     (synapse.continuity.releases/v1)
-  - data/continuity-capabilities.json (synapse.continuity.capabilities/v1)
+  - data/continuity-capabilities.json (synapse.continuity.capability-matrix/v2)
 """
 
 from __future__ import annotations
@@ -30,39 +30,43 @@ def replace_block(content: str, marker: str, body: str) -> str:
     return pattern.sub(lambda _m: replacement, content, count=1)
 
 
-def platform_badge(state: str, lang: str) -> str:
+def category_badge(category: str, lang: str) -> str:
     labels_en = {
-        "ready": ("tag-ok", "✓ Ready"),
-        "core-ready": ("tag-info", "● Core Ready"),
-        "adapter-ready": ("tag-info", "● Adapter Ready"),
-        "partial": ("tag-amber", "◐ Partial"),
-        "in-development": ("tag-amber", "◐ In Dev"),
-        "planned": ("", "○ Planned"),
-        "n/a": ("", "— Desktop Only"),
+        "available": ("tag-ok", "✓ AVAILABLE"),
+        "partial": ("tag-amber", "◐ PARTIAL"),
+        "experimental": ("tag-info", "◈ EXPERIMENTAL"),
+        "in-development": ("tag-amber", "◌ IN DEV"),
+        "planned": ("", "○ PLANNED"),
+        "unavailable": ("", "— DEFERRED"),
     }
     labels_it = {
-        "ready": ("tag-ok", "✓ Pronta"),
-        "core-ready": ("tag-info", "● Core Pronto"),
-        "adapter-ready": ("tag-info", "● Adapter Pronto"),
-        "partial": ("tag-amber", "◐ Parziale"),
-        "in-development": ("tag-amber", "◐ In Sviluppo"),
-        "planned": ("", "○ Pianificata"),
-        "n/a": ("", "— Solo Desktop"),
+        "available": ("tag-ok", "✓ DISPONIBILE"),
+        "partial": ("tag-amber", "◐ PARZIALE"),
+        "experimental": ("tag-info", "◈ SPERIMENTALE"),
+        "in-development": ("tag-amber", "◌ IN SVILUPPO"),
+        "planned": ("", "○ PIANIFICATA"),
+        "unavailable": ("", "— DIFFERITA"),
     }
-    cls, txt = (labels_it if lang == "it" else labels_en).get(state, ("", state))
+    cls, txt = (labels_it if lang == "it" else labels_en).get(category, ("", category))
     extra = f" {cls}" if cls else ""
-    return f'<span class="tag{extra}">{esc(txt)}</span>'
+    dot = '<span class="tag-dot" aria-hidden="true"></span>' if cls in ("tag-ok", "tag-amber") else ""
+    return f'<span class="tag{extra}">{dot}{esc(txt)}</span>'
 
 
-def status_badge(status: str, lang: str) -> str:
-    if status == "ready":
-        lbl = "✓ PRONTA ORA" if lang == "it" else "✓ READY NOW"
-        return f'<span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>{lbl}</span>'
-    if status == "in-development":
-        lbl = "◐ DA SVILUPPARE · DESKTOP" if lang == "it" else "◐ IN ROADMAP · DESKTOP"
-        return f'<span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>{lbl}</span>'
-    lbl = "○ PIANIFICATA · MOBILE" if lang == "it" else "○ PLANNED · MOBILE"
-    return f'<span class="tag">{lbl}</span>'
+def state_chip(state: str, kind: str, lang: str) -> str:
+    if state in ("TODO", "DEFERRED", "none"):
+        cls = ""
+    elif state in ("AUTOMATED TESTS PASSED", "PHYSICALLY VERIFIED", "RELEASE QUALIFIED"):
+        cls = "tag-ok"
+    elif state in ("IMPLEMENTED", "BUILD VERIFIED", "PHYSICAL TEST PENDING"):
+        cls = "tag-amber"
+    else:
+        cls = "tag-info"
+    prefix_en = {"impl": "Impl: ", "qual": "Test: ", "phys": "HW: "}
+    prefix_it = {"impl": "Impl: ", "qual": "Test: ", "phys": "HW: "}
+    prefix = (prefix_it if lang == "it" else prefix_en).get(kind, "")
+    extra = f" {cls}" if cls else ""
+    return f'<span class="tag{extra}">{esc(prefix + state)}</span>'
 
 
 def render_hero_downloads(rel: dict, lang: str) -> str:
@@ -92,54 +96,155 @@ def render_hero_downloads(rel: dict, lang: str) -> str:
 def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
     s = caps_doc["summary"]
     total = int(s["total"])
-    ready = int(s["ready"])
-    dev = int(s["inDevelopmentDesktop"])
-    planned = int(s["plannedMobile"])
-    pct_ready = round((ready / total) * 100, 1)
-    pct_dev = round((dev / total) * 100, 1)
-    pct_plan = round(100.0 - pct_ready - pct_dev, 1)
+    avail = int(s["available"])
+    partial = int(s["partial"])
+    exp = int(s["experimental"])
+    dev = int(s["inDevelopment"])
+    planned = int(s["planned"])
+    unavail = int(s["unavailable"])
+
+    pct = lambda n: round((n / total) * 100, 1)
+    pct_avail = pct(avail)
+    pct_partial = pct(partial)
+    pct_exp = pct(exp)
+    pct_dev = pct(dev)
+    pct_plan = pct(planned)
+    pct_unavail = round(max(0.0, 100.0 - pct_avail - pct_partial - pct_exp - pct_dev - pct_plan), 1)
+
+    short_labels = {
+        "linux-synapse": "Synapse Linux",
+        "linux-other": "Other Linux" if lang == "en" else "Altre Linux",
+        "windows": "Win 10/11",
+        "macos": "macOS 13+",
+        "android": "Android",
+        "ios-ipados": "iOS/iPadOS",
+    }
 
     if lang == "it":
-        prog_title = f"Avanzamento Suite Completa Multi-Dispositivo: <strong>{ready} / {total} Capacità Pronte</strong> ({dev} in sviluppo Desktop · {planned} pianificate Companion Mobile)"
-        btn_all = f"Tutte ({total})"
-        btn_ready = f"Già Pronte ({ready})"
-        btn_dev = f"Da Fare · Desktop ({dev})"
-        btn_plan = f"Pianificate · Mobile ({planned})"
+        prog_title = (
+            f"Matrice Completa Multi-Dispositivo: <strong>{avail} / {total} Disponibili</strong> · "
+            f"{partial} parziali · {exp} sperimentale · {dev} in sviluppo · {planned} pianificate · {unavail} differite"
+        )
+        src_lbl = "Dispositivo Sorgente (A)"
+        dst_lbl = "Dispositivo Destinazione (B)"
+        all_os_lbl = "Tutti i sistemi"
+        swap_lbl = "⇄ Scambia"
+        pair_init = f"Selezione attiva: {all_os_lbl} → {all_os_lbl} · {total} / {total} capacità compatibili con il filtro."
+        pair_tpl = "Coppia selezionata: {src} → {dst} · {shown} capacità visualizzate ({avail} disponibili, {partial} parziali, {planned} pianificate)."
+        btn_labels = [
+            ("all", f"Tutte ({total})"),
+            ("available", f"Disponibili ({avail})"),
+            ("partial", f"Parziali ({partial})"),
+            ("experimental", f"Sperimentale ({exp})"),
+            ("in-development", f"In Sviluppo ({dev})"),
+            ("planned", f"Pianificate ({planned})"),
+            ("unavailable", f"Non Disponibili ({unavail})"),
+        ]
         cnt_tpl = "Visualizzate {shown} / {total} capacità"
         cnt_init = f"Visualizzate {total} / {total} capacità"
-        th_cap = "Capacità &amp; Contratto JSON"
-        th_state = "Stato Suite"
+        th_cap = "Capacità, Contratto &amp; Requisiti"
+        th_state = "Stato &amp; Verifica"
+        th_plat = "Piattaforme &amp; Direzione"
+        th_ev = "Versione &amp; Evidenze"
+        lbl_req = "Requisiti"
+        lbl_lim = "Limiti"
+        lbl_guide = "Guida"
+        lbl_ev = "Evidenza"
     else:
-        prog_title = f"Complete Cross-Device Suite Progress: <strong>{ready} / {total} Capabilities Ready Today</strong> ({dev} Desktop in Development · {planned} Mobile Companion Planned)"
-        btn_all = f"All ({total})"
-        btn_ready = f"Ready Today ({ready})"
-        btn_dev = f"In Development · Desktop ({dev})"
-        btn_plan = f"Planned · Mobile ({planned})"
+        prog_title = (
+            f"Complete Cross-Device Matrix: <strong>{avail} / {total} Available</strong> · "
+            f"{partial} partial · {exp} experimental · {dev} in dev · {planned} planned · {unavail} deferred"
+        )
+        src_lbl = "Source Device (A)"
+        dst_lbl = "Target Device (B)"
+        all_os_lbl = "All platforms"
+        swap_lbl = "⇄ Swap"
+        pair_init = f"Active selection: {all_os_lbl} → {all_os_lbl} · {total} / {total} capabilities match current filter."
+        pair_tpl = "Selected pair: {src} → {dst} · {shown} capabilities shown ({avail} available, {partial} partial, {planned} planned)."
+        btn_labels = [
+            ("all", f"All ({total})"),
+            ("available", f"Available ({avail})"),
+            ("partial", f"Partial ({partial})"),
+            ("experimental", f"Experimental ({exp})"),
+            ("in-development", f"In Development ({dev})"),
+            ("planned", f"Planned ({planned})"),
+            ("unavailable", f"Unavailable ({unavail})"),
+        ]
         cnt_tpl = "Showing {shown} / {total} capabilities"
         cnt_init = f"Showing {total} / {total} capabilities"
-        th_cap = "Capability &amp; Versioned Contract"
-        th_state = "Suite Status"
+        th_cap = "Capability, Contract &amp; Requirements"
+        th_state = "Status &amp; Qualification"
+        th_plat = "Platforms &amp; Direction"
+        th_ev = "Version &amp; Evidence"
+        lbl_req = "Requirements"
+        lbl_lim = "Limitations"
+        lbl_guide = "Guide"
+        lbl_ev = "Evidence"
+
+    opts = [f'<option value="all">{esc(all_os_lbl)}</option>']
+    for pl in caps_doc["platforms"]:
+        pl_lbl = pl["labelIt"] if lang == "it" else pl["labelEn"]
+        opts.append(f'<option value="{esc(pl["id"])}">{esc(pl_lbl)}</option>')
+    opts_html = "\n            ".join(opts)
+
+    pills_html = "\n        ".join(
+        f'<button class="ui-btn" type="button" data-cap-filter="{esc(k)}" aria-pressed="{"true" if k == "all" else "false"}">{esc(lbl)}</button>'
+        for k, lbl in btn_labels
+    )
 
     rows: list[str] = []
     for c in caps_doc["capabilities"]:
-        cid = int(c["id"])
-        st = c["status"]
+        cid = c["id"]
+        cat = c["category"]
         title = c["titleIt"] if lang == "it" else c["titleEn"]
-        desc = c["summaryIt"] if lang == "it" else c["summaryEn"]
-        plats = c["platforms"]
+        desc = c["userDescriptionIt"] if lang == "it" else c["userDescriptionEn"]
+        req = c["requirementsIt"] if lang == "it" else c["requirementsEn"]
+        lim = c["limitationsIt"] if lang == "it" else c["limitationsEn"]
+        srcs = c.get("sourcePlatforms", [])
+        dsts = c.get("targetPlatforms", [])
+        src_attr = ",".join(srcs)
+        dst_attr = ",".join(dsts)
+        src_pills = " ".join(f'<span class="tag">{esc(short_labels.get(p, p))}</span>' for p in srcs) or '<span class="muted">—</span>'
+        dst_pills = " ".join(f'<span class="tag">{esc(short_labels.get(p, p))}</span>' for p in dsts) or '<span class="muted">—</span>'
+        contract_html = f'<code>{esc(c["contract"])}</code>' if c.get("contract") and c["contract"] != "none" else '<span class="muted">none</span>'
+        dir_txt = esc(c.get("directions", "none"))
+        ver_txt = esc(c.get("verifiedVersion", "none"))
+        date_txt = esc(c.get("lastVerified", ""))
+
         rows.append(
-            f"""            <tr class="cap-check-row" data-cap-status="{esc(st)}" id="cap-{cid:02d}">
-              <td><code>#{cid:02d}</code></td>
+            f"""            <tr class="cap-check-row" data-cap-status="{esc(cat)}" data-cap-sources="{esc(src_attr)}" data-cap-targets="{esc(dst_attr)}" id="cap-{esc(cid)}">
+              <td><code>{esc(cid)}</code></td>
               <td>
                 <strong>{esc(title)}</strong><br>
-                <code>{esc(c['contract'])}</code>
+                {contract_html}
                 <div class="muted" style="margin-top:4px;font-size:12px;">{esc(desc)}</div>
+                <div class="cap-meta-list">
+                  <span><strong>{lbl_req}:</strong> {esc(req)}</span>
+                  <span><strong>{lbl_lim}:</strong> {esc(lim)}</span>
+                </div>
               </td>
-              <td>{status_badge(st, lang)}</td>
-              <td>{platform_badge(plats['linux'], lang)}</td>
-              <td>{platform_badge(plats['windows'], lang)}</td>
-              <td>{platform_badge(plats['macos'], lang)}</td>
-              <td>{platform_badge(plats['mobile'], lang)}</td>
+              <td>
+                <div class="cap-badge-stack">
+                  {category_badge(cat, lang)}
+                  {state_chip(c.get("implementationState", "TODO"), "impl", lang)}
+                  {state_chip(c.get("qualificationState", "TODO"), "qual", lang)}
+                  {state_chip(c.get("physicalState", "TODO"), "phys", lang)}
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><strong>A:</strong> {src_pills}</span>
+                  <span><strong>B:</strong> {dst_pills}</span>
+                  <span class="muted"><code>{dir_txt}</code></span>
+                </div>
+              </td>
+              <td>
+                <div class="cap-meta-list">
+                  <span><code>{ver_txt}</code></span>
+                  <span class="muted">{date_txt}</span>
+                  <span class="cap-links"><a href="{esc(c['guideHref'])}">{lbl_guide}</a> · <a href="{esc(c['evidenceHref'])}">{lbl_ev} ↗</a></span>
+                </div>
+              </td>
             </tr>"""
         )
 
@@ -147,36 +252,51 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
     return f"""    <div class="cap-progress-wrap">
       <div class="cap-progress-head">
         <span>{prog_title}</span>
-        <span><code>schema: {esc(caps_doc['schema'])}</code></span>
+        <span><code>schema: {esc(caps_doc['schema'])}</code> · <code>{esc(caps_doc['updated'])}</code></span>
       </div>
-      <div class="cap-progress-bar" role="img" aria-label="{ready} ready, {dev} in development, {planned} planned out of {total}">
-        <span class="cap-seg-ready" style="width:{pct_ready}%"></span>
+      <div class="cap-progress-bar" role="img" aria-label="{avail} available, {partial} partial, {exp} experimental, {dev} in development, {planned} planned, {unavail} deferred out of {total}">
+        <span class="cap-seg-ready" style="width:{pct_avail}%"></span>
+        <span class="cap-seg-partial" style="width:{pct_partial}%"></span>
+        <span class="cap-seg-experimental" style="width:{pct_exp}%"></span>
         <span class="cap-seg-dev" style="width:{pct_dev}%"></span>
         <span class="cap-seg-planned" style="width:{pct_plan}%"></span>
+        <span class="cap-seg-unavailable" style="width:{pct_unavail}%"></span>
       </div>
     </div>
 
+    <div id="device-selector" class="cap-device-selector" role="region" aria-label="Two-device compatibility selector">
+      <div class="cap-select-group">
+        <label for="cap-source-os">{esc(src_lbl)}</label>
+        <select id="cap-source-os">
+            {opts_html}
+        </select>
+      </div>
+      <button id="cap-swap-os" class="ui-btn" type="button">{esc(swap_lbl)}</button>
+      <div class="cap-select-group">
+        <label for="cap-target-os">{esc(dst_lbl)}</label>
+        <select id="cap-target-os">
+            {opts_html}
+        </select>
+      </div>
+    </div>
+    <div id="cap-pair-summary" class="cap-pair-summary" role="status" aria-live="polite" data-summary-template="{esc(pair_tpl)}" data-all-label="{esc(all_os_lbl)}">{esc(pair_init)}</div>
+
     <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
       <div class="cap-filter-pills">
-        <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">{btn_all}</button>
-        <button class="ui-btn" type="button" data-cap-filter="ready" aria-pressed="false">{btn_ready}</button>
-        <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">{btn_dev}</button>
-        <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">{btn_plan}</button>
+        {pills_html}
       </div>
-      <span id="cap-visible-count" class="muted" style="font-size:12px;" data-count-template="{cnt_tpl}">{cnt_init}</span>
+      <span id="cap-visible-count" class="muted" style="font-size:12px;" data-count-template="{esc(cnt_tpl)}">{esc(cnt_init)}</span>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>#</th>
+            <th>ID</th>
             <th>{th_cap}</th>
             <th>{th_state}</th>
-            <th>Linux</th>
-            <th>Windows 10/11</th>
-            <th>macOS 13+</th>
-            <th>Mobile</th>
+            <th>{th_plat}</th>
+            <th>{th_ev}</th>
           </tr>
         </thead>
         <tbody>

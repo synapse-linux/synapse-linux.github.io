@@ -112,9 +112,9 @@
     "layers.html": "ADR B0 (OCI + bootc + composefs) and Layer <-> Docker conversion",
     "install-manual.html": "Step-by-step installation, OOBE screenshots, pre-release tests",
     "ecosystem.html": "Searchable catalog of first-party components and contracts",
-    "hardware.html": "MacBook9,1, Strix Halo (Bosgame M5, Flow Z13-KJP), DGX Spark",
+    "hardware.html": "MacBook9,1, Strix Halo (Bosgame M5, Flow Z13-KJP), DGX Spark & ARM (AArch64) roadmap",
     "template-spec.html": "Shared synapse-retro-ui/v1 contract for sub-sites",
-    "continuity/index.html": "Synapse Continuity: Windows & Linux downloads and 15-capability checklist",
+    "continuity/index.html": "Synapse Continuity: 24-capability interactive matrix, two-device selector & downloads",
     "continuity/downloads.html": "Verified Windows 10/11 & Linux packages with SHA-256 checksums",
     "continuity/security.html": "SYC4 Ed25519 + X25519 + ChaCha20-Poly1305 trust & consent model",
     "continuity/manual.html": "2-minute pairing walkthrough, LAN firewall rules, and JSON CLI"
@@ -493,23 +493,46 @@
     if (groupSelect) groupSelect.addEventListener("change", render);
   }
 
-  /* 7. Progressive 15-Capability Checklist filter on /continuity/ homepage */
+  /* 7. Progressive 24-Capability Checklist filter + Two-Device Selector on /continuity/ */
   const capButtons = document.querySelectorAll("[data-cap-filter]");
   const capRows = document.querySelectorAll(".cap-check-row[data-cap-status]");
   if (capButtons.length && capRows.length) {
     const capCountEl = document.getElementById("cap-visible-count");
+    const srcSelect = document.getElementById("cap-source-os");
+    const dstSelect = document.getElementById("cap-target-os");
+    const swapBtn = document.getElementById("cap-swap-os");
+    const pairSummaryEl = document.getElementById("cap-pair-summary");
     let activeFilter = "all";
+
+    function listAttr(row, attr) {
+      const val = (row.getAttribute(attr) || "").trim();
+      return val ? val.split(",") : [];
+    }
 
     function applyCapFilter(nextFilter) {
       activeFilter = nextFilter;
       capButtons.forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.capFilter === activeFilter));
       });
+      const srcVal = srcSelect ? srcSelect.value : "all";
+      const dstVal = dstSelect ? dstSelect.value : "all";
       let shown = 0;
+      let avail = 0;
+      let partial = 0;
+      let planned = 0;
       capRows.forEach((row) => {
-        const match = activeFilter === "all" || row.dataset.capStatus === activeFilter;
+        const st = row.dataset.capStatus || "";
+        const matchStatus = activeFilter === "all" || st === activeFilter;
+        const matchSrc = srcVal === "all" || listAttr(row, "data-cap-sources").includes(srcVal);
+        const matchDst = dstVal === "all" || listAttr(row, "data-cap-targets").includes(dstVal);
+        const match = matchStatus && matchSrc && matchDst;
         row.hidden = !match;
-        if (match) shown += 1;
+        if (match) {
+          shown += 1;
+          if (st === "available") avail += 1;
+          else if (st === "partial") partial += 1;
+          else if (st === "planned") planned += 1;
+        }
       });
       if (capCountEl) {
         const tpl = capCountEl.dataset.countTemplate || "Showing {shown} / {total}";
@@ -517,10 +540,34 @@
           .replace("{shown}", String(shown))
           .replace("{total}", String(capRows.length));
       }
+      if (pairSummaryEl) {
+        const allLbl = pairSummaryEl.dataset.allLabel || "All platforms";
+        const srcText = srcSelect && srcVal !== "all" ? srcSelect.options[srcSelect.selectedIndex].text : allLbl;
+        const dstText = dstSelect && dstVal !== "all" ? dstSelect.options[dstSelect.selectedIndex].text : allLbl;
+        const tpl = pairSummaryEl.dataset.summaryTemplate || "{src} -> {dst}: {shown}";
+        pairSummaryEl.textContent = tpl
+          .replace("{src}", srcText)
+          .replace("{dst}", dstText)
+          .replace("{shown}", String(shown))
+          .replace("{avail}", String(avail))
+          .replace("{partial}", String(partial))
+          .replace("{planned}", String(planned));
+      }
     }
 
     capButtons.forEach((btn) => {
       btn.addEventListener("click", () => applyCapFilter(btn.dataset.capFilter || "all"));
     });
+    if (srcSelect) srcSelect.addEventListener("change", () => applyCapFilter(activeFilter));
+    if (dstSelect) dstSelect.addEventListener("change", () => applyCapFilter(activeFilter));
+    if (swapBtn && srcSelect && dstSelect) {
+      swapBtn.addEventListener("click", () => {
+        const tmp = srcSelect.value;
+        srcSelect.value = dstSelect.value;
+        dstSelect.value = tmp;
+        applyCapFilter(activeFilter);
+      });
+    }
+    applyCapFilter("all");
   }
 })();

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f12">
-  <meta name="description" content="Synapse Linux hardware profiles: Apple MacBook9,1, AMD Strix Halo Bosgame M5 and ASUS ROG Flow Z13-KJP, NVIDIA DGX Spark, and diagnostic BIOS targets.">
+  <meta name="description" content="Synapse Linux hardware profiles and ARM (AArch64) roadmap: Apple MacBook9,1, AMD Strix Halo Bosgame M5 and ASUS ROG Flow Z13-KJP, NVIDIA DGX Spark, diagnostic BIOS targets, and independent upstream Arch Linux + CachyOS PKGBUILD strategy.">
   <title>Hardware — Synapse Linux</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/synapse-retro.css">
@@ -48,6 +48,7 @@
       <div class="hero-meta">
         <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>DMI-Gated Profiles</span>
         <span>ISA: <code>x86-64-baseline</code> + <code>aarch64</code></span>
+        <a href="#arm-roadmap">ARM (AArch64) Roadmap ↓</a>
       </div>
       <h1>Hardware Target Matrix</h1>
       <p class="muted">
@@ -57,6 +58,7 @@
       </p>
     </section>
 
+    <h2 id="hardware-matrix" class="sec-title"><span class="sec-num">01</span> Qualified &amp; Active Hardware Profiles</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -103,6 +105,83 @@
             <td><code>diagnostic-x86_64</code></td>
             <td>Read-only live diagnostic image enforcing strict baseline x86-64 ISA compatibility</td>
             <td><span class="tag tag-ok">Diagnostic</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="arm-roadmap" class="sec-title"><span class="sec-num">02</span> Synapse ARM (AArch64) Roadmap &amp; Upstream Strategy</h2>
+    <p>
+      Upstream Arch Linux officially targets <code>x86_64</code> only, and independent community
+      ARM ports carry maintainer bottlenecks and package lag. Rather than depending on an
+      unmaintained third-party ARM fork, <strong>Synapse ARM</strong> builds directly from official
+      upstream <strong>Arch Linux GitLab</strong> PKGBUILDs overlaid with official upstream
+      <strong>CachyOS</strong> PKGBUILDs where CachyOS maintains patches or optimizations.
+    </p>
+
+    <section class="grid-4" aria-label="Synapse ARM roadmap summary">
+      <div class="card">
+        <div class="card-head"><span>Upstream Strategy</span><span class="tag tag-ok">Independent</span></div>
+        <strong class="kpi-val">Arch + CachyOS</strong>
+        <span class="kpi-sub">Official Arch Linux GitLab recipes deduplicated against <code>CachyOS-PKGBUILDS</code> and <code>linux-cachyos</code>.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Archive Progress</span><span class="tag tag-amber">ARM-1 Active</span></div>
+        <strong class="kpi-val">222 + 180</strong>
+        <span class="kpi-sub">222 CachyOS entries and 180/180 non-CachyOS Arch <code>core</code> recipes archived; 12,223 <code>extra</code> queued.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>First-Party Dual-Arch</span><span class="tag tag-ok">ARM-0 Done</span></div>
+        <strong class="kpi-val">x86_64 + arm64</strong>
+        <span class="kpi-sub">First-party C17/Qt6 services (<code>libsynapse-mdns</code>, <code>synapse-continuity</code>, <code>synapse-monitor</code>) dual-arch ready.</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Qualification Policy</span><span class="tag tag-info">Strict Gate</span></div>
+        <strong class="kpi-val">Zero Extrapolation</strong>
+        <span class="kpi-sub"><code>x86_64</code> qualification never applies to <code>aarch64</code>; every board requires isolated VM and physical sign-off.</span>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Milestone</th>
+            <th>Scope &amp; Evidence</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ARM-0</code></td>
+            <td><strong>Dual-Arch First-Party Core &amp; Fleet Nodes</strong></td>
+            <td><code>libsynapse-mdns</code>, <code>synapse-continuity</code>, <code>synapse-monitor</code>, and NVIDIA DGX Spark (GB10, <code>aarch64</code>) fleet node integration.</td>
+            <td><span class="tag tag-ok">Done</span></td>
+          </tr>
+          <tr>
+            <td><code>ARM-1</code></td>
+            <td><strong>Deduplicated Upstream PKGBUILD Archive &amp; Audit</strong></td>
+            <td>Resumable sync from <code>CachyOS/CachyOS-PKGBUILDS</code>, <code>CachyOS/linux-cachyos</code>, and official Arch GitLab subgroup <code>11323</code> into <code>synapse-arm-pkgbuilds</code> with <code>arm64-readiness.tsv</code>. Arch <code>core</code> 180/180 complete; <code>extra</code> (12,223) resumable.</td>
+            <td><span class="tag tag-amber">In Progress</span></td>
+          </tr>
+          <tr>
+            <td><code>ARM-2</code></td>
+            <td><strong>Deterministic <code>aarch64</code> Cross-Bootstrap &amp; Signed Repo</strong></td>
+            <td>Reproducible <code>glibc</code>/<code>gcc</code>/toolchain bootstrap, porting of <code>x86_64</code>-only recipes flagged by <code>arm64-readiness.tsv</code>, and signed <code>aarch64</code> Pacman repository.</td>
+            <td><span class="tag">Planned</span></td>
+          </tr>
+          <tr>
+            <td><code>ARM-3</code></td>
+            <td><strong>Multi-Arch Semantic Layers &amp; <code>linux/arm64</code> OCI/bootc</strong></td>
+            <td>Extend <code>tools/compose-layers.py</code> with architecture-pinned base image digests and independent <code>aarch64</code> lockfiles.</td>
+            <td><span class="tag">Planned</span></td>
+          </tr>
+          <tr>
+            <td><code>ARM-4</code></td>
+            <td><strong>Isolated AArch64 UEFI/SBSA VM &amp; Board Qualification</strong></td>
+            <td>QEMU <code>virt</code> UEFI/SBSA boot, install, and rollback baseline first, followed by per-board DMI/DeviceTree hardware qualification.</td>
+            <td><span class="tag">Planned</span></td>
           </tr>
         </tbody>
       </table>

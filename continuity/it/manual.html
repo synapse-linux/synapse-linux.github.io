@@ -46,7 +46,7 @@
   <div class="subnav-bar" role="navigation" aria-label="Navigazione sezione Synapse Continuity">
     <div class="subnav-inner">
       <div class="subnav-links">
-        <a href="index.html">Panoramica &amp; Checklist 15 Funzioni</a>
+        <a href="index.html">Panoramica &amp; Matrice 24 Capacità</a>
         <a href="downloads.html">Download &amp; SHA-256</a>
         <a href="security.html">Protocollo SYC4 &amp; Sicurezza</a>
         <a href="manual.html" aria-current="page">Manuale Rapido &amp; Firewall</a>
@@ -191,6 +191,44 @@ synapse-continuity transfer save &lt;transfer-id&gt; --out ~/Scaricati/report.pd
 sudo firewall-cmd --permanent --zone=home --add-port=52419/tcp &amp;&amp; sudo firewall-cmd --reload</code></pre>
         </div>
       </div>
+    </div>
+    <h2 id="cli-contracts" class="sec-title"><span class="sec-num">03</span> CLI Headless &amp; Contratti JSON Versionati</h2>
+    <p>
+      Tutti i sottocomandi restituiscono JSON deterministico e indipendente dalla lingua con
+      <code>--format json</code>, permettendo automazione sicura via SSH e integrazione GUI:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Comando</th>
+            <th>Schema</th>
+            <th>Funzione</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>synapse-continuity identity --format json</code></td>
+            <td><code>synapse.continuity.identity/v1</code></td>
+            <td>Restituisce <code>peerId</code>, chiave pubblica <code>Ed25519</code> e impronta <code>SHA-256</code>.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity device --format json</code></td>
+            <td><code>synapse.continuity.device/v1</code></td>
+            <td>Riporta OS, kernel, architettura, memoria, alimentazione AC e batteria.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity ring status --format json</code></td>
+            <td><code>synapse.continuity.ring-status/v1</code></td>
+            <td>Mostra la finestra di attivazione opt-in dello squillo di localizzazione.</td>
+          </tr>
+          <tr>
+            <td><code>synapse-continuity display status --format json</code></td>
+            <td><code>synapse.continuity.touch-display/v1</code></td>
+            <td>Interroga stato alimentazione e luminosità del display touch ausiliario.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </main>
 
