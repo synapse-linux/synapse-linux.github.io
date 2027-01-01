@@ -493,30 +493,114 @@
     if (groupSelect) groupSelect.addEventListener("change", render);
   }
 
-  /* 7. Progressive 24-Capability Checklist filter + Two-Device Selector on /continuity/ */
+  /* 7. Progressive 24-Capability Checklist filter + Two-Device Selector + Pagination on /continuity/ */
   const capButtons = document.querySelectorAll("[data-cap-filter]");
-  const capRows = document.querySelectorAll(".cap-check-row[data-cap-status]");
+  const capRows = Array.from(document.querySelectorAll(".cap-check-row[data-cap-status]"));
   if (capButtons.length && capRows.length) {
     const capCountEl = document.getElementById("cap-visible-count");
     const srcSelect = document.getElementById("cap-source-os");
     const dstSelect = document.getElementById("cap-target-os");
     const swapBtn = document.getElementById("cap-swap-os");
     const pairSummaryEl = document.getElementById("cap-pair-summary");
+    const pageBarEl = document.getElementById("cap-pagination");
+    const pageSize = 8;
     let activeFilter = "all";
+    let currentPage = 1;
+    let showAll = false;
 
     function listAttr(row, attr) {
       const val = (row.getAttribute(attr) || "").trim();
       return val ? val.split(",") : [];
     }
 
-    function applyCapFilter(nextFilter) {
+    function renderPagination(totalMatched, totalPages) {
+      if (!pageBarEl) return;
+      const prevLbl = pageBarEl.dataset.prevLabel || "Previous";
+      const nextLbl = pageBarEl.dataset.nextLabel || "Next";
+      const pageTpl = pageBarEl.dataset.pageTemplate || "Page {page} of {pages}";
+      const allTpl = pageBarEl.dataset.showAllTemplate || "Show all ({total})";
+      const pagedLbl = pageBarEl.dataset.pagedLabel || "8 per page";
+
+      if (totalMatched <= pageSize && !showAll) {
+        pageBarEl.hidden = true;
+        return;
+      }
+      pageBarEl.hidden = false;
+      pageBarEl.textContent = "";
+
+      const info = document.createElement("span");
+      info.className = "muted";
+      info.textContent = showAll
+        ? totalMatched + " / " + totalMatched
+        : pageTpl.replace("{page}", String(currentPage)).replace("{pages}", String(totalPages));
+      pageBarEl.appendChild(info);
+
+      const btns = document.createElement("div");
+      btns.className = "cap-page-btns";
+
+      if (!showAll && totalPages > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "ui-btn ui-btn-subtle";
+        prevBtn.textContent = prevLbl;
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.addEventListener("click", () => {
+          if (currentPage > 1) {
+            currentPage -= 1;
+            applyCapFilter(activeFilter, false);
+          }
+        });
+        btns.appendChild(prevBtn);
+
+        for (let p = 1; p <= totalPages; p += 1) {
+          const pb = document.createElement("button");
+          pb.type = "button";
+          pb.className = "ui-btn ui-btn-subtle";
+          pb.textContent = String(p);
+          if (p === currentPage) pb.setAttribute("aria-current", "page");
+          pb.addEventListener("click", () => {
+            currentPage = p;
+            applyCapFilter(activeFilter, false);
+          });
+          btns.appendChild(pb);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "ui-btn ui-btn-subtle";
+        nextBtn.textContent = nextLbl;
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.addEventListener("click", () => {
+          if (currentPage < totalPages) {
+            currentPage += 1;
+            applyCapFilter(activeFilter, false);
+          }
+        });
+        btns.appendChild(nextBtn);
+      }
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "ui-btn ui-btn-subtle";
+      toggleBtn.textContent = showAll ? pagedLbl : allTpl.replace("{total}", String(totalMatched));
+      toggleBtn.addEventListener("click", () => {
+        showAll = !showAll;
+        currentPage = 1;
+        applyCapFilter(activeFilter, false);
+      });
+      btns.appendChild(toggleBtn);
+      pageBarEl.appendChild(btns);
+    }
+
+    function applyCapFilter(nextFilter, resetPage) {
       activeFilter = nextFilter;
+      if (resetPage !== false) currentPage = 1;
       capButtons.forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.capFilter === activeFilter));
       });
       const srcVal = srcSelect ? srcSelect.value : "all";
       const dstVal = dstSelect ? dstSelect.value : "all";
-      let shown = 0;
+      const matched = [];
       let avail = 0;
       let partial = 0;
       let planned = 0;
@@ -525,19 +609,24 @@
         const matchStatus = activeFilter === "all" || st === activeFilter;
         const matchSrc = srcVal === "all" || listAttr(row, "data-cap-sources").includes(srcVal);
         const matchDst = dstVal === "all" || listAttr(row, "data-cap-targets").includes(dstVal);
-        const match = matchStatus && matchSrc && matchDst;
-        row.hidden = !match;
-        if (match) {
-          shown += 1;
+        if (matchStatus && matchSrc && matchDst) {
+          matched.push(row);
           if (st === "available") avail += 1;
           else if (st === "partial") partial += 1;
           else if (st === "planned") planned += 1;
         }
+        row.hidden = true;
       });
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = showAll ? 0 : (currentPage - 1) * pageSize;
+      const end = showAll ? matched.length : start + pageSize;
+      matched.slice(start, end).forEach((row) => { row.hidden = false; });
+
       if (capCountEl) {
         const tpl = capCountEl.dataset.countTemplate || "Showing {shown} / {total}";
         capCountEl.textContent = tpl
-          .replace("{shown}", String(shown))
+          .replace("{shown}", String(matched.length))
           .replace("{total}", String(capRows.length));
       }
       if (pairSummaryEl) {
@@ -548,26 +637,27 @@
         pairSummaryEl.textContent = tpl
           .replace("{src}", srcText)
           .replace("{dst}", dstText)
-          .replace("{shown}", String(shown))
+          .replace("{shown}", String(matched.length))
           .replace("{avail}", String(avail))
           .replace("{partial}", String(partial))
           .replace("{planned}", String(planned));
       }
+      renderPagination(matched.length, totalPages);
     }
 
     capButtons.forEach((btn) => {
-      btn.addEventListener("click", () => applyCapFilter(btn.dataset.capFilter || "all"));
+      btn.addEventListener("click", () => applyCapFilter(btn.dataset.capFilter || "all", true));
     });
-    if (srcSelect) srcSelect.addEventListener("change", () => applyCapFilter(activeFilter));
-    if (dstSelect) dstSelect.addEventListener("change", () => applyCapFilter(activeFilter));
+    if (srcSelect) srcSelect.addEventListener("change", () => applyCapFilter(activeFilter, true));
+    if (dstSelect) dstSelect.addEventListener("change", () => applyCapFilter(activeFilter, true));
     if (swapBtn && srcSelect && dstSelect) {
       swapBtn.addEventListener("click", () => {
         const tmp = srcSelect.value;
         srcSelect.value = dstSelect.value;
         dstSelect.value = tmp;
-        applyCapFilter(activeFilter);
+        applyCapFilter(activeFilter, true);
       });
     }
-    applyCapFilter("all");
+    applyCapFilter("all", true);
   }
 })();
