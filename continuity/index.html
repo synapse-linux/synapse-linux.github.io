@@ -296,13 +296,13 @@
               <td><code>CONT-04</code></td>
               <td>
                 <strong>Cross-Screen Keyboard &amp; Pointer Control</strong><br>
-                <code>synapse.continuity.input-sharing/v1</code>
+                <code>synapse.continuity.input-sharing/v1 + synapse.continuity.input-topology/v2</code>
                 <div class="muted" style="margin-top:4px;font-size:12px;">Move the cursor across screen edges to control an adjacent computer with one keyboard and mouse over an authenticated SYC4 session or Deskflow adapter, with emergency local return and 2-second key release.</div>
                 <details class="cap-details">
                   <summary>Requirements, limits &amp; version</summary>
                   <div class="cap-details-body">
                     <span><strong>Requirements:</strong> Protected-mode (--crypto-mode required) receiver fixed in M01; Linux native path requires libei + XDG InputCapture &amp; RemoteDesktop portals; cross-OS path supports Deskflow 1.27+.</span>
-                    <span><strong>Limitations:</strong> Multi-monitor edge topology lands in M08; physical latency and wakeup recovery across heterogeneous compositors pending hardware sign-off.</span>
+                    <span><strong>Limitations:</strong> M08 2D multi-monitor edge topology and emergency local return chord verified in unit tests (GCC/Clang ASan+UBSan); physical latency and wakeup recovery across heterogeneous compositors pending hardware sign-off.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
@@ -333,7 +333,7 @@
                   <div class="cap-details-body">
                     <span><strong>Requirements:</strong> Planned PipeWire ScreenCast + hardware VAAPI/Vulkan encoder (M11).</span>
                     <span><strong>Limitations:</strong> Wireless virtual monitor streaming is not yet implemented; attached touch monitors work today via SYN-04.</span>
-                    <span><code>none</code> · 2026-12-30 · <code>source-to-target</code></span>
+                    <span><code>none</code> · 2027-01-01 · <code>source-to-target</code></span>
                   </div>
                 </details>
               </td>
@@ -348,22 +348,22 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">Android</span></div>
-                  <span class="cap-links"><a href="index.html#touch-and-display">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/touch-display-hardware-checklist.md">Evidence ↗</a></span>
+                  <span class="cap-links"><a href="index.html#touch-and-display">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/adr/0015-wireless-extended-display-vs-touch-deck.adoc">Evidence ↗</a></span>
                 </div>
               </td>
             </tr>
-            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-06">
+            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-06">
               <td><code>CONT-06</code></td>
               <td>
                 <strong>Remote Audio/Video Stream Receiver &amp; Media Control</strong><br>
                 <code>synapse.continuity.media-control/v1</code>
-                <div class="muted" style="margin-top:4px;font-size:12px;">MPRIS playback status and remote play/pause/skip/seek work today; real-time network audio/video stream reception is designed separately for M12.</div>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Linux MPRIS2 and Windows 10/11 system media transport control and snapshots work today (Tier 1); real-time network PipeWire audio/video stream reception (Tier 2) is specified in ADR-0016.</div>
                 <details class="cap-details">
                   <summary>Requirements, limits &amp; version</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requirements:</strong> MPRIS2-compatible media player for transport controls; PipeWire network sink planned for live A/V streams.</span>
-                    <span><strong>Limitations:</strong> Audio and video frames stay on the source workstation in v0.1.0-alpha.2.</span>
-                    <span><code>0.1.0-alpha.2</code> · 2026-12-30 · <code>bidirectional</code></span>
+                    <span><strong>Requirements:</strong> MPRIS2 player on Linux or active Win32 media session on Windows 10/11; PipeWire network sink designed in ADR-0016 for live A/V streams.</span>
+                    <span><strong>Limitations:</strong> Audio and video frames stay on the source workstation in v0.1.0-alpha.2 (Tier 2 A/V stream receiver is in DESIGN).</span>
+                    <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
               </td>
@@ -376,9 +376,9 @@
               </td>
               <td>
                 <div class="cap-meta-list">
-                  <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span></div>
+                  <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span></div>
-                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/media-inventory.py">Evidence ↗</a></span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/adr/0016-authenticated-av-and-screen-stream-receiver.adoc">Evidence ↗</a></span>
                 </div>
               </td>
             </tr>
@@ -896,13 +896,13 @@
               <td><code>SYN-05</code></td>
               <td>
                 <strong>Consent-Gated Local AI &amp; Automation Continuity Interface</strong><br>
-                <code>synapse.continuity.capabilities/v2</code>
+                <code>synapse.continuity.agent-staged/v1</code>
                 <div class="muted" style="margin-top:4px;font-size:12px;">Synapse differentiator: deterministic, schema-validated JSON commands let authorized local coding agents stage file handoffs or workspace continuations while human consent gates every execution.</div>
                 <details class="cap-details">
                   <summary>Requirements, limits &amp; version</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requirements:</strong> Same-UID local execution; M04 ai-agent grant plus M03 0-fork/min snapshot/watch IPC; remote actions require paired peer + recipient approval.</span>
-                    <span><strong>Limitations:</strong> Clipboard payloads remain unreadable via JSON status by security invariant.</span>
+                    <span><strong>Requirements:</strong> Same-UID local execution; explicit M04 ai-agent grant (default denied) and human approval via agent approve/reject; zero mandatory Synapse suite dependency.</span>
+                    <span><strong>Limitations:</strong> Clipboard payloads remain unreadable via JSON status (clipboardReadable: false) by security invariant.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
@@ -918,7 +918,7 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
-                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/benchmark-gui-reactivity.py">Evidence ↗</a></span>
+                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/agent-automation-v1.c">Evidence ↗</a></span>
                 </div>
               </td>
             </tr>
