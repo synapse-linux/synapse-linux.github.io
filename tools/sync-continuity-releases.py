@@ -142,14 +142,19 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
         ]
         cnt_tpl = "Visualizzate {shown} / {total} capacità"
         cnt_init = f"Visualizzate {total} / {total} capacità"
-        th_cap = "Capacità, Contratto &amp; Requisiti"
+        th_cap = "Capacità &amp; Contratto"
         th_state = "Stato &amp; Verifica"
-        th_plat = "Piattaforme &amp; Direzione"
-        th_ev = "Versione &amp; Evidenze"
+        th_plat = "Piattaforme &amp; Link"
         lbl_req = "Requisiti"
         lbl_lim = "Limiti"
+        lbl_det = "Requisiti, limiti e versione"
         lbl_guide = "Guida"
         lbl_ev = "Evidenza"
+        pg_prev = "Precedente"
+        pg_next = "Successiva"
+        pg_tpl = "Pagina {page} di {pages}"
+        pg_all = "Mostra tutte ({total})"
+        pg_paged = "8 per pagina"
     else:
         prog_title = (
             f"Complete Cross-Device Matrix: <strong>{avail} / {total} Available</strong> · "
@@ -172,14 +177,19 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
         ]
         cnt_tpl = "Showing {shown} / {total} capabilities"
         cnt_init = f"Showing {total} / {total} capabilities"
-        th_cap = "Capability, Contract &amp; Requirements"
-        th_state = "Status &amp; Qualification"
-        th_plat = "Platforms &amp; Direction"
-        th_ev = "Version &amp; Evidence"
+        th_cap = "Capability &amp; Contract"
+        th_state = "Status &amp; Verification"
+        th_plat = "Platforms &amp; Links"
         lbl_req = "Requirements"
         lbl_lim = "Limitations"
+        lbl_det = "Requirements, limits &amp; version"
         lbl_guide = "Guide"
         lbl_ev = "Evidence"
+        pg_prev = "Previous"
+        pg_next = "Next"
+        pg_tpl = "Page {page} of {pages}"
+        pg_all = "Show all ({total})"
+        pg_paged = "8 per page"
 
     opts = [f'<option value="all">{esc(all_os_lbl)}</option>']
     for pl in caps_doc["platforms"]:
@@ -204,12 +214,21 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
         dsts = c.get("targetPlatforms", [])
         src_attr = ",".join(srcs)
         dst_attr = ",".join(dsts)
-        src_pills = " ".join(f'<span class="tag">{esc(short_labels.get(p, p))}</span>' for p in srcs) or '<span class="muted">—</span>'
-        dst_pills = " ".join(f'<span class="tag">{esc(short_labels.get(p, p))}</span>' for p in dsts) or '<span class="muted">—</span>'
+        src_pills = " ".join(f'<span class="tag cap-tag-sm">{esc(short_labels.get(p, p))}</span>' for p in srcs) or '<span class="muted">—</span>'
+        dst_pills = " ".join(f'<span class="tag cap-tag-sm">{esc(short_labels.get(p, p))}</span>' for p in dsts) or '<span class="muted">—</span>'
         contract_html = f'<code>{esc(c["contract"])}</code>' if c.get("contract") and c["contract"] != "none" else '<span class="muted">none</span>'
         dir_txt = esc(c.get("directions", "none"))
         ver_txt = esc(c.get("verifiedVersion", "none"))
         date_txt = esc(c.get("lastVerified", ""))
+
+        qual_st = c.get("qualificationState", "TODO")
+        phys_st = c.get("physicalState", "TODO")
+        qual_chip = '<span class="tag tag-ok cap-tag-sm">Auto-Tests ✓</span>' if qual_st == "AUTOMATED TESTS PASSED" else f'<span class="tag cap-tag-sm">{esc(qual_st)}</span>'
+        phys_chip = (
+            '<span class="tag tag-amber cap-tag-sm">HW Pending</span>'
+            if phys_st == "PHYSICAL TEST PENDING"
+            else ('<span class="tag tag-ok cap-tag-sm">HW Verified</span>' if phys_st == "PHYSICALLY VERIFIED" else "")
+        )
 
         rows.append(
             f"""            <tr class="cap-check-row" data-cap-status="{esc(cat)}" data-cap-sources="{esc(src_attr)}" data-cap-targets="{esc(dst_attr)}" id="cap-{esc(cid)}">
@@ -218,30 +237,26 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
                 <strong>{esc(title)}</strong><br>
                 {contract_html}
                 <div class="muted" style="margin-top:4px;font-size:12px;">{esc(desc)}</div>
-                <div class="cap-meta-list">
-                  <span><strong>{lbl_req}:</strong> {esc(req)}</span>
-                  <span><strong>{lbl_lim}:</strong> {esc(lim)}</span>
-                </div>
+                <details class="cap-details">
+                  <summary>{lbl_det}</summary>
+                  <div class="cap-details-body">
+                    <span><strong>{lbl_req}:</strong> {esc(req)}</span>
+                    <span><strong>{lbl_lim}:</strong> {esc(lim)}</span>
+                    <span><code>{ver_txt}</code> · {date_txt} · <code>{dir_txt}</code></span>
+                  </div>
+                </details>
               </td>
               <td>
                 <div class="cap-badge-stack">
                   {category_badge(cat, lang)}
-                  {state_chip(c.get("implementationState", "TODO"), "impl", lang)}
-                  {state_chip(c.get("qualificationState", "TODO"), "qual", lang)}
-                  {state_chip(c.get("physicalState", "TODO"), "phys", lang)}
+                  {qual_chip}
+                  {phys_chip}
                 </div>
               </td>
               <td>
                 <div class="cap-meta-list">
-                  <span><strong>A:</strong> {src_pills}</span>
-                  <span><strong>B:</strong> {dst_pills}</span>
-                  <span class="muted"><code>{dir_txt}</code></span>
-                </div>
-              </td>
-              <td>
-                <div class="cap-meta-list">
-                  <span><code>{ver_txt}</code></span>
-                  <span class="muted">{date_txt}</span>
+                  <div class="cap-plat-line"><strong>A:</strong> {src_pills}</div>
+                  <div class="cap-plat-line"><strong>B:</strong> {dst_pills}</div>
                   <span class="cap-links"><a href="{esc(c['guideHref'])}">{lbl_guide}</a> · <a href="{esc(c['evidenceHref'])}">{lbl_ev} ↗</a></span>
                 </div>
               </td>
@@ -289,21 +304,27 @@ def render_capabilities_checklist(caps_doc: dict, lang: str) -> str:
     </div>
 
     <div class="table-wrap">
-      <table>
+      <table class="cap-matrix-table">
+        <colgroup>
+          <col class="col-id">
+          <col class="col-cap">
+          <col class="col-state">
+          <col class="col-plat">
+        </colgroup>
         <thead>
           <tr>
             <th>ID</th>
             <th>{th_cap}</th>
             <th>{th_state}</th>
             <th>{th_plat}</th>
-            <th>{th_ev}</th>
           </tr>
         </thead>
         <tbody>
 {rows_html}
         </tbody>
       </table>
-    </div>"""
+    </div>
+    <div id="cap-pagination" class="cap-pagination" hidden data-prev-label="{esc(pg_prev)}" data-next-label="{esc(pg_next)}" data-page-template="{esc(pg_tpl)}" data-show-all-template="{esc(pg_all)}" data-paged-label="{esc(pg_paged)}"></div>"""
 
 
 def render_download_cards(rel: dict, lang: str) -> str:
@@ -361,7 +382,7 @@ def render_sha256_table(rel: dict, lang: str) -> str:
             <td><a href="{esc(a['downloadUrl'])}"><code>{esc(a['fileName'])}</code></a></td>
             <td>{esc(a['os'])} / {esc(a['arch'])}</td>
             <td>{esc(a['sizeHuman'])} (<code>{a['sizeBytes']}</code> B)</td>
-            <td><code>{esc(a['sha256'])}</code></td>
+            <td class="sha-digest"><code>{esc(a['sha256'])}</code></td>
           </tr>"""
         )
     th_file = "File Rilasciato" if lang == "it" else "Release Artifact"
