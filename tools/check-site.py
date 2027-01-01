@@ -94,7 +94,7 @@ def check() -> list[str]:
     except Exception as exc:
         errors.append(f"invalid data/layers-catalog.json: {exc}")
 
-    # Validate Continuity releases & 15-capability checklists
+    # Validate Continuity releases & 24-capability interactive matrix (v2)
     rel_path = ROOT / "data/continuity-releases.json"
     try:
         rel_doc = json.loads(rel_path.read_text(encoding="utf-8"))
@@ -112,20 +112,25 @@ def check() -> list[str]:
         errors.append(f"invalid data/continuity-releases.json: {exc}")
 
     cap_path = ROOT / "data/continuity-capabilities.json"
-    expected_caps = 15
+    expected_caps = 24
     try:
         cap_doc = json.loads(cap_path.read_text(encoding="utf-8"))
-        assert cap_doc.get("schema") == "synapse.continuity.capabilities/v1"
+        assert cap_doc.get("schema") == "synapse.continuity.capability-matrix/v2"
+        assert len(cap_doc.get("platforms", [])) == 6
         summ = cap_doc.get("summary", {})
-        assert summ.get("total") == 15
-        assert summ.get("ready") == 8
-        assert summ.get("inDevelopmentDesktop") == 3
-        assert summ.get("plannedMobile") == 4
+        assert summ.get("total") == expected_caps
         caps = cap_doc.get("capabilities", [])
-        assert len(caps) == 15
-        assert sum(1 for c in caps if c.get("status") == "ready") == 8
-        assert sum(1 for c in caps if c.get("status") == "in-development") == 3
-        assert sum(1 for c in caps if c.get("status") == "planned") == 4
+        assert len(caps) == expected_caps
+        for key, cat in (
+            ("available", "available"),
+            ("partial", "partial"),
+            ("experimental", "experimental"),
+            ("inDevelopment", "in-development"),
+            ("planned", "planned"),
+            ("unavailable", "unavailable"),
+        ):
+            actual = sum(1 for c in caps if c.get("category") == cat)
+            assert summ.get(key) == actual, f"summary.{key}={summ.get(key)} != actual={actual}"
         if FORBIDDEN_PROPRIETARY_TERMS_RE.search(cap_path.read_text(encoding="utf-8")):
             errors.append("forbidden proprietary comparison term in data/continuity-capabilities.json")
     except Exception as exc:
@@ -159,16 +164,22 @@ def check() -> list[str]:
         text = p.read_text(encoding="utf-8")
         if "SPDX-License-Identifier: MIT" not in text[:300]:
             errors.append(f"missing MIT SPDX marker in {name}")
-        if name.startswith("continuity/"):
+        if name.startswith("continuity/") or name in ("index.html", "hardware.html"):
             m = FORBIDDEN_PROPRIETARY_TERMS_RE.search(text)
             if m:
                 errors.append(f"{name}: forbidden proprietary term per AGENTS.md: {m.group(0)!r}")
         parser = LinkCollector()
         parser.feed(text)
+        if name == "hardware.html" and 'id="arm-roadmap"' not in text:
+            errors.append('hardware.html missing id="arm-roadmap" section')
         if name in ("install-manual.html", "continuity/index.html", "continuity/it/index.html") and not parser.has_prerelease:
             errors.append(f"{name} missing data-maturity=\"pre-release\" testing blocks")
-        if name in ("continuity/index.html", "continuity/it/index.html") and parser.cap_row_count != expected_caps:
-            errors.append(f"{name}: expected {expected_caps} capability checklist rows, found {parser.cap_row_count}")
+        if name in ("continuity/index.html", "continuity/it/index.html"):
+            if parser.cap_row_count != expected_caps:
+                errors.append(f"{name}: expected {expected_caps} capability checklist rows, found {parser.cap_row_count}")
+            for req_id in ('id="cap-source-os"', 'id="cap-target-os"'):
+                if req_id not in text:
+                    errors.append(f"{name}: missing two-device selector {req_id}")
         for tag, target in parser.refs:
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 if tag in ("link", "script", "img") and target.startswith(("http://", "https://")):
@@ -195,7 +206,7 @@ def main() -> int:
         for e in errs:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
-    print(f"check-site=PASS pages={len(REQUIRED_HTML)} zero-external-cdns=true continuity-checklist=15/15")
+    print(f"check-site=PASS pages={len(REQUIRED_HTML)} zero-external-cdns=true continuity-checklist=24/24")
     return 0
 
 
