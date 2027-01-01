@@ -107,9 +107,9 @@
         <span class="kpi-sub">Per-node <code>0600</code> identity, symmetric SAS verification, <code>X25519</code> + <code>HKDF-SHA256</code> + <code>ChaCha20-Poly1305</code>. Network reachability never grants trust.</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>Suite Coverage</span><span class="tag tag-amber">6 / 24 Available</span></div>
+        <div class="card-head"><span>Suite Coverage</span><span class="tag tag-amber">7 / 24 Available</span></div>
         <strong class="kpi-val">24 Capabilities</strong>
-        <span class="kpi-sub">6 available today, 3 partial, 1 experimental, 2 in development, 7 planned (mobile), and 5 deferred. Automated tests passed; physical multi-host sign-off pending.</span>
+        <span class="kpi-sub">7 available today, 2 partial, 1 experimental, 2 in development, 7 planned (deferred), and 5 out of scope. Automated tests passed; physical multi-host sign-off pending.</span>
       </div>
       <div class="card">
         <div class="card-head"><span>Localization</span><span class="tag tag-ok">64 GUI Locales</span></div>
@@ -130,12 +130,12 @@
 <!-- BEGIN:CONTINUITY-CAPABILITIES-CHECKLIST -->
     <div class="cap-progress-wrap">
       <div class="cap-progress-head">
-        <span>Complete Cross-Device Matrix: <strong>6 / 24 Available</strong> · 3 partial · 1 experimental · 2 in dev · 7 planned · 5 deferred</span>
+        <span>Complete Cross-Device Matrix: <strong>7 / 24 Available</strong> · 2 partial · 1 experimental · 2 in dev · 7 planned · 5 deferred</span>
         <span><code>schema: synapse.continuity.capability-matrix/v2</code> · <code>2027-01-01</code></span>
       </div>
-      <div class="cap-progress-bar" role="img" aria-label="6 available, 3 partial, 1 experimental, 2 in development, 7 planned, 5 deferred out of 24">
-        <span class="cap-seg-ready" style="width:25.0%"></span>
-        <span class="cap-seg-partial" style="width:12.5%"></span>
+      <div class="cap-progress-bar" role="img" aria-label="7 available, 2 partial, 1 experimental, 2 in development, 7 planned, 5 deferred out of 24">
+        <span class="cap-seg-ready" style="width:29.2%"></span>
+        <span class="cap-seg-partial" style="width:8.3%"></span>
         <span class="cap-seg-experimental" style="width:4.2%"></span>
         <span class="cap-seg-dev" style="width:8.3%"></span>
         <span class="cap-seg-planned" style="width:29.2%"></span>
@@ -175,8 +175,8 @@
     <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
       <div class="cap-filter-pills">
         <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">All (24)</button>
-        <button class="ui-btn" type="button" data-cap-filter="available" aria-pressed="false">Available (6)</button>
-        <button class="ui-btn" type="button" data-cap-filter="partial" aria-pressed="false">Partial (3)</button>
+        <button class="ui-btn" type="button" data-cap-filter="available" aria-pressed="false">Available (7)</button>
+        <button class="ui-btn" type="button" data-cap-filter="partial" aria-pressed="false">Partial (2)</button>
         <button class="ui-btn" type="button" data-cap-filter="experimental" aria-pressed="false">Experimental (1)</button>
         <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">In Development (2)</button>
         <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">Planned (7)</button>
@@ -232,24 +232,24 @@
                 </div>
               </td>
             </tr>
-            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-02">
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-02">
               <td><code>CONT-02</code></td>
               <td>
                 <strong>Shared &amp; Opt-In Synchronized Clipboard</strong><br>
-                <code>synapse.continuity.clipboard/v1</code>
-                <div class="muted" style="margin-top:4px;font-size:12px;">Manual sealed-memfd clipboard send/receive works today over ChaCha20-Poly1305; automatic opt-in multi-MIME continuous sync (clipboard-sync/v2) is scheduled in M06.</div>
+                <code>synapse.continuity.clipboard-sync/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Manual sealed-memfd clipboard send/receive and opt-in multi-MIME sync v2 (text, URL, HTML, PNG, file refs) with sensitive-content exclusion, anti-loop SHA-256 ring, and zero-leakage redacted status.</div>
                 <details class="cap-details">
                   <summary>Requirements, limits &amp; version</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requirements:</strong> Wayland ext-data-control-v1 (or wlr-data-control) on Linux; Win32 session on Windows.</span>
-                    <span><strong>Limitations:</strong> Manual send/receive works today; continuous background opt-in multi-MIME sync lands in M06.</span>
+                    <span><strong>Requirements:</strong> Wayland ext-data-control-v1 (or wlr-data-control) on Linux; Win32 session on Windows; M04 clipboard-sync grant.</span>
+                    <span><strong>Limitations:</strong> M06 C17 core and unit tests passed (GCC/Clang ASan+UBSan); physical two-host test pending.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
               </td>
               <td>
                 <div class="cap-badge-stack">
-                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ PARTIAL</span>
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ AVAILABLE</span>
                   <span class="tag tag-ok cap-tag-sm">Auto-Tests ✓</span>
                   <span class="tag tag-amber cap-tag-sm">HW Pending</span>
                 </div>
@@ -258,7 +258,7 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Other Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
-                  <span class="cap-links"><a href="index.html#clipboard">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/desktop-suite-run.py">Evidence ↗</a></span>
+                  <span class="cap-links"><a href="index.html#clipboard">Guide</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/clipboard-sync-v2.c">Evidence ↗</a></span>
                 </div>
               </td>
             </tr>
@@ -990,9 +990,9 @@
             <text x="275" y="57" text-anchor="middle" fill="var(--ok)" font-size="8.5" font-weight="600">Paste ✓</text>
           </g>
         </svg></div>
-        <div class="card-head"><span>CONT-02 · clipboard/v1</span><span class="tag tag-amber">Partial · M06 Next</span></div>
-        <h3 style="margin-top:0;">Sealed Clipboard Transfer</h3>
-        <p class="muted" style="margin-bottom:0;">Manual sealed-<code>memfd</code> clipboard send/receive works today over ChaCha20-Poly1305 with zero temp files. Automatic opt-in multi-MIME continuous sync (<code>clipboard-sync/v2</code>) is scheduled in <code>M06</code>.</p>
+        <div class="card-head"><span>CONT-02 · clipboard-sync/v2</span><span class="tag tag-ok">M06 Verified</span></div>
+        <h3 style="margin-top:0;">Multimedia Clipboard &amp; Quick Picker</h3>
+        <p class="muted" style="margin-bottom:0;">Local &amp; cross-device history (<code>Super+Ctrl+V</code>) with PNG thumbnails, <code>#HEX</code> color swatches, links, code, pinning, password exclusion, and opt-in <code>clipboard-sync/v2</code>.</p>
       </div>
       <div class="card" id="activity-handoff">
         <div class="cap-anim"><svg viewBox="0 0 320 92" role="img" aria-label="Animated activity handoff resuming at exact line">
@@ -1257,6 +1257,26 @@
       <img src="../assets/captures/continuity/linux-touch-deck.png" alt="Synapse Continuity non-activating auxiliary touch screen deck hosting device status and continuity controls without stealing keyboard focus" loading="lazy">
       <figcaption>Dedicated auxiliary touch surface (<code>--surface touch</code>) keeping companion device controls and incoming transfers accessible on a secondary touch screen without stealing focus from fullscreen tasks.</figcaption>
     </figure>
+
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Synapse Linux Multimedia Clipboard (Qt6/QML)</strong> · Quick Picker</span>
+          <span class="tag tag-ok">M06-UI Verified</span>
+        </div>
+        <img src="../assets/captures/continuity/clipboard-synapse-en.png" alt="Synapse Continuity multimedia clipboard history quick picker on Synapse Linux showing pinned Windows item, 1020x660 PNG thumbnail, C code snippet, HTTPS URL, and #F0A830 color swatch" loading="lazy">
+        <figcaption>Keyboard-first Quick Picker (<code>--surface clipboard</code>): instant search, 7 category filters, PNG thumbnails, <code>#HEX</code> color swatches, origin device badges, and <code>PIN</code> support.</figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Windows 10/11 Multimedia Clipboard (Fluent Design)</strong> · Zero DLLs</span>
+          <span class="tag tag-ok">M06-UI Verified</span>
+        </div>
+        <img src="../assets/captures/continuity/clipboard-windows-en.png" alt="Synapse Continuity Windows 10/11 Fluent Design Clipboard History tab in Light theme showing PIN, IMAGE, CODE, LINK, and COLOR pills" loading="lazy">
+        <figcaption>Native Win32 Fluent Design <em>Clipboard History</em> view (Light theme, system accent color) displaying pinned items, PNG dimensions, code snippets, links, and color entries synced from Linux.</figcaption>
+      </figure>
+    </div>
 
     <h2 id="next-steps" class="sec-title"><span class="sec-num">05</span> Quick Navigation</h2>
     <div class="grid-3">
