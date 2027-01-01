@@ -296,13 +296,13 @@
               <td><code>CONT-04</code></td>
               <td>
                 <strong>Controllo Condiviso Tastiera e Mouse tra Schermi</strong><br>
-                <code>synapse.continuity.input-sharing/v1</code>
+                <code>synapse.continuity.input-sharing/v1 + synapse.continuity.input-topology/v2</code>
                 <div class="muted" style="margin-top:4px;font-size:12px;">Sposta il puntatore oltre il bordo dello schermo per usare un secondo PC con la stessa tastiera e mouse su canale autenticato SYC4 o adapter Deskflow, con scorciatoia di ritorno immediato.</div>
                 <details class="cap-details">
                   <summary>Requisiti, limiti e versione</summary>
                   <div class="cap-details-body">
                     <span><strong>Requisiti:</strong> Ricevitore in modalità protetta (--crypto-mode required) corretto in M01; percorso nativo Wayland con libei e portali XDG; interoperabilità tra OS misti con Deskflow 1.27+.</span>
-                    <span><strong>Limiti:</strong> Topologia bordi multi-monitor prevista in M08; misure fisiche di latenza e ripresa da sospensione su coppie hardware miste in fase di qualifica.</span>
+                    <span><strong>Limiti:</strong> Topologia 2D multi-monitor (M08) e scorciatoia di ritorno immediato verificate nei test unitari (GCC/Clang ASan+UBSan); misure fisiche di latenza e ripresa da sospensione su coppie hardware miste in attesa di qualifica.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
@@ -333,7 +333,7 @@
                   <div class="cap-details-body">
                     <span><strong>Requisiti:</strong> Architettura PipeWire ScreenCast + codifica hardware VAAPI/Vulkan pianificata in M11.</span>
                     <span><strong>Limiti:</strong> Lo streaming video di un monitor virtuale wireless non è ancora attivo; i monitor touch collegati via cavo funzionano già oggi (SYN-04).</span>
-                    <span><code>none</code> · 2026-12-30 · <code>source-to-target</code></span>
+                    <span><code>none</code> · 2027-01-01 · <code>source-to-target</code></span>
                   </div>
                 </details>
               </td>
@@ -348,22 +348,22 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">Android</span></div>
-                  <span class="cap-links"><a href="index.html#touch-and-display">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/touch-display-hardware-checklist.md">Evidenza ↗</a></span>
+                  <span class="cap-links"><a href="index.html#touch-and-display">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/adr/0015-wireless-extended-display-vs-touch-deck.adoc">Evidenza ↗</a></span>
                 </div>
               </td>
             </tr>
-            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-06">
+            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows" data-cap-targets="linux-synapse,linux-other,windows" id="cap-CONT-06">
               <td><code>CONT-06</code></td>
               <td>
                 <strong>Controllo Multimediale Remoto &amp; Ricezione Flussi Audio/Video</strong><br>
                 <code>synapse.continuity.media-control/v1</code>
-                <div class="muted" style="margin-top:4px;font-size:12px;">Stato di riproduzione MPRIS e comandi remoti play/pausa/traccia/seek sono già attivi; la ricezione del flusso audio/video in streaming è in progettazione (M12).</div>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Controllo multimediale e stato riproduzione su Linux (MPRIS2) e Windows 10/11 (M09-WIN-05) già attivi (Livello 1); ricezione flussi audio/video PipeWire in rete (Livello 2) specificata in ADR-0016.</div>
                 <details class="cap-details">
                   <summary>Requisiti, limiti e versione</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requisiti:</strong> Lettore compatibile MPRIS2 per i comandi remoti; sink di rete PipeWire previsto in M12 per il flusso audio/video.</span>
-                    <span><strong>Limiti:</strong> Nella versione 0.1.0-alpha.2 i comandi controllano il player remoto ma l&#x27;audio/video resta sul dispositivo sorgente.</span>
-                    <span><code>0.1.0-alpha.2</code> · 2026-12-30 · <code>bidirectional</code></span>
+                    <span><strong>Requisiti:</strong> Player MPRIS2 su Linux o sessione media attiva su Windows 10/11; sink di rete PipeWire progettato in ADR-0016 per il flusso audio/video.</span>
+                    <span><strong>Limiti:</strong> Nella versione 0.1.0-alpha.2 i comandi controllano il player remoto ma l&#x27;audio/video resta sul dispositivo sorgente (Livello 2 in DESIGN).</span>
+                    <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
               </td>
@@ -376,9 +376,9 @@
               </td>
               <td>
                 <div class="cap-meta-list">
-                  <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span></div>
+                  <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span></div>
-                  <span class="cap-links"><a href="index.html#capability-checklist">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/media-inventory.py">Evidenza ↗</a></span>
+                  <span class="cap-links"><a href="index.html#capability-checklist">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/docs/adr/0016-authenticated-av-and-screen-stream-receiver.adoc">Evidenza ↗</a></span>
                 </div>
               </td>
             </tr>
@@ -896,13 +896,13 @@
               <td><code>SYN-05</code></td>
               <td>
                 <strong>API Locale con Consenso per Automazione e Agenti AI</strong><br>
-                <code>synapse.continuity.capabilities/v2</code>
+                <code>synapse.continuity.agent-staged/v1</code>
                 <div class="muted" style="margin-top:4px;font-size:12px;">Vantaggio distintivo Synapse: contratti JSON deterministici permettono ad agenti AI e script locali autorizzati di preparare passaggi di progetto mantenendo sempre la conferma umana.</div>
                 <details class="cap-details">
                   <summary>Requisiti, limiti e versione</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requisiti:</strong> Esecuzione locale con medesimo utente; permesso ai-agent M04 e IPC reattivo snapshot/watch 0-fork/min (M03); il destinatario remoto conserva sempre il controllo di accettazione.</span>
-                    <span><strong>Limiti:</strong> Il contenuto degli appunti non viene mai esposto nei report JSON o nei log per invariante di privacy.</span>
+                    <span><strong>Requisiti:</strong> Esecuzione locale con medesimo utente; permesso M04 ai-agent esplicito (negato di default) e conferma umana tramite agent approve/reject; nessuna dipendenza obbligatoria dalla suite Synapse.</span>
+                    <span><strong>Limiti:</strong> Il contenuto degli appunti resta non leggibile via JSON (clipboardReadable: false) per invariante di sicurezza.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
@@ -918,7 +918,7 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
-                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/benchmark-gui-reactivity.py">Evidenza ↗</a></span>
+                  <span class="cap-links"><a href="index.html#roadmap-and-sdk">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/agent-automation-v1.c">Evidenza ↗</a></span>
                 </div>
               </td>
             </tr>
