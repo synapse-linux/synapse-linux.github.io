@@ -180,6 +180,9 @@ def check() -> list[str]:
             for req_id in ('id="cap-source-os"', 'id="cap-target-os"'):
                 if req_id not in text:
                     errors.append(f"{name}: missing two-device selector {req_id}")
+            anim_count = text.count('class="cap-anim"')
+            if anim_count != 8:
+                errors.append(f"{name}: expected 8 animated capability explainers, found {anim_count}")
         for tag, target in parser.refs:
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 if tag in ("link", "script", "img") and target.startswith(("http://", "https://")):

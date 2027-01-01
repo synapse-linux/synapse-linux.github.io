@@ -1307,6 +1307,97 @@ table.cap-matrix-table col.col-plat {
   font-size: 11.5px;
 }
 
+/* Inline animated SVG micro-explainers for /continuity/ capability cards */
+.card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  scroll-margin-top: 84px;
+}
+
+.cap-anim {
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.cap-anim svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+}
+
+@keyframes anim-glide-packet {
+  0%   { transform: translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  70%  { transform: translateX(132px); opacity: 1; }
+  88%  { transform: translateX(148px); opacity: 0; }
+  100% { transform: translateX(148px); opacity: 0; }
+}
+
+@keyframes anim-check-pop {
+  0%, 60% { opacity: 0.35; transform: scale(0.95); }
+  75%, 92% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.35; transform: scale(0.95); }
+}
+
+@keyframes anim-cursor-cross {
+  0%   { transform: translate(0, 0); }
+  45%  { transform: translate(128px, -10px); }
+  55%  { transform: translate(128px, -10px); }
+  95%  { transform: translate(0, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes anim-seam-glow {
+  0%, 35%, 65%, 100% { stroke-opacity: 0.3; }
+  45%, 55% { stroke-opacity: 1; }
+}
+
+@keyframes anim-ripple {
+  0%   { r: 4; opacity: 0.9; }
+  70%  { r: 16; opacity: 0; }
+  100% { r: 16; opacity: 0; }
+}
+
+@keyframes anim-scan-beam {
+  0%   { transform: translateY(0); opacity: 0.9; }
+  50%  { transform: translateY(42px); opacity: 0.9; }
+  100% { transform: translateY(0); opacity: 0.9; }
+}
+
+@keyframes anim-pulse-dot {
+  0%   { transform: translateX(0); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { transform: translateX(74px); opacity: 1; }
+  100% { transform: translateX(80px); opacity: 0; }
+}
+
+@keyframes anim-toggle-slide {
+  0%, 25% { transform: translateX(0); }
+  45%, 85% { transform: translateX(12px); }
+  100% { transform: translateX(0); }
+}
+
+.anim-glide { animation: anim-glide-packet 3.4s ease-in-out infinite; }
+.anim-pop { animation: anim-check-pop 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-cursor { animation: anim-cursor-cross 4.2s ease-in-out infinite; }
+.anim-seam { animation: anim-seam-glow 4.2s ease-in-out infinite; }
+.anim-ripple { animation: anim-ripple 2.8s ease-out infinite; }
+.anim-scan { animation: anim-scan-beam 3.0s ease-in-out infinite; }
+.anim-dot { animation: anim-pulse-dot 2.8s linear infinite; }
+.anim-dot-d2 { animation: anim-pulse-dot 2.8s linear 0.9s infinite; }
+.anim-dot-d3 { animation: anim-pulse-dot 2.8s linear 1.8s infinite; }
+.anim-toggle { animation: anim-toggle-slide 3.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-anim * {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 860px) {
   table.cap-matrix-table,
   table.cap-matrix-table tbody,
