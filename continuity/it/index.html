@@ -107,9 +107,9 @@
         <span class="kpi-sub">Identità privata <code>0600</code> per nodo, codice SAS simmetrico, sessioni <code>X25519</code> + <code>HKDF-SHA256</code> + <code>ChaCha20-Poly1305</code>. La rete non equivale mai a fiducia.</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>Copertura Suite</span><span class="tag tag-amber">6 / 24 Disponibili</span></div>
+        <div class="card-head"><span>Copertura Suite</span><span class="tag tag-amber">7 / 24 Disponibili</span></div>
         <strong class="kpi-val">24 Capacità</strong>
-        <span class="kpi-sub">6 disponibili oggi, 3 parziali, 1 sperimentale, 2 in sviluppo, 7 pianificate (mobile) e 5 differite. Test automatici superati; verifica fisica tra host reali in attesa.</span>
+        <span class="kpi-sub">7 disponibili oggi, 2 parziali, 1 sperimentale, 2 in sviluppo, 7 pianificate (rinviate) e 5 differite. Test automatici superati; verifica fisica tra host reali in attesa.</span>
       </div>
       <div class="card">
         <div class="card-head"><span>Localizzazione</span><span class="tag tag-ok">64 Lingue GUI</span></div>
@@ -130,12 +130,12 @@
 <!-- BEGIN:CONTINUITY-CAPABILITIES-CHECKLIST -->
     <div class="cap-progress-wrap">
       <div class="cap-progress-head">
-        <span>Matrice Completa Multi-Dispositivo: <strong>6 / 24 Disponibili</strong> · 3 parziali · 1 sperimentale · 2 in sviluppo · 7 pianificate · 5 differite</span>
+        <span>Matrice Completa Multi-Dispositivo: <strong>7 / 24 Disponibili</strong> · 2 parziali · 1 sperimentale · 2 in sviluppo · 7 pianificate · 5 differite</span>
         <span><code>schema: synapse.continuity.capability-matrix/v2</code> · <code>2027-01-01</code></span>
       </div>
-      <div class="cap-progress-bar" role="img" aria-label="6 available, 3 partial, 1 experimental, 2 in development, 7 planned, 5 deferred out of 24">
-        <span class="cap-seg-ready" style="width:25.0%"></span>
-        <span class="cap-seg-partial" style="width:12.5%"></span>
+      <div class="cap-progress-bar" role="img" aria-label="7 available, 2 partial, 1 experimental, 2 in development, 7 planned, 5 deferred out of 24">
+        <span class="cap-seg-ready" style="width:29.2%"></span>
+        <span class="cap-seg-partial" style="width:8.3%"></span>
         <span class="cap-seg-experimental" style="width:4.2%"></span>
         <span class="cap-seg-dev" style="width:8.3%"></span>
         <span class="cap-seg-planned" style="width:29.2%"></span>
@@ -175,8 +175,8 @@
     <div class="cap-filter-bar" role="toolbar" aria-label="Filter continuity capabilities">
       <div class="cap-filter-pills">
         <button class="ui-btn" type="button" data-cap-filter="all" aria-pressed="true">Tutte (24)</button>
-        <button class="ui-btn" type="button" data-cap-filter="available" aria-pressed="false">Disponibili (6)</button>
-        <button class="ui-btn" type="button" data-cap-filter="partial" aria-pressed="false">Parziali (3)</button>
+        <button class="ui-btn" type="button" data-cap-filter="available" aria-pressed="false">Disponibili (7)</button>
+        <button class="ui-btn" type="button" data-cap-filter="partial" aria-pressed="false">Parziali (2)</button>
         <button class="ui-btn" type="button" data-cap-filter="experimental" aria-pressed="false">Sperimentale (1)</button>
         <button class="ui-btn" type="button" data-cap-filter="in-development" aria-pressed="false">In Sviluppo (2)</button>
         <button class="ui-btn" type="button" data-cap-filter="planned" aria-pressed="false">Pianificate (7)</button>
@@ -232,24 +232,24 @@
                 </div>
               </td>
             </tr>
-            <tr class="cap-check-row" data-cap-status="partial" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-02">
+            <tr class="cap-check-row" data-cap-status="available" data-cap-sources="linux-synapse,linux-other,windows,macos" data-cap-targets="linux-synapse,linux-other,windows,macos" id="cap-CONT-02">
               <td><code>CONT-02</code></td>
               <td>
                 <strong>Appunti Condivisi e Sincronizzati su Consenso</strong><br>
-                <code>synapse.continuity.clipboard/v1</code>
-                <div class="muted" style="margin-top:4px;font-size:12px;">L&#x27;invio e la ricezione manuale degli appunti sigillati (memfd) funzionano già su ChaCha20-Poly1305; la sincronizzazione automatica continua multi-MIME su consenso (clipboard-sync/v2) è prevista in M06.</div>
+                <code>synapse.continuity.clipboard-sync/v2</code>
+                <div class="muted" style="margin-top:4px;font-size:12px;">Invio/ricezione manuale sigillata (memfd) e sincronizzazione opt-in multi-MIME v2 (testo, URL, HTML, PNG, riferimenti file) con esclusione password, deduplicazione SHA-256 anti-loop e stato sempre oscurato.</div>
                 <details class="cap-details">
                   <summary>Requisiti, limiti e versione</summary>
                   <div class="cap-details-body">
-                    <span><strong>Requisiti:</strong> Wayland ext-data-control-v1 su Linux; sessione grafica utente su Windows 10/11.</span>
-                    <span><strong>Limiti:</strong> Invio/ricezione manuale già attivi; la sincronizzazione continua automatica multi-MIME arriva in M06.</span>
+                    <span><strong>Requisiti:</strong> Wayland ext-data-control-v1 su Linux; sessione grafica utente su Windows 10/11; permesso clipboard-sync M04.</span>
+                    <span><strong>Limiti:</strong> Core C17 M06 e test unitari superati (GCC/Clang ASan+UBSan); verifica fisica tra due PC in attesa.</span>
                     <span><code>0.1.0-alpha.2</code> · 2027-01-01 · <code>bidirectional</code></span>
                   </div>
                 </details>
               </td>
               <td>
                 <div class="cap-badge-stack">
-                  <span class="tag tag-amber"><span class="tag-dot" aria-hidden="true"></span>◐ PARZIALE</span>
+                  <span class="tag tag-ok"><span class="tag-dot" aria-hidden="true"></span>✓ DISPONIBILE</span>
                   <span class="tag tag-ok cap-tag-sm">Auto-Tests ✓</span>
                   <span class="tag tag-amber cap-tag-sm">HW Pending</span>
                 </div>
@@ -258,7 +258,7 @@
                 <div class="cap-meta-list">
                   <div class="cap-plat-line"><strong>A:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
                   <div class="cap-plat-line"><strong>B:</strong> <span class="tag cap-tag-sm">Synapse Linux</span> <span class="tag cap-tag-sm">Altre Linux</span> <span class="tag cap-tag-sm">Win 10/11</span> <span class="tag cap-tag-sm">macOS 13+</span></div>
-                  <span class="cap-links"><a href="index.html#clipboard">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/desktop-suite-run.py">Evidenza ↗</a></span>
+                  <span class="cap-links"><a href="index.html#clipboard">Guida</a> · <a href="https://github.com/synapse-linux/synapse-continuity/blob/develop/tests/clipboard-sync-v2.c">Evidenza ↗</a></span>
                 </div>
               </td>
             </tr>
@@ -991,9 +991,9 @@
             <text x="275" y="57" text-anchor="middle" fill="var(--ok)" font-size="8.5" font-weight="600">Incolla ✓</text>
           </g>
         </svg></div>
-        <div class="card-head"><span>CONT-02 · clipboard/v1</span><span class="tag tag-amber">Parziale · M06 Next</span></div>
-        <h3 style="margin-top:0;">Appunti Sigillati</h3>
-        <p class="muted" style="margin-bottom:0;">Invio e ricezione manuale sigillati (<code>memfd</code>) su ChaCha20-Poly1305 senza file temporanei. La sincronizzazione automatica continua multi-MIME su consenso (<code>clipboard-sync/v2</code>) è prevista in <code>M06</code>.</p>
+        <div class="card-head"><span>CONT-02 · clipboard-sync/v2</span><span class="tag tag-ok">M06 Verificato</span></div>
+        <h3 style="margin-top:0;">Appunti Multimediali &amp; Quick Picker</h3>
+        <p class="muted" style="margin-bottom:0;">Cronologia locale e tra dispositivi (<code>Super+Ctrl+V</code>) con miniature PNG, swatch <code>#HEX</code>, link, codice, pinning, esclusione password e sync opt-in <code>clipboard-sync/v2</code>.</p>
       </div>
       <div class="card" id="activity-handoff">
         <div class="cap-anim"><svg viewBox="0 0 320 92" role="img" aria-label="Animated activity handoff resuming at exact line">
@@ -1145,6 +1145,26 @@
         </div>
         <img src="../../assets/captures/continuity/windows-gui-it.png" alt="Client nativo Windows 10 e 11 Fluent Design di Synapse Continuity in italiano con tema scuro di sistema, barra di navigazione laterale e schede arrotondate" loading="lazy">
         <figcaption>Client nativo Win32 zero-DLL (<code>synapse-continuity-gui.exe --lang it</code>) integrato con Windows 10/11 Fluent Design, tema chiaro/scuro e colore accento di sistema, angoli arrotondati DWM e <code>NavigationView</code>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-2">
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Cronologia Appunti Multimediale — Synapse Linux (Qt6/QML)</strong></span>
+          <span class="tag tag-ok">M06-UI Verificata</span>
+        </div>
+        <img src="../../assets/captures/continuity/clipboard-synapse-it.png" alt="Cronologia appunti multimediale Synapse Continuity su Linux con voce fissata da Windows 11, miniatura PNG 1020x660, codice C, link HTTPS e swatch colore #F0A830" loading="lazy">
+        <figcaption>Quick Picker da tastiera (<code>Super+Ctrl+V</code>, <code>--surface clipboard</code>): ricerca istantanea, 7 filtri, miniature PNG, swatch <code>#HEX</code>, badge dispositivo e <code>PIN</code>.</figcaption>
+      </figure>
+
+      <figure class="capture-frame">
+        <div class="capture-bar">
+          <span><strong>Cronologia Appunti Multimediale — Windows 10/11 (Fluent)</strong></span>
+          <span class="tag tag-ok">M06-UI Verificata</span>
+        </div>
+        <img src="../../assets/captures/continuity/clipboard-windows-it.png" alt="Scheda Cronologia Appunti del client Windows 10 e 11 Fluent Design in tema scuro con badge PIN, IMMAGINE, CODICE, LINK e COLORE" loading="lazy">
+        <figcaption>Vista nativa Win32 Fluent Design <em>Cronologia Appunti</em> (tema scuro di sistema) con badge colorati, dimensioni PNG, snippet di codice, link e colori sincronizzati con Linux.</figcaption>
       </figure>
     </div>
 
