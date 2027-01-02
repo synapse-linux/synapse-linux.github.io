@@ -127,14 +127,14 @@
         <span class="kpi-sub">Official Arch Linux GitLab recipes deduplicated against <code>CachyOS-PKGBUILDS</code> and <code>linux-cachyos</code>.</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>Archive Progress</span><span class="tag tag-amber">ARM-1 Active</span></div>
-        <strong class="kpi-val">222 + 180</strong>
-        <span class="kpi-sub">222 CachyOS entries and 180/180 non-CachyOS Arch <code>core</code> recipes archived; 12,223 <code>extra</code> queued.</span>
+        <div class="card-head"><span>Archive &amp; Ring Closure</span><span class="tag tag-ok">ARM-1 Done</span></div>
+        <strong class="kpi-val">222 + 1,004</strong>
+        <span class="kpi-sub">222 CachyOS and 1,004 non-CachyOS Arch recipes archived, covering 100% of <code>Ring 0</code> (144) and <code>Ring 1</code> (826) closures.</span>
       </div>
       <div class="card">
-        <div class="card-head"><span>First-Party Dual-Arch</span><span class="tag tag-ok">ARM-0 Done</span></div>
-        <strong class="kpi-val">x86_64 + arm64</strong>
-        <span class="kpi-sub">First-party C17/Qt6 services (<code>libsynapse-mdns</code>, <code>synapse-continuity</code>, <code>synapse-monitor</code>) dual-arch ready.</span>
+        <div class="card-head"><span>Live ARM64 Pacman &amp; Repro</span><span class="tag tag-ok">ARM-2/3 Done</span></div>
+        <strong class="kpi-val">aarch64 + v8.2</strong>
+        <span class="kpi-sub">Dual-tier signed Pacman repos live (<code>aarch64</code>, <code>aarch64_v8_2</code>, <code>debuginfod</code>); 10/10 <code>repro</code> bit-identical &amp; cross-host <code>linux/arm64</code> OCI verified on <code>NVIDIA_DGX_Spark</code>.</span>
       </div>
       <div class="card">
         <div class="card-head"><span>Qualification Policy</span><span class="tag tag-info">Strict Gate</span></div>
@@ -163,26 +163,26 @@
           <tr>
             <td><code>ARM-1</code></td>
             <td><strong>Deduplicated Upstream PKGBUILD Archive &amp; Audit</strong></td>
-            <td>Resumable sync from <code>CachyOS/CachyOS-PKGBUILDS</code>, <code>CachyOS/linux-cachyos</code>, and official Arch GitLab subgroup <code>11323</code> into <code>synapse-arm-pkgbuilds</code> with <code>arm64-readiness.tsv</code>. Arch <code>core</code> 180/180 complete; <code>extra</code> (12,223) resumable.</td>
-            <td><span class="tag tag-amber">In Progress</span></td>
+            <td>Resumable sync from <code>CachyOS/CachyOS-PKGBUILDS</code>, <code>CachyOS/linux-cachyos</code>, and official Arch GitLab subgroup <code>11323</code> into <code>synapse-arm-pkgbuilds</code> with <code>arm64-readiness.tsv</code>. 1,004 Arch (<code>core</code> 180/180 + <code>extra</code> 824) and 222 CachyOS recipes archived; 100% <code>Ring 0</code>/<code>Ring 1</code> closure audited.</td>
+            <td><span class="tag tag-ok">Done</span></td>
           </tr>
           <tr>
             <td><code>ARM-2</code></td>
             <td><strong>Deterministic <code>aarch64</code> Cross-Bootstrap &amp; Atomic Staging Repo</strong></td>
-            <td>Reproducible <code>glibc</code>/<code>gcc</code>/toolchain bootstrap, atomic <code>[core-staging]</code>/<code>[extra-staging]</code> transitions with ELF <code>DT_NEEDED</code> audits, dual-tier <code>armv8-a</code> baseline + optional <code>v8.2</code>/<code>v9</code> overlay, and signed <code>aarch64</code> Pacman repository.</td>
-            <td><span class="tag">Planned</span></td>
+            <td>Dual-tier <code>armv8-a</code> (<code>Tier 1</code>) + <code>aarch64_v8_2</code> (<code>Tier 2</code>) native bootstrap on <code>NVIDIA_DGX_Spark</code>, atomic <code>G2</code>/<code>G3</code> (<code>64 KiB</code> <code>PT_LOAD</code>, <code>PAC</code>/<code>BTI</code>) staging promoter, and signed online <code>aarch64</code> Pacman repositories live.</td>
+            <td><span class="tag tag-ok">Done</span></td>
           </tr>
           <tr>
             <td><code>ARM-3</code></td>
             <td><strong>Multi-Arch Semantic Layers, Hardening &amp; <code>linux/arm64</code> OCI/bootc</strong></td>
-            <td>Extend <code>tools/compose-layers.py</code> with architecture-pinned base digests, independent <code>aarch64</code> lockfiles, <code>RELRO</code>/<code>PIE</code>/<code>FORTIFY_SOURCE</code> + <code>PAC</code>/<code>BTI</code> hardening, <code>repro</code> checks, and <code>debuginfod</code> symbols.</td>
-            <td><span class="tag">Planned</span></td>
+            <td>Live DMI detection (<code>hardware.nvidia.dgx-spark</code>), cross-host <code>x86_64</code> == <code>aarch64</code> byte-identical <code>linux/arm64</code> <code>bootc</code> OCI digests, <code>10/10</code> two-pass <code>repro</code> bit-identity, and <code>18/18</code> Full <code>G3</code> + <code>1:1</code> <code>debuginfod</code> <code>.build-id</code> match.</td>
+            <td><span class="tag tag-ok">Done</span></td>
           </tr>
           <tr>
             <td><code>ARM-4</code></td>
             <td><strong>SystemReady UEFI/SBSA QA &amp; Upstream PR/MR Adoption</strong></td>
-            <td>QEMU <code>virt</code> UEFI/SBSA boot, <code>pacman -Syu</code> upgrade and rollback baseline first, then isolated board profiles; submit minimal <code>RFC 0032</code> and CachyOS-compatible PRs/MRs directly upstream.</td>
-            <td><span class="tag">Planned</span></td>
+            <td>EDK2 UEFI/SBSA (<code>BOOTAA64.EFI</code>, <code>4K</code> Btrfs, pre-wipe guard, live <code>pacman -Syu</code>, atomic <code>@factory</code> rollback preserving <code>@home</code>, strict <code>cortex-a53</code> <code>armv8-a</code> baseline) verified + 10 Arch <code>RFC 0032</code> &amp; CachyOS upstream patches prepared. Physical Apple Silicon (<code>16K</code>), Snapdragon X, and Raspberry Pi 5 hardware sign-off remain explicitly pending per Zero-Extrapolation policy.</td>
+            <td><span class="tag tag-info">SystemReady VM + G5 Ready</span></td>
           </tr>
         </tbody>
       </table>
